@@ -1,7 +1,7 @@
 """발주 행과 명세 행을 규칙만으로 1:1 연결한다."""
 
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
 from app.core.schema import ExtractedLine
@@ -13,6 +13,11 @@ RULES_VERSION = "r2"
 # 임시 값이다. 4단계에서 개발용 세트로 조정한다 (docs/decisions.md)
 AUTO_THRESHOLD = 0.8
 CANDIDATE_THRESHOLD = 0.6
+
+# 규칙으로 잇지 못한 행을 품목명의 뜻(임베딩)으로 이을 때의 기준.
+# 개발용 세트에서 이어야 할 쌍(0.966 이상)과 이으면 안 되는 쌍(0.932 이하)의 가운데로 정했다
+MEANING_AUTO_THRESHOLD = 0.95
+MEANING_CANDIDATE_THRESHOLD = 0.94
 
 
 @dataclass(frozen=True)
@@ -32,6 +37,15 @@ class Matching:
     """담당자가 골라야 하는 후보. 한 행이 여러 후보에 나올 수 있다."""
 
 
+@dataclass(frozen=True)
+class Fallback:
+    """규칙으로 잇지 못한 행에만 쓰는 다른 유사도. 규격이 다르면 잇지 않는 규칙은 같다."""
+
+    similarity: Callable[[ParsedItem, ParsedItem], float]
+    auto_threshold: float
+    candidate_threshold: float
+
+
 def similarity(left: ParsedItem, right: ParsedItem) -> float:
     """순서와 상관없이 같은 글자가 겹치는 비율. 0에서 1 사이."""
     a, b = Counter(left.name), Counter(right.name)
@@ -42,7 +56,11 @@ def similarity(left: ParsedItem, right: ParsedItem) -> float:
     return 2 * (a & b).total() / total
 
 
-def match_lines(order: Sequence[ExtractedLine], statement: Sequence[ExtractedLine]) -> Matching:
+def match_lines(
+    order: Sequence[ExtractedLine],
+    statement: Sequence[ExtractedLine],
+    fallback: Fallback | None = None,
+) -> Matching:
     left = [parse_item(line.raw.item_name, line.raw.spec) for line in order]
     right = [parse_item(line.raw.item_name, line.raw.spec) for line in statement]
 
@@ -61,6 +79,26 @@ def match_lines(order: Sequence[ExtractedLine], statement: Sequence[ExtractedLin
     links = _link(automatic)
     linked_order = {pair.order_line for pair in links}
     linked_statement = {pair.statement_line for pair in links}
+    if fallback:
+        extra: list[Pair] = []
+        for i, a in enumerate(left, start=1):
+            for j, b in enumerate(right, start=1):
+                if i in linked_order or j in linked_statement:
+                    continue
+                relation = compare_specs(a, b)
+                if relation is SpecRelation.CONFLICT:
+                    continue
+                pair = Pair(i, j, fallback.similarity(a, b))
+                if pair.similarity >= fallback.candidate_threshold and not any(
+                    (known.order_line, known.statement_line) == (i, j) for known in possible
+                ):
+                    possible.append(pair)
+                if relation is SpecRelation.SAME and pair.similarity >= fallback.auto_threshold:
+                    extra.append(pair)
+        added = _link(extra)
+        links += added
+        linked_order |= {pair.order_line for pair in added}
+        linked_statement |= {pair.statement_line for pair in added}
     candidates = [
         pair
         for pair in possible

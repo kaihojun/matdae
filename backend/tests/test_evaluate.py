@@ -43,7 +43,8 @@ class FakeClient:
 def folders(tmp_path: Path) -> list[str]:
     """세트 1개만 있는 샘플 폴더와 빈 응답 폴더."""
     shutil.copytree(DEV / "dev-04", tmp_path / "samples" / "dev" / "dev-04")
-    paths = {name: str(tmp_path / name) for name in ("samples", "responses", "results")}
+    names = ("samples", "responses", "results", "embeddings")
+    paths = {name: str(tmp_path / name) for name in names}
     return [text for name, path in paths.items() for text in (f"--{name}", path)]
 
 
@@ -140,3 +141,56 @@ def test_stops_before_budget(
 def test_missing_responses(folders: list[str], capsys: pytest.CaptureFixture[str]) -> None:
     assert run.main(["dev", *folders], forbidden) == 1
     assert "저장된 응답이 없는 문서가 2개" in capsys.readouterr().err
+
+
+def test_only_unlinked_names_are_embedded(
+    folders: list[str], tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: Any
+) -> None:
+    """dev-02에서 규칙으로 잇지 못한 PP밴드 한 쌍만 보낸다."""
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "fake-key")
+    dev = tmp_path / "samples" / "dev"
+    shutil.rmtree(dev / "dev-04")
+    shutil.copytree(DEV / "dev-02", dev / "dev-02")
+    documents = json.loads((DEV / "dev-02" / "labels.json").read_text(encoding="utf-8"))
+    answers = [documents["documents"][f"{n}.pdf"] for n in ("purchase_order", "delivery_statement")]
+    sent: list[str] = []
+
+    def embed(names: Sequence[str]) -> list[list[float]]:
+        sent.extend(names)
+        return [[1.0, 0.0] for _ in names]
+
+    # 호출을 허락하지 않으면 멈추고, 규칙만으로는 채점할 수 있다
+    assert run.main(["dev", "--labels", *folders], forbidden, embed) == 1
+    assert "임베딩이 없는 품목명이 2개" in capsys.readouterr().err
+    assert run.main(["dev", "--labels", "--rules-only", *folders], forbidden, embed) == 0
+    assert "8쌍 중 7쌍" in capsys.readouterr().out and sent == []
+
+    command = ["dev", "--call", "--yes", *folders]
+    assert run.main(command, lambda key, model: FakeClient(answers), embed) == 0
+    assert sent == ["pp밴드", "피피밴드"]
+    assert "8쌍 중 8쌍" in capsys.readouterr().out
+    # 저장된 임베딩이 있으면 다시 보내지 않는다
+    assert run.main(command, forbidden, embed) == 0 and len(sent) == 2
+
+
+def test_limit_reads_only_some_documents(
+    folders: list[str],
+    answers: list[dict[str, Any]],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "fake-key")
+    command = ["dev", "--call", "--yes", "--limit", "1", *folders]
+    assert run.main(command, lambda key, model: FakeClient(answers)) == 0
+    output = capsys.readouterr().out
+    assert "읽을 문서 1개" in output and "아직 읽지 않은 문서 1개" in output
+    assert "dev-04_purchase_order: 읽음, 호출 1번" in output
+    assert len(saved(tmp_path)) == 1
+    # 나머지 한 장을 읽으면 세트가 다 차서 평소처럼 채점한다
+    assert run.main(command, lambda key, model: FakeClient(answers[1:])) == 0
+    assert "오류 검출" in capsys.readouterr().out
+
+
+def test_limit_must_be_positive(folders: list[str]) -> None:
+    assert run.main(["dev", "--call", "--yes", "--limit", "0", *folders], forbidden) == 1

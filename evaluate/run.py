@@ -3,6 +3,8 @@
 저장소 폴더에서 실행한다: uv run --project backend python evaluate/run.py dev --labels
 --labels   AI 응답 대신 정답 데이터로 대조 규칙만 채점한다
 --call     저장된 응답이 없는 문서를 AI로 읽는다. --yes가 없으면 예상 비용만 보여준다
+--limit N  --call로 이번에 읽을 문서 수. 다 읽지 않았으면 읽은 문서의 추출 점수만 보여준다
+--rules-only  임베딩 없이 규칙으로만 연결한다. 없으면 규칙으로 잇지 못한 품목에 임베딩을 쓴다
 --final    평가용(test)을 채점하려면 반드시 붙인다. 모델과 규칙을 확정한 뒤에만 쓴다
 """
 
@@ -22,6 +24,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 
 from metrics import ComparisonScore, ExtractionScore, Found, score_comparison, score_extraction
+from vectors import CACHE, by_meaning, load_vectors, save_vectors
 
 from app.cli import (
     DEFAULT_MODEL,
@@ -33,10 +36,19 @@ from app.cli import (
     saved_answer,
     text_width,
 )
-from app.core.matching import RULES_VERSION
+from app.core.matching import MEANING_AUTO_THRESHOLD, RULES_VERSION, Fallback, match_lines
 from app.core.reconcile import reconcile
 from app.core.schema import DocumentType, ExtractedDocument, RawDocument, to_extracted
-from app.llm.base import MAX_ATTEMPTS, MAX_OUTPUT_TOKENS, ExtractionError, LlmClient, extract
+from app.core.specs import parse_item
+from app.llm.base import (
+    MAX_ATTEMPTS,
+    MAX_OUTPUT_TOKENS,
+    ExtractionError,
+    LlmClient,
+    LlmError,
+    extract,
+)
+from app.llm.embeddings import EMBEDDING_MODEL, GeminiEmbedder, Vector
 from app.llm.prompts import PROMPT_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -155,7 +167,7 @@ def _run_calls(
         for folder in folders
         for task in tasks(folder, responses)
         if not task.response.exists() or _read_json(task.response)["response"] is None
-    ]
+    ][: args.limit]
     price = PRICES[args.model]
     each = price.cost(*ASSUMED_TOKENS[args.model])
     print(f"모델 {args.model}, 프롬프트 {PROMPT_VERSION}, 읽을 문서 {len(todo)}개")
@@ -186,6 +198,32 @@ class Report:
     cost: Decimal
 
 
+def format_partial(folders: Sequence[Path], responses: Path) -> str:
+    """일부 문서만 읽었을 때의 추출 점수. 세트가 다 차지 않아 대조는 채점하지 않는다."""
+    score = ExtractionScore()
+    output = []
+    for task in (task for folder in folders for task in tasks(folder, responses)):
+        label = load_label(task.pdf)
+        if label is None or not task.response.exists():
+            continue
+        record = _read_json(task.response)
+        actual = None
+        if record["response"] is not None:
+            actual = to_extracted(RawDocument.model_validate_json(saved_answer(task.response)))
+        score_extraction(score, task.response.stem, actual, label)
+        attempts = record["attempts"]
+        errors = [attempt["error"] for attempt in attempts if attempt["error"]]
+        output.append(
+            f"{task.response.stem}: {'읽음' if actual else '실패'}, 호출 {len(attempts)}번, "
+            f"{sum(attempt['seconds'] for attempt in attempts):.1f}초, "
+            f"${_attempt_cost(record['model'], attempts):.4f}"
+            + (f", 오류: {' / '.join(errors)}" if errors else "")
+        )
+    output += ["", *(f"추출: {name} {count}" for name, count in score.fields.items())]
+    output += [f"- {note}" for note in score.notes]
+    return "\n".join(output)
+
+
 def _item(document: ExtractedDocument, number: int | None) -> str:
     if number is None:
         return "-"
@@ -193,35 +231,83 @@ def _item(document: ExtractedDocument, number: int | None) -> str:
     return " ".join(text for text in (raw.item_name, raw.spec) if text) or "(이름 없음)"
 
 
-def evaluate(folders: Sequence[Path], responses: Path | None) -> Report:
+@dataclass(frozen=True)
+class Reading:
+    """문서 1장의 정답과 AI가 읽은 값."""
+
+    task: Task
+    label: ExtractedDocument
+    record: dict[str, Any] | None
+    """저장된 AI 응답. 정답 데이터를 쓰면 None."""
+    actual: ExtractedDocument | None
+    """대조에 쓸 값. 읽지 못했으면 None."""
+
+
+def read_set(folder: Path, responses: Path | None) -> tuple[Reading, Reading]:
+    """발주서와 거래명세서. responses가 없으면 정답 데이터를 AI가 읽은 값처럼 쓴다."""
+    readings = []
+    for task in tasks(folder, responses or folder):
+        label = load_label(task.pdf)
+        if label is None:
+            raise ValueError(f"정답이 없습니다: {task.pdf}")
+        if responses is None:
+            readings.append(Reading(task, label, None, label))
+            continue
+        record = _read_json(task.response)
+        actual = None
+        if record["response"] is not None:
+            actual = to_extracted(RawDocument.model_validate_json(saved_answer(task.response)))
+        readings.append(Reading(task, label, record, actual))
+    return readings[0], readings[1]
+
+
+def unlinked_names(folders: Sequence[Path], responses: Path | None) -> set[str]:
+    """규칙으로 잇지 못해 임베딩이 필요한 품목명. 한쪽에만 남았으면 견줄 상대가 없어 뺀다."""
+    names: set[str] = set()
+    for folder in folders:
+        order, statement = (reading.actual for reading in read_set(folder, responses))
+        if order is None or statement is None:
+            continue
+        links = match_lines(order.lines, statement.lines).links
+        linked = {pair.order_line for pair in links}, {pair.statement_line for pair in links}
+        left = [
+            [
+                parse_item(line.raw.item_name, line.raw.spec).name
+                for number, line in enumerate(document.lines, start=1)
+                if number not in done
+            ]
+            for document, done in zip((order, statement), linked, strict=True)
+        ]
+        if all(left):
+            names.update(*left)
+    return names
+
+
+def evaluate(
+    folders: Sequence[Path], responses: Path | None, fallback: Fallback | None = None
+) -> Report:
     """responses가 없으면 정답 데이터를 AI가 읽은 값처럼 쓴다."""
     report = Report(ExtractionScore() if responses else None, ComparisonScore(), [], Decimal(0))
     for folder in folders:
         labels = _read_json(folder / "labels.json")
-        documents: list[ExtractedDocument | None] = []
-        answers: list[ExtractedDocument] = []
-        for task in tasks(folder, responses or folder):
-            label = load_label(task.pdf)
-            if label is None:
-                raise ValueError(f"정답이 없습니다: {task.pdf}")
-            answers.append(label)
-            if report.extraction is None:
-                documents.append(label)
+        readings = read_set(folder, responses)
+        answers = [reading.label for reading in readings]
+        for reading in readings:
+            if report.extraction is None or reading.record is None:
                 continue
-            record = _read_json(task.response)
-            actual = None
-            if record["response"] is not None:
-                actual = to_extracted(RawDocument.model_validate_json(saved_answer(task.response)))
-                report.seconds.append(sum(a["seconds"] for a in record["attempts"]))
-            report.cost += _attempt_cost(record["model"], record["attempts"])
-            score_extraction(report.extraction, task.response.stem, actual, label)
-            documents.append(actual)
+            attempts = reading.record["attempts"]
+            if reading.actual:
+                report.seconds.append(sum(attempt["seconds"] for attempt in attempts))
+            report.cost += _attempt_cost(reading.record["model"], attempts)
+            score_extraction(
+                report.extraction, reading.task.response.stem, reading.actual, reading.label
+            )
 
-        order, statement = documents
+        order, statement = (reading.actual for reading in readings)
         result = None
         if order and statement:
             try:
-                result = reconcile(order, statement)
+                result = reconcile(order, statement, fallback)
             except ValueError as error:
                 # 문서 종류를 거꾸로 읽은 경우
                 report.comparison.notes.append(f"{folder.name}: {error}")
@@ -287,9 +373,37 @@ def format_report(title: str, report: Report) -> str:
     return "\n".join(output)
 
 
+def _vectors(
+    path: Path,
+    names: set[str],
+    may_call: bool,
+    embed: Callable[[Sequence[str]], list[Vector]] | None,
+) -> dict[str, Vector]:
+    """필요한 임베딩을 읽는다. 없는 것은 호출해도 될 때만 받아 저장한다."""
+    vectors = load_vectors(path)
+    missing = sorted(names - vectors.keys())
+    if not missing:
+        return vectors
+    if not may_call:
+        raise ValueError(
+            f"임베딩이 없는 품목명이 {len(missing)}개 있습니다. "
+            "--call --yes로 받거나 --rules-only를 붙이세요"
+        )
+    if embed is None:
+        api_key = os.environ.get("GEMINI_API_KEY")
+        if not api_key:
+            raise ValueError("GEMINI_API_KEY가 없습니다. .env에 넣어 주세요.")
+        embed = GeminiEmbedder(api_key).embed
+    print(f"{EMBEDDING_MODEL}에 품목명 {len(missing)}개를 보냅니다")
+    vectors |= dict(zip(missing, embed(missing), strict=True))
+    save_vectors(path, vectors)
+    return vectors
+
+
 def main(
     argv: Sequence[str] | None = None,
     make_client: Callable[[str, str], LlmClient] = create_client,
+    embed: Callable[[Sequence[str]], list[Vector]] | None = None,
 ) -> int:
     parser = argparse.ArgumentParser(description="샘플 세트를 채점한다")
     parser.add_argument("split", choices=("dev", "test"))
@@ -298,8 +412,11 @@ def main(
     parser.add_argument("--prompt", default=PROMPT_VERSION, help="채점할 응답의 프롬프트 버전")
     parser.add_argument("--call", action="store_true", help="저장된 응답이 없는 문서를 AI로 읽는다")
     parser.add_argument("--yes", action="store_true", help="비용을 확인했으니 실제로 호출한다")
+    parser.add_argument("--limit", type=int, help="이번에 읽을 문서 수")
     parser.add_argument("--budget", type=Decimal, default=Decimal(1), help="누적 비용 상한(달러)")
     parser.add_argument("--final", action="store_true", help="평가용을 채점한다")
+    parser.add_argument("--rules-only", action="store_true", help="임베딩 없이 규칙으로만 연결")
+    parser.add_argument("--embeddings", type=Path, default=CACHE)
     parser.add_argument("--save", action="store_true", help="결과를 evaluate/results/에 저장")
     parser.add_argument("--samples", type=Path, default=SAMPLES)
     parser.add_argument("--responses", type=Path, default=RESPONSES)
@@ -311,6 +428,9 @@ def main(
             "평가용은 모델과 규칙을 확정한 뒤에만 채점합니다. 확정했다면 --final을 붙이세요.",
             file=sys.stderr,
         )
+        return 1
+    if args.limit is not None and args.limit < 1:
+        print("--limit은 1 이상이어야 합니다", file=sys.stderr)
         return 1
     if args.labels and args.call:
         print("--labels와 --call은 함께 쓸 수 없습니다", file=sys.stderr)
@@ -328,15 +448,26 @@ def main(
             print()
         if responses:
             missing = [t for f in folders for t in tasks(f, responses) if not t.response.exists()]
+            if missing and args.call and args.limit:
+                print(format_partial(folders, responses))
+                print(f"\n아직 읽지 않은 문서 {len(missing)}개")
+                return 0
             if missing:
                 raise ValueError(f"저장된 응답이 없는 문서가 {len(missing)}개 있습니다")
-        report = evaluate(folders, responses)
-    except (OSError, ValueError) as error:
+        fallback = None
+        if not args.rules_only:
+            may_call = args.call and args.yes
+            vectors = _vectors(args.embeddings, unlinked_names(folders, responses), may_call, embed)
+            fallback = by_meaning(vectors)
+        report = evaluate(folders, responses, fallback)
+    except (OSError, ValueError, LlmError) as error:
         print(f"채점할 수 없습니다: {error}", file=sys.stderr)
         return 1
 
     source = "정답 데이터" if args.labels else f"{args.model}, 프롬프트 {args.prompt}"
     source += f", 연결 규칙 {RULES_VERSION}"
+    if not args.rules_only:
+        source += f" + 임베딩 {MEANING_AUTO_THRESHOLD}"
     today = date.today().isoformat()
     text = format_report(
         f"{SPLIT_NAMES[args.split]} {len(folders)}세트 ({source}) {today}",
@@ -347,7 +478,7 @@ def main(
         name = f"{today}_{args.split}_" + (
             "labels" if args.labels else f"{args.model}_{args.prompt}"
         )
-        name += f"_{RULES_VERSION}"
+        name += f"_{RULES_VERSION}" + ("" if args.rules_only else "_embedding")
         _write_json(args.results / f"{name}.json", asdict(report))
         path = args.results / f"{name}.txt"
         path.write_text(text + "\n", encoding="utf-8", newline="\n")

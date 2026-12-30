@@ -1,0 +1,32 @@
+{
+  "model": "gemini-3.8-flash",
+  "prompt_version": "v3",
+  "error": "Gemini 오류 (HTTP 503)",
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 0.28,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "error": "Gemini 오류 (HTTP 429)",
+      "failed_response": null
+    },
+    {
+      "date": "2026-12-30",
+      "seconds": 0.21,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "error": "Gemini 오류 (HTTP 429)",
+      "failed_response": null
+    },
+    {
+      "date": "2026-12-30",
+      "seconds": 0.64,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "error": "Gemini 오류 (HTTP 503)",
+      "failed_response": null
+    }
+  ],
+  "response": null
+}

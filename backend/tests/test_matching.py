@@ -1,7 +1,7 @@
 import pytest
 from builders import ORDER, STATEMENT, document, row
 
-from app.core.matching import Matching, match_lines, similarity
+from app.core.matching import Fallback, Matching, match_lines, similarity
 from app.core.specs import parse_item
 
 
@@ -77,3 +77,37 @@ def test_unreadable_name_is_not_linked() -> None:
 def test_similarity_ignores_order() -> None:
     assert similarity(parse_item("평와셔"), parse_item("와셔 평")) == 1.0
     assert similarity(parse_item("평와셔"), parse_item("스프링와셔")) == 0.5
+
+
+def _fallback(*same: tuple[str, str]) -> Fallback:
+    """정해 둔 이름 쌍만 비슷하다고 답하는 가짜 유사도."""
+    return Fallback(lambda a, b: 0.95 if (a.name, b.name) in same else 0.1, 0.9, 0.8)
+
+
+def test_fallback_links_only_what_rules_left() -> None:
+    order = document(ORDER, row("PP밴드 15mm"), row("볼트 M8")).lines
+    statement = document(STATEMENT, row("볼트 M8"), row("피피밴드 15mm")).lines
+    assert [(p.order_line, p.statement_line) for p in match_lines(order, statement).links] == [
+        (2, 1)
+    ]
+    result = match_lines(order, statement, _fallback(("pp밴드", "피피밴드")))
+    assert [(p.order_line, p.statement_line) for p in result.links] == [(1, 2), (2, 1)]
+    assert result.candidates == ()
+
+
+def test_fallback_never_links_different_specs() -> None:
+    order = document(ORDER, row("PP밴드 15mm")).lines
+    fallback = _fallback(("pp밴드", "피피밴드"))
+    different = document(STATEMENT, row("피피밴드 16mm")).lines
+    assert match_lines(order, different, fallback) == Matching((), ())
+    # 한쪽에만 규격이 있으면 뜻이 같아도 후보로만 남긴다
+    unsure = match_lines(order, document(STATEMENT, row("피피밴드")).lines, fallback)
+    assert unsure.links == () and len(unsure.candidates) == 1
+
+
+def test_fallback_tie_is_not_linked() -> None:
+    order = document(ORDER, row("PP밴드")).lines
+    statement = document(STATEMENT, row("피피밴드"), row("결속밴드끈")).lines
+    fallback = _fallback(("pp밴드", "피피밴드"), ("pp밴드", "결속밴드끈"))
+    result = match_lines(order, statement, fallback)
+    assert result.links == () and len(result.candidates) == 2
