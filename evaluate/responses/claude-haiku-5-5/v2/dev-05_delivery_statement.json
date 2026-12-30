@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 2.37,
+      "input_tokens": 5050,
+      "output_tokens": 516,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiXgwDjQa7bFvesXmykfV",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0105\",\"order_no\":\"PO-2026-0105\",\"date\":\"2026-12-07\",\"supplier\":\"샘플위생 E\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"2,288,100\",\"tax_amount\":\"228,810\",\"total_amount\":\"2,516,910\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"고무장갑\",\"spec\":\"M\",\"quantity\":\"80\",\"unit\":null,\"unit_price\":\"1,710\",\"amount\":\"136,800\"},{\"page\":1,\"line_no\":2,\"item_name\":\"밀대걸레\",\"spec\":\"60cm\",\"quantity\":\"8\",\"unit\":null,\"unit_price\":\"8,900\",\"amount\":\"71,200\"},{\"page\":1,\"line_no\":3,\"item_name\":\"핸드타월\",\"spec\":\"200매\",\"quantity\":\"5\",\"unit\":null,\"unit_price\":\"25,220\",\"amount\":\"126,100\"},{\"page\":1,\"line_no\":4,\"item_name\":\"니트릴 장갑\",\"spec\":\"L\",\"quantity\":\"80\",\"unit\":null,\"unit_price\":\"9,900\",\"amount\":\"792,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"쓰레기봉투\",\"spec\":\"100L\",\"quantity\":\"80\",\"unit\":null,\"unit_price\":\"13,750\",\"amount\":\"1,100,000\"},{\"page\":1,\"line_no\":6,\"item_name\":\"유리세정제\",\"spec\":\"500ml\",\"quantity\":\"20\",\"unit\":null,\"unit_price\":\"3,100\",\"amount\":\"62,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5050,
+      "output_tokens": 516,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

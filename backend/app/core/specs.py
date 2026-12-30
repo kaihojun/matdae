@@ -18,6 +18,8 @@ class SpecKind(StrEnum):
     """길이(mm)"""
     WEIGHT = "weight"
     """무게(g)"""
+    VOLUME = "volume"
+    """용량(ml)"""
 
 
 class SpecRelation(StrEnum):
@@ -34,7 +36,7 @@ class ParsedItem:
     """규격, 공백, 기호를 뺀 이름."""
     specs: Mapping[SpecKind, Counter[Decimal]]
     unknown: Counter[str]
-    """숫자가 들어 있지만 해석하지 못한 조각. 예: sus304, 500ml"""
+    """숫자가 들어 있지만 해석하지 못한 조각. 예: sus304, 200매의 200"""
 
 
 _NUM = r"\d+(?:\.\d+)?"
@@ -45,10 +47,12 @@ _THREAD = re.compile(
 )
 _LENGTH = re.compile(rf"(?<![a-z0-9.])((?:{_NUM}\s*x\s*)*{_NUM})\s*(mm|cm|m)(?![a-z0-9])")
 _WEIGHT = re.compile(rf"(?<![a-z0-9.])({_NUM})\s*(kg|g)(?![a-z0-9])")
+_VOLUME = re.compile(rf"(?<![a-z0-9.])({_NUM})\s*(?:(ml|l)(?![a-z0-9])|(리터)(?![가-힣]))")
 _UNKNOWN = re.compile(r"[a-z0-9.]*\d[a-z0-9.]*")
 _LONE_X = re.compile(r"(?<![^\W_])x(?![^\W_])")
 _NOT_LETTER = re.compile(r"[\W_]+")
 _MM = {"mm": Decimal(1), "cm": Decimal(10), "m": Decimal(1000)}
+_ML = {"ml": Decimal(1), "l": Decimal(1000), "리터": Decimal(1000)}
 _GRAM = {"g": Decimal(1), "kg": Decimal(1000)}
 
 
@@ -84,8 +88,17 @@ def _parse(text: str) -> ParsedItem:
         add(SpecKind.WEIGHT, match[1], _GRAM[match[2]])
         return " "
 
+    def volume(match: re.Match[str]) -> str:
+        add(SpecKind.VOLUME, match[1], _ML[match[2] or match[3]])
+        return " "
+
     rest = _normalize(text)
-    for pattern, handler in ((_THREAD, thread), (_LENGTH, length), (_WEIGHT, weight)):
+    for pattern, handler in (
+        (_THREAD, thread),
+        (_LENGTH, length),
+        (_WEIGHT, weight),
+        (_VOLUME, volume),
+    ):
         rest = pattern.sub(handler, rest)
     unknown = Counter(_UNKNOWN.findall(rest))
     rest = _LONE_X.sub(" ", _UNKNOWN.sub(" ", rest))

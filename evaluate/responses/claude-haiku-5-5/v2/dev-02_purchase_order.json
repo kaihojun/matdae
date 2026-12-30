@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 2.6,
+      "input_tokens": 5044,
+      "output_tokens": 647,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiXgucoRwhnjF5Ydj81yk",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0102\",\"order_no\":\"PO-2026-0102\",\"date\":\"2026-12-03\",\"supplier\":null,\"buyer\":\"샘플상사 A\",\"supply_amount\":\"1,838,960\",\"tax_amount\":\"183,896\",\"total_amount\":\"2,022,856\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"PP밴드\",\"spec\":\"15.5mm\",\"quantity\":\"5\",\"unit\":\"롤\",\"unit_price\":\"18,900\",\"amount\":\"94,500\"},{\"page\":1,\"line_no\":2,\"item_name\":\"택배박스\",\"spec\":\"5호\",\"quantity\":\"500\",\"unit\":\"EA\",\"unit_price\":\"970\",\"amount\":\"485,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"라벨지\",\"spec\":\"100×150mm\",\"quantity\":\"50\",\"unit\":\"롤\",\"unit_price\":\"6,210\",\"amount\":\"310,500\"},{\"page\":1,\"line_no\":4,\"item_name\":\"OPP봉투\",\"spec\":\"20×30cm\",\"quantity\":\"80\",\"unit\":\"봉\",\"unit_price\":\"4,680\",\"amount\":\"374,400\"},{\"page\":1,\"line_no\":5,\"item_name\":\"안전봉투\",\"spec\":\"2호\",\"quantity\":\"1,000\",\"unit\":\"EA\",\"unit_price\":\"230\",\"amount\":\"230,000\"},{\"page\":1,\"line_no\":6,\"item_name\":\"스트레치필름\",\"spec\":\"500mm×300m\",\"quantity\":\"30\",\"unit\":\"롤\",\"unit_price\":\"8,820\",\"amount\":\"264,600\"},{\"page\":1,\"line_no\":7,\"item_name\":\"완충종이\",\"spec\":\"38cm×100m\",\"quantity\":\"3\",\"unit\":\"롤\",\"unit_price\":\"12,320\",\"amount\":\"36,960\"},{\"page\":1,\"line_no\":8,\"item_name\":\"택배박스\",\"spec\":\"3호\",\"quantity\":\"100\",\"unit\":\"EA\",\"unit_price\":\"430\",\"amount\":\"43,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5044,
+      "output_tokens": 647,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 2.16,
+      "input_tokens": 4912,
+      "output_tokens": 454,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiXguTYoqUntFbN5Ys5Ex",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0101\",\"order_no\":\"PO-2026-0101\",\"date\":\"2026-12-05\",\"supplier\":\"샘플볼트 B\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"308,400\",\"tax_amount\":\"30,840\",\"total_amount\":\"339,240\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"평와셔 M8\",\"spec\":null,\"quantity\":\"100\",\"unit\":null,\"unit_price\":\"20\",\"amount\":\"2,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"너트(육각) M8\",\"spec\":null,\"quantity\":\"200\",\"unit\":null,\"unit_price\":\"70\",\"amount\":\"14,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"전기절연테이프 19mm×10m\",\"spec\":null,\"quantity\":\"3\",\"unit\":null,\"unit_price\":\"10,800\",\"amount\":\"32,400\"},{\"page\":1,\"line_no\":4,\"item_name\":\"육각 볼트 M10*50\",\"spec\":null,\"quantity\":\"1,000\",\"unit\":null,\"unit_price\":\"240\",\"amount\":\"240,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"와셔(스프링) M10\",\"spec\":null,\"quantity\":\"500\",\"unit\":null,\"unit_price\":\"40\",\"amount\":\"20,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 4912,
+      "output_tokens": 454,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 3.37,
+      "input_tokens": 6757,
+      "output_tokens": 936,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiXgv3KozrBfoind5yJ3q",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0103\",\"order_no\":\"PO-2026-0103\",\"date\":\"2026-12-04\",\"supplier\":\"샘플문구 D\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"1,559,300\",\"tax_amount\":\"155,930\",\"total_amount\":\"1,715,230\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"A3 복사용지 80g\",\"spec\":null,\"quantity\":\"3\",\"unit\":null,\"unit_price\":\"31,900\",\"amount\":\"95,700\"},{\"page\":1,\"line_no\":2,\"item_name\":\"A4 복사용지 80g\",\"spec\":null,\"quantity\":\"30\",\"unit\":null,\"unit_price\":\"21,150\",\"amount\":\"634,500\"},{\"page\":1,\"line_no\":3,\"item_name\":\"볼펜 흑색 0.7mm\",\"spec\":null,\"quantity\":\"3\",\"unit\":null,\"unit_price\":\"6,600\",\"amount\":\"19,800\"},{\"page\":1,\"line_no\":4,\"item_name\":\"점착메모지 76×76mm\",\"spec\":null,\"quantity\":\"50\",\"unit\":null,\"unit_price\":\"1,200\",\"amount\":\"60,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"보드마카 흑색\",\"spec\":null,\"quantity\":\"20\",\"unit\":null,\"unit_price\":\"1,210\",\"amount\":\"24,200\"},{\"page\":1,\"line_no\":6,\"item_name\":\"딱풀 35g\",\"spec\":null,\"quantity\":\"80\",\"unit\":null,\"unit_price\":\"1,400\",\"amount\":\"112,000\"},{\"page\":1,\"line_no\":7,\"item_name\":\"볼펜 적색 0.7mm\",\"spec\":null,\"quantity\":\"5\",\"unit\":null,\"unit_price\":\"6,600\",\"amount\":\"33,000\"},{\"page\":1,\"line_no\":8,\"item_name\":\"수정테이프 5mm×8m\",\"spec\":null,\"quantity\":\"20\",\"unit\":null,\"unit_price\":\"1,620\",\"amount\":\"32,400\"},{\"page\":2,\"line_no\":9,\"item_name\":\"클리어파일 A4 40매\",\"spec\":null,\"quantity\":\"80\",\"unit\":null,\"unit_price\":\"2,430\",\"amount\":\"194,400\"},{\"page\":2,\"line_no\":10,\"item_name\":\"스테이플러침 10호\",\"spec\":null,\"quantity\":\"80\",\"unit\":null,\"unit_price\":\"500\",\"amount\":\"40,000\"},{\"page\":2,\"line_no\":11,\"item_name\":\"네임펜 흑색\",\"spec\":null,\"quantity\":\"50\",\"unit\":null,\"unit_price\":\"810\",\"amount\":\"40,500\"},{\"page\":2,\"line_no\":12,\"item_name\":\"바인더 A4 3공\",\"spec\":null,\"quantity\":\"80\",\"unit\":null,\"unit_price\":\"3,410\",\"amount\":\"272,800\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 6757,
+      "output_tokens": 936,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

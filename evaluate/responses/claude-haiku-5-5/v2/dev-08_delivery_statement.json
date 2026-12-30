@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 2.63,
+      "input_tokens": 5132,
+      "output_tokens": 714,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiXgxBy2NmZK2SgdwYJB9",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0108\",\"order_no\":\"PO-2026-0108\",\"date\":\"2026-12-15\",\"supplier\":\"샘플위생 E\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"1,835,200\",\"tax_amount\":\"183,520\",\"total_amount\":\"2,018,720\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"니트릴 장갑\",\"spec\":\"M\",\"quantity\":\"30\",\"unit\":null,\"unit_price\":\"9,000\",\"amount\":\"270,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"핸드타월\",\"spec\":\"200매\",\"quantity\":\"5\",\"unit\":null,\"unit_price\":\"28,600\",\"amount\":\"143,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"쓰레기 봉투\",\"spec\":\"50L\",\"quantity\":\"50\",\"unit\":null,\"unit_price\":\"7,470\",\"amount\":\"373,500\"},{\"page\":1,\"line_no\":4,\"item_name\":\"쓰레기봉투\",\"spec\":\"100L\",\"quantity\":\"50\",\"unit\":null,\"unit_price\":\"11,250\",\"amount\":\"562,500\"},{\"page\":1,\"line_no\":5,\"item_name\":\"고무 장갑\",\"spec\":\"M\",\"quantity\":\"10\",\"unit\":null,\"unit_price\":\"1,900\",\"amount\":\"19,000\"},{\"page\":1,\"line_no\":6,\"item_name\":\"유리 세정제\",\"spec\":\"500㎖\",\"quantity\":\"50\",\"unit\":null,\"unit_price\":\"3,410\",\"amount\":\"170,500\"},{\"page\":1,\"line_no\":7,\"item_name\":\"종이컵\",\"spec\":\"6.5oz\",\"quantity\":\"12\",\"unit\":null,\"unit_price\":\"17,100\",\"amount\":\"205,200\"},{\"page\":1,\"line_no\":8,\"item_name\":\"락스(대)\",\"spec\":\"4리터\",\"quantity\":\"10\",\"unit\":null,\"unit_price\":\"5,400\",\"amount\":\"48,600\"},{\"page\":1,\"line_no\":9,\"item_name\":\"손세정제\",\"spec\":\"500ml\",\"quantity\":\"10\",\"unit\":null,\"unit_price\":\"4,290\",\"amount\":\"42,900\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5132,
+      "output_tokens": 714,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

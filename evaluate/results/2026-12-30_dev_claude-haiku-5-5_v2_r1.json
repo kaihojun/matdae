@@ -1,0 +1,120 @@
+{
+  "extraction": {
+    "fields": {
+      "수량·단가·금액": {
+        "good": 390,
+        "total": 390
+      },
+      "단위": {
+        "good": 130,
+        "total": 130
+      },
+      "품목명·규격": {
+        "good": 260,
+        "total": 260
+      },
+      "공급가액·세액·합계": {
+        "good": 60,
+        "total": 60
+      },
+      "문서 정보": {
+        "good": 117,
+        "total": 120
+      }
+    },
+    "documents": {
+      "good": 17,
+      "total": 20
+    },
+    "failed": 0,
+    "notes": [
+      "dev-02_purchase_order supplier: 정답 샘플포장 C, 읽은 값 None",
+      "dev-09_purchase_order supplier: 정답 샘플위생 E, 읽은 값 None",
+      "dev-09_delivery_statement order_no: 정답 PO-2026-0109, 읽은 값 None"
+    ]
+  },
+  "comparison": {
+    "pairs": 63,
+    "linked": 58,
+    "candidates": 3,
+    "missed": 2,
+    "wrong_links": 0,
+    "errors": {
+      "qty_diff": {
+        "찾음": 1,
+        "후보로만 표시": 0,
+        "놓침": 0
+      },
+      "price_diff": {
+        "찾음": 1,
+        "후보로만 표시": 0,
+        "놓침": 0
+      },
+      "missing": {
+        "찾음": 1,
+        "후보로만 표시": 0,
+        "놓침": 0
+      },
+      "extra": {
+        "찾음": 1,
+        "후보로만 표시": 0,
+        "놓침": 0
+      },
+      "amount_error": {
+        "찾음": 1,
+        "후보로만 표시": 0,
+        "놓침": 0
+      },
+      "unit_check": {
+        "찾음": 1,
+        "후보로만 표시": 0,
+        "놓침": 0
+      },
+      "substitute": {
+        "찾음": 1,
+        "후보로만 표시": 0,
+        "놓침": 0
+      }
+    },
+    "item_alarms": {
+      "good": 4,
+      "total": 59
+    },
+    "set_alarms": {
+      "good": 2,
+      "total": 3
+    },
+    "document_alarms": 0,
+    "failed_sets": 0,
+    "notes": [
+      "dev-02 연결 놓침: PP밴드 15.5mm ↔ 피피밴드 15.5mm",
+      "dev-03 후보로 남김: 수정테이프 5mm×8m ↔ 화이트(수정테이프) 5mm×8m",
+      "dev-06 후보로 남김: 지퍼백 15×20cm ↔ 지퍼팩 15×20cm",
+      "dev-07 후보로 남김: A4 복사용지 75g ↔ A4용지 75g",
+      "dev-08 연결 놓침: 락스 4L ↔ 락스(대) 4리터"
+    ]
+  },
+  "seconds": [
+    2.52,
+    2.16,
+    2.6,
+    3.11,
+    3.37,
+    5.38,
+    2.32,
+    2.4,
+    2.55,
+    2.37,
+    2.22,
+    2.06,
+    1.73,
+    2.0,
+    2.74,
+    2.63,
+    2.06,
+    2.08,
+    1.69,
+    1.67
+  ],
+  "cost": "0.0161221"
+}

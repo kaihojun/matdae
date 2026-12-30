@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 2.08,
+      "input_tokens": 4980,
+      "output_tokens": 457,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiXgxY5kHZsfbW2ebo5EN",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0109\",\"order_no\":null,\"date\":\"2026-12-17\",\"supplier\":\"샘플위생 E\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"654,680\",\"tax_amount\":\"65,468\",\"total_amount\":\"720,148\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"화장지(점보롤) 300M\",\"spec\":null,\"quantity\":\"192\",\"unit\":\"EA\",\"unit_price\":\"1,500\",\"amount\":\"288,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"장갑(고무) M\",\"spec\":null,\"quantity\":\"20\",\"unit\":\"EA\",\"unit_price\":\"1,710\",\"amount\":\"34,200\"},{\"page\":1,\"line_no\":3,\"item_name\":\"밀대 걸레 600mm\",\"spec\":null,\"quantity\":\"12\",\"unit\":\"EA\",\"unit_price\":\"9,790\",\"amount\":\"117,480\"},{\"page\":1,\"line_no\":4,\"item_name\":\"니트릴 장갑 L\",\"spec\":null,\"quantity\":\"20\",\"unit\":\"박스\",\"unit_price\":\"9,000\",\"amount\":\"180,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"주방 세제 14kg\",\"spec\":null,\"quantity\":\"2\",\"unit\":\"EA\",\"unit_price\":\"17,500\",\"amount\":\"35,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 4980,
+      "output_tokens": 457,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

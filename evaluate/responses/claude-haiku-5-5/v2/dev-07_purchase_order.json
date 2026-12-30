@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 1.73,
+      "input_tokens": 4889,
+      "output_tokens": 393,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiXgwiGe62kXbQvTjNowp",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0107\",\"order_no\":\"PO-2026-0107\",\"date\":\"2026-12-08\",\"supplier\":\"샘플문구 D\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"511,100\",\"tax_amount\":\"51,110\",\"total_amount\":\"562,210\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"볼펜 흑색 0.7mm\",\"spec\":null,\"quantity\":\"8\",\"unit\":\"박스\",\"unit_price\":\"5,400\",\"amount\":\"43,200\"},{\"page\":1,\"line_no\":2,\"item_name\":\"바인더 A4 3공\",\"spec\":null,\"quantity\":\"80\",\"unit\":\"EA\",\"unit_price\":\"3,100\",\"amount\":\"248,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"네임펜 흑색\",\"spec\":null,\"quantity\":\"10\",\"unit\":\"EA\",\"unit_price\":\"990\",\"amount\":\"9,900\"},{\"page\":1,\"line_no\":4,\"item_name\":\"A4 복사용지 75g\",\"spec\":null,\"quantity\":\"10\",\"unit\":\"박스\",\"unit_price\":\"21,000\",\"amount\":\"210,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 4889,
+      "output_tokens": 393,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

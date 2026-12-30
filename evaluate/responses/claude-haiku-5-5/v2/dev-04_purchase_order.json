@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v2",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 2.32,
+      "input_tokens": 5014,
+      "output_tokens": 583,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiXgvgbQmM4pvKbuYt97H",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0104\",\"order_no\":\"PO-2026-0104\",\"date\":\"2026-12-05\",\"supplier\":\"샘플볼트 B\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"305,950\",\"tax_amount\":\"30,595\",\"total_amount\":\"336,545\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"육각볼트\",\"spec\":\"M10×50\",\"quantity\":\"200\",\"unit\":\"EA\",\"unit_price\":\"220\",\"amount\":\"44,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"육각너트\",\"spec\":\"M8\",\"quantity\":\"1,000\",\"unit\":\"EA\",\"unit_price\":\"70\",\"amount\":\"70,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"나일론로프\",\"spec\":\"8mm×50m\",\"quantity\":\"3\",\"unit\":\"롤\",\"unit_price\":\"20,350\",\"amount\":\"61,050\"},{\"page\":1,\"line_no\":4,\"item_name\":\"앵커볼트\",\"spec\":\"M12×100\",\"quantity\":\"10\",\"unit\":\"EA\",\"unit_price\":\"650\",\"amount\":\"6,500\"},{\"page\":1,\"line_no\":5,\"item_name\":\"실리콘 실란트\",\"spec\":\"300ml\",\"quantity\":\"20\",\"unit\":\"EA\",\"unit_price\":\"3,500\",\"amount\":\"70,000\"},{\"page\":1,\"line_no\":6,\"item_name\":\"육각너트\",\"spec\":\"M10\",\"quantity\":\"200\",\"unit\":\"EA\",\"unit_price\":\"110\",\"amount\":\"22,000\"},{\"page\":1,\"line_no\":7,\"item_name\":\"절연테이프\",\"spec\":\"19mm×10m\",\"quantity\":\"3\",\"unit\":\"박스\",\"unit_price\":\"10,800\",\"amount\":\"32,400\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5014,
+      "output_tokens": 583,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

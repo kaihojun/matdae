@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 5.73,
+      "input_tokens": 6912,
+      "output_tokens": 1682,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiXhQfKYbi4jGyCP6tx2P",
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0103\",\"order_no\":\"PO-2026-0103\",\"date\":\"2026-12-05\",\"supplier\":\"샘플문구 D\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"1,559,300\",\"tax_amount\":\"155,930\",\"total_amount\":\"1,715,230\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"점착 메모지 76*76mm\",\"spec\":null,\"quantity\":\"50\",\"unit\":\"개\",\"unit_price\":\"1,200\",\"amount\":\"60,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"딱풀 35g\",\"spec\":null,\"quantity\":\"80\",\"unit\":\"개\",\"unit_price\":\"1,400\",\"amount\":\"112,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"보드마커 흑색\",\"spec\":null,\"quantity\":\"20\",\"unit\":\"개\",\"unit_price\":\"1,210\",\"amount\":\"24,200\"},{\"page\":1,\"line_no\":4,\"item_name\":\"A3 복사용지 80g\",\"spec\":null,\"quantity\":\"3\",\"unit\":\"BOX\",\"unit_price\":\"31,900\",\"amount\":\"95,700\"},{\"page\":1,\"line_no\":5,\"item_name\":\"볼펜(적) 0.7mm\",\"spec\":null,\"quantity\":\"5\",\"unit\":\"BOX\",\"unit_price\":\"6,600\",\"amount\":\"33,000\"},{\"page\":1,\"line_no\":6,\"item_name\":\"네임펜(흑)\",\"spec\":null,\"quantity\":\"50\",\"unit\":\"개\",\"unit_price\":\"810\",\"amount\":\"40,500\"},{\"page\":1,\"line_no\":7,\"item_name\":\"스테이플러침 10호\",\"spec\":null,\"quantity\":\"80\",\"unit\":\"개\",\"unit_price\":\"500\",\"amount\":\"40,000\"},{\"page\":1,\"line_no\":8,\"item_name\":\"화이트(수정테이프) 5mm×8m\",\"spec\":null,\"quantity\":\"20\",\"unit\":\"개\",\"unit_price\":\"1,620\",\"amount\":\"32,400\"},{\"page\":2,\"line_no\":9,\"item_name\":\"클리어 파일 A4/40매\",\"spec\":null,\"quantity\":\"80\",\"unit\":\"개\",\"unit_price\":\"2,430\",\"amount\":\"194,400\"},{\"page\":2,\"line_no\":10,\"item_name\":\"복사용지 A4 80g\",\"spec\":null,\"quantity\":\"30\",\"unit\":\"BOX\",\"unit_price\":\"21,150\",\"amount\":\"634,500\"},{\"page\":2,\"line_no\":11,\"item_name\":\"바인더 A4 3공\",\"spec\":null,\"quantity\":\"80\",\"unit\":\"개\",\"unit_price\":\"3,410\",\"amount\":\"272,800\"},{\"page\":2,\"line_no\":12,\"item_name\":\"흑색볼펜 0.7mm\",\"spec\":null,\"quantity\":\"3\",\"unit\":\"BOX\",\"unit_price\":\"6,600\",\"amount\":\"19,800\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 6912,
+      "output_tokens": 1682,
+      "output_tokens_details": {
+        "thinking_tokens": 731
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

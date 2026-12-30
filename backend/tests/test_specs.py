@@ -34,7 +34,7 @@ def test_specs(text: str, name: str, specs: dict[SpecKind, list[str]]) -> None:
 
 @pytest.mark.parametrize(
     ("text", "unknown"),
-    [("볼트 SUS304", ["sus304"]), ("세제 500ml", ["500ml"]), ("레미콘 10m3", ["10m3"])],
+    [("볼트 SUS304", ["sus304"]), ("핸드타월 200매", ["200"]), ("레미콘 10m3", ["10m3"])],
 )
 def test_unknown_numbers_are_kept(text: str, unknown: list[str]) -> None:
     item = parse_item(text)
@@ -69,3 +69,22 @@ def test_units() -> None:
     assert normalize_unit("BOX") == normalize_unit("박스") != normalize_unit("개")
     assert normalize_unit(None) is None
     assert normalize_unit(" ") is None
+
+
+@pytest.mark.parametrize(
+    ("left", "right", "relation"),
+    [
+        ("세제 4L", "세제 4리터", SpecRelation.SAME),
+        ("세제 4L", "세제 4000ml", SpecRelation.SAME),
+        ("세제 500ml", "세제 500㎖", SpecRelation.SAME),
+        ("세제 1.5L", "세제 1.5 ℓ", SpecRelation.SAME),
+        ("봉투 50L", "봉투 100L", SpecRelation.CONFLICT),
+        ("세제 4L", "세제 4kg", SpecRelation.UNSURE),
+        ("세제 4L", "세제", SpecRelation.UNSURE),
+        # 나사 길이 뒤의 L은 용량이 아니다
+        ("볼트 M8×30L", "볼트 M8×30", SpecRelation.SAME),
+        ("장갑 L", "장갑 M", SpecRelation.SAME),
+    ],
+)
+def test_volume(left: str, right: str, relation: SpecRelation) -> None:
+    assert compare_specs(parse_item(left), parse_item(right)) is relation

@@ -189,12 +189,12 @@ def _number(value: Decimal | None) -> str:
     return "?" if value is None else f"{value:,f}"
 
 
-def _pad(text: str, width: int) -> str:
+def pad_text(text: str, width: int) -> str:
     """한글은 화면에서 두 칸을 차지하므로 그만큼 빼고 채운다."""
-    return text + " " * (width - _width(text))
+    return text + " " * (width - text_width(text))
 
 
-def _width(text: str) -> int:
+def text_width(text: str) -> int:
     return sum(2 if unicodedata.east_asian_width(char) in "WF" else 1 for char in text)
 
 
@@ -239,9 +239,9 @@ def format_comparison(
         (name(order, pair.order_line), name(statement, pair.statement_line), "같은 품목인지 확인")
         for pair in result.candidates
     ]
-    widths = [max(_width(row[column]) for row in rows) for column in (0, 1)]
-    output = [f"{_pad(a, widths[0])}  {_pad(b, widths[1])}  {text}" for a, b, text in rows]
-    output.insert(1, "-" * max(map(_width, output)))
+    widths = [max(text_width(row[column]) for row in rows) for column in (0, 1)]
+    output = [f"{pad_text(a, widths[0])}  {pad_text(b, widths[1])}  {text}" for a, b, text in rows]
+    output.insert(1, "-" * max(map(text_width, output)))
 
     output.append("")
     for title, document, validation in (
