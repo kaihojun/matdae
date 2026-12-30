@@ -1,6 +1,7 @@
-"""추출을 명령줄에서 실행하고 정답과 비교한다.
+"""명령줄 도구.
 
---yes가 없으면 예상 비용만 보여주고 AI를 호출하지 않는다.
+extract: PDF를 AI로 읽고 정답과 비교한다. --yes가 없으면 예상 비용만 보여준다.
+compare: 저장해 둔 응답으로 발주서와 거래명세서를 대조한다. AI를 호출하지 않는다.
 """
 
 import argparse
@@ -8,12 +9,15 @@ import io
 import json
 import os
 import sys
+import unicodedata
 from collections.abc import Callable, Sequence
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from app.core.schema import ExtractedDocument, RawDocument, to_extracted
+from app.core.reconcile import LineResult, Reconciliation, ResultCode, reconcile
+from app.core.schema import DocumentType, ExtractedDocument, RawDocument, to_extracted
+from app.core.validation import Check
 from app.llm import claude, gemini
 from app.llm.base import (
     MAX_ATTEMPTS,
@@ -27,6 +31,9 @@ from app.llm.prompts import PROMPT_VERSION
 
 DEFAULT_MODEL = claude.DEFAULT_MODEL
 PRICES = claude.PRICES | gemini.PRICES
+BACKEND = Path(__file__).resolve().parents[1]
+DEFAULT_SAMPLE = BACKEND.parent / "samples" / "dev" / "baseline"
+DEFAULT_RESPONSES = BACKEND / "tests" / "fixtures"
 MAX_FILE_BYTES = 10 * 1024 * 1024
 ASSUMED_INPUT_TOKENS = 5000
 ASSUMED_OUTPUT_TOKENS = 5000
@@ -160,18 +167,180 @@ def _save(folder: Path, pdf: Path, model: str, raw: dict[str, Any]) -> None:
     print(f"  응답 저장: {path}")
 
 
+RESULT_NAMES = {
+    ResultCode.MATCH: "일치",
+    ResultCode.QTY_DIFF: "수량 다름",
+    ResultCode.PRICE_DIFF: "단가 다름",
+    ResultCode.MISSING: "명세서에 없음",
+    ResultCode.EXTRA: "발주하지 않은 품목",
+    ResultCode.UNIT_CHECK: "단위가 달라 확인 필요",
+    ResultCode.AMOUNT_ERROR: "계산이 맞지 않음, 원본 확인",
+}
+CHECK_NAMES = {
+    Check.LINE_AMOUNT: "수량×단가",
+    Check.SUPPLY_SUM: "품목 금액의 합",
+    Check.TOTAL: "공급가액+세액",
+    Check.TAX: "공급가액의 10%",
+}
+FIELD_NAMES = {"quantity": "수량", "unit_price": "단가", "item_name": "품목명"}
+
+
+def _number(value: Decimal | None) -> str:
+    return "?" if value is None else f"{value:,f}"
+
+
+def _pad(text: str, width: int) -> str:
+    """한글은 화면에서 두 칸을 차지하므로 그만큼 빼고 채운다."""
+    return text + " " * (width - _width(text))
+
+
+def _width(text: str) -> int:
+    return sum(2 if unicodedata.east_asian_width(char) in "WF" else 1 for char in text)
+
+
+def _describe_codes(
+    line: LineResult, order: ExtractedDocument, statement: ExtractedDocument
+) -> str:
+    parts = []
+    for code in line.codes:
+        text = RESULT_NAMES[code]
+        if line.order_line and line.statement_line:
+            a, b = order.lines[line.order_line - 1], statement.lines[line.statement_line - 1]
+            if code is ResultCode.QTY_DIFF:
+                text += f" ({_number(a.quantity)} → {_number(b.quantity)})"
+            elif code is ResultCode.PRICE_DIFF:
+                text += f" ({_number(a.unit_price)} → {_number(b.unit_price)})"
+            elif code is ResultCode.UNIT_CHECK:
+                text += f" ({a.raw.unit} / {b.raw.unit})"
+        parts.append(text)
+    parts += [f"{FIELD_NAMES[name]}을 읽지 못함" for name in line.unchecked]
+    return ", ".join(parts)
+
+
+def format_comparison(
+    result: Reconciliation, order: ExtractedDocument, statement: ExtractedDocument
+) -> str:
+    def name(document: ExtractedDocument, number: int | None) -> str:
+        return "-" if number is None else document.lines[number - 1].raw.item_name or "(이름 없음)"
+
+    rows = [("발주서", "거래명세서", "결과")]
+    rows += [
+        (
+            name(order, line.order_line),
+            name(statement, line.statement_line),
+            _describe_codes(line, order, statement),
+        )
+        for line in result.lines
+    ]
+    rows += [
+        (name(order, pair.order_line), name(statement, pair.statement_line), "같은 품목인지 확인")
+        for pair in result.candidates
+    ]
+    widths = [max(_width(row[column]) for row in rows) for column in (0, 1)]
+    output = [f"{_pad(a, widths[0])}  {_pad(b, widths[1])}  {text}" for a, b, text in rows]
+    output.insert(1, "-" * max(map(_width, output)))
+
+    output.append("")
+    for title, document, validation in (
+        ("발주서", order, result.order_validation),
+        ("거래명세서", statement, result.statement_validation),
+    ):
+        output.append(
+            f"{title}: 공급가액 {_number(document.supply_amount)}"
+            f" / 세액 {_number(document.tax_amount)} / 합계 {_number(document.total_amount)}"
+        )
+        for error in validation.errors:
+            where = f"{error.line}행 " if error.line else ""
+            output.append(
+                f"  계산이 맞지 않음: {where}{CHECK_NAMES[error.check]}"
+                f" = {_number(error.expected)}, 문서에는 {_number(error.actual)}"
+            )
+        for check, number in validation.skipped:
+            where = f"{number}행 " if number else ""
+            output.append(f"  값이 없어 확인하지 못함: {where}{CHECK_NAMES[check]}")
+    review = sum(line.codes != (ResultCode.MATCH,) or bool(line.unchecked) for line in result.lines)
+    review += len(result.candidates)
+    output.append("")
+    if not result.needs_review:
+        output.append("모두 일치합니다.")
+    elif review:
+        output.append(f"확인할 항목이 {review}개 있습니다.")
+    else:
+        output.append("품목은 일치하지만 확인할 것이 있습니다.")
+    return "\n".join(output)
+
+
+def saved_answer(path: Path) -> str:
+    """저장한 응답에서 AI의 답만 꺼낸다. 응답 모양은 모델마다 다르다."""
+    raw = json.loads(path.read_text(encoding="utf-8"))["response"]
+    if "output_text" in raw:
+        return str(raw["output_text"])
+    return "".join(block["text"] for block in raw["content"] if block["type"] == "text")
+
+
+def _load_for_compare(args: argparse.Namespace, doc_type: DocumentType) -> ExtractedDocument:
+    pdf = args.folder / f"{doc_type}.pdf"
+    if args.labels:
+        label = load_label(pdf)
+        if label is None:
+            raise ValueError(f"정답이 없습니다: {pdf}")
+        return label
+    path = args.responses / args.model / f"{pdf.parent.resolve().name}_{pdf.stem}.json"
+    if not path.exists():
+        raise ValueError(
+            f"저장된 응답이 없습니다: {path}\n정답 데이터로 보려면 --labels를 붙이세요"
+        )
+    return to_extracted(RawDocument.model_validate_json(saved_answer(path)))
+
+
+def run_compare(args: argparse.Namespace) -> int:
+    """대조했으면 차이가 있어도 0, 읽을 수 없으면 1을 돌려준다."""
+    try:
+        order = _load_for_compare(args, DocumentType.PURCHASE_ORDER)
+        statement = _load_for_compare(args, DocumentType.DELIVERY_STATEMENT)
+        result = reconcile(order, statement)
+    except (OSError, ValueError) as error:
+        print(f"비교할 수 없습니다: {error}", file=sys.stderr)
+        return 1
+    source = "정답 데이터" if args.labels else f"저장된 {args.model} 응답"
+    print(f"{args.folder.resolve().name} ({source})\n")
+    print(format_comparison(result, order, statement))
+    return 0
+
+
 def main(
     argv: Sequence[str] | None = None,
     make_client: Callable[[str, str], LlmClient] = create_client,
 ) -> int:
-    """모두 추출했고 완료 기준의 값이 정답과 같으면 0, 아니면 1을 돌려준다."""
-    parser = argparse.ArgumentParser(prog="python -m app.cli", description="서류 추출")
-    parser.add_argument("pdfs", nargs="+", type=Path)
-    parser.add_argument("--model", help="없으면 EXTRACTION_MODEL, 그것도 없으면 기본 모델")
-    parser.add_argument("--yes", action="store_true", help="비용을 확인했으니 실제로 호출한다")
-    parser.add_argument("--save", type=Path, help="원본 응답을 저장할 폴더. 모델별로 나눠 저장한다")
-    args = parser.parse_args(argv)
+    parser = argparse.ArgumentParser(prog="python -m app.cli", description="Matdae 명령줄 도구")
+    commands = parser.add_subparsers(dest="command", required=True)
 
+    extract_parser = commands.add_parser("extract", help="PDF를 AI로 읽고 정답과 비교")
+    extract_parser.add_argument("pdfs", nargs="+", type=Path)
+    extract_parser.add_argument("--model", help="없으면 EXTRACTION_MODEL, 그것도 없으면 기본 모델")
+    extract_parser.add_argument(
+        "--yes", action="store_true", help="비용을 확인했으니 실제로 호출한다"
+    )
+    extract_parser.add_argument(
+        "--save", type=Path, help="원본 응답을 저장할 폴더. 모델별로 나눠 저장한다"
+    )
+
+    compare_parser = commands.add_parser("compare", help="두 서류를 대조 (AI 호출 없음)")
+    compare_parser.add_argument(
+        "folder", nargs="?", type=Path, default=DEFAULT_SAMPLE, help="샘플 폴더"
+    )
+    compare_parser.add_argument("--model", default=DEFAULT_MODEL, help="어느 모델의 응답을 쓸지")
+    compare_parser.add_argument("--responses", type=Path, default=DEFAULT_RESPONSES)
+    compare_parser.add_argument(
+        "--labels", action="store_true", help="AI 응답 대신 정답 데이터를 쓴다"
+    )
+
+    args = parser.parse_args(argv)
+    return run_compare(args) if args.command == "compare" else run_extract(args, make_client)
+
+
+def run_extract(args: argparse.Namespace, make_client: Callable[[str, str], LlmClient]) -> int:
+    """모두 추출했고 완료 기준의 값이 정답과 같으면 0, 아니면 1을 돌려준다."""
     try:
         model = args.model or os.environ.get("EXTRACTION_MODEL") or DEFAULT_MODEL
         key = key_name(model)

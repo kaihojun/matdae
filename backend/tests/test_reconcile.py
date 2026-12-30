@@ -5,9 +5,9 @@ from typing import Any
 import pytest
 from builders import ORDER, STATEMENT, document, row
 from conftest import SAMPLES
-from test_recorded import FIXTURES, answer
+from test_recorded import FIXTURES
 
-from app.cli import DEFAULT_MODEL, load_label
+from app.cli import DEFAULT_MODEL, load_label, saved_answer
 from app.core.reconcile import LineResult, Reconciliation, ResultCode, reconcile
 from app.core.schema import ExtractedDocument
 from app.core.validation import Check
@@ -32,7 +32,7 @@ def from_label(name: str) -> ExtractedDocument:
 
 
 def from_recorded(name: str) -> ExtractedDocument:
-    text = answer(FIXTURES / DEFAULT_MODEL / f"baseline_{name}.json")
+    text = saved_answer(FIXTURES / DEFAULT_MODEL / f"baseline_{name}.json")
     return parse_response(LlmResponse(text, True, Usage(0, 0), {}))
 
 
