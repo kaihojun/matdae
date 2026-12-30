@@ -39,7 +39,7 @@ AI SDK와 모델, Next.js는 자주 바뀐다. 기억에 의존하지 말고 공
 `backend/`에서 실행한다. 0단계에서 설정한 뒤 실제 명령과 다르면 이 부분을 고친다.
 
 ```
-uv run ruff check .
-uv run mypy app
+uv run ruff check --config pyproject.toml . ../samples
+uv run mypy app ../samples/generator
 uv run pytest
 ```

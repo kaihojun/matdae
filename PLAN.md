@@ -44,7 +44,7 @@ AI 기반 발주서·거래명세서 자동 대조 시스템 (Matdae는 가칭)
 | 구분 | 선택 | 이유 |
 |---|---|---|
 | DB | PostgreSQL, SQLAlchemy 2, Alembic | 서류, 대조 결과, 처리 기록을 남겨야 함 |
-| 문서 추출 | Gemini API (`google-genai`) | PDF의 표를 직접 읽고 구조화된 결과 반환 |
+| 문서 추출 | Claude API (`anthropic`), Gemini API (`google-genai`) | PDF의 표를 직접 읽고 구조화된 결과 반환 |
 | 테스트 | pytest, Playwright | 많은 입력 사례를 표로 관리, 전체 흐름 확인 |
 | 코드 품질 | uv, Ruff, mypy, ESLint | 패키지 관리와 자동 검사 |
 | CI | GitHub Actions | 푸시할 때마다 검사와 테스트 |
@@ -58,8 +58,9 @@ Kubernetes, Redis, Celery, Kafka, 별도 벡터 DB도 넣지 않는다. 서류 2
 
 ### AI 모델
 
-- 기본: `gemini-3.8-flash`
-- 비교 대상: `claude-haiku-5-5` (Dotchi에서 사용한 모델)
+- 기본: `claude-haiku-5-5` (Dotchi에서 사용한 모델)
+- 비교 대상: `gemini-3.8-flash`
+- 최종 모델은 4단계에서 비교한 뒤 정한다
 - 모델은 환경변수로 바꿀 수 있게 하고, 추출 함수의 입력과 출력 형식은 모델과 상관없이 같게 한다
 - 임베딩 모델과 SDK 사용법은 구현 시점에 공식 문서를 확인하고 정한다
 - 유료 호출은 예상 비용을 먼저 보여주고 승인받은 뒤 실행한다
@@ -248,18 +249,18 @@ matdae/
 
 ### 0단계. 프로젝트 준비
 
-- [ ] 폴더 구조, uv, Ruff, mypy, pytest 설정
-- [ ] `.gitignore`, `.env.example` 작성
-- [ ] GitHub Actions에서 검사와 테스트 실행
+- [x] 폴더 구조, uv, Ruff, mypy, pytest 설정
+- [x] `.gitignore`, `.env.example` 작성
+- [x] GitHub Actions에서 검사와 테스트 실행
 
 **완료 기준:** 로컬과 CI에서 빈 테스트가 통과하고, `.env`가 Git에 포함되지 않는다.
 
 ### 1단계. 샘플 1쌍과 추출
 
-- [ ] 5장의 기준 예시로 발주서·거래명세서 PDF와 정답 생성
-- [ ] 추출 스키마 작성
-- [ ] Gemini 추출 함수와 명령줄 실행 도구 작성
-- [ ] 시간 초과, 재시도, 형식 오류 처리
+- [x] 5장의 기준 예시로 발주서·거래명세서 PDF와 정답 생성
+- [x] 추출 스키마 작성
+- [x] Claude·Gemini 추출 함수와 명령줄 실행 도구 작성
+- [x] 시간 초과, 재시도, 형식 오류 처리
 
 **완료 기준:** 두 문서의 품목 8행에서 수량·단위·단가·금액이 정답과 모두 같다. 단위가 문서에 없으면 `null`이다.
 

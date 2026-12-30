@@ -1,0 +1,48 @@
+{
+  "model": "gemini-3.8-flash",
+  "prompt_version": "v1",
+  "response": {
+    "status": "completed",
+    "created": "2026-12-30T07:52:35Z",
+    "id": "",
+    "model": "gemini-3.8-flash",
+    "output_text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0002\",\"order_no\":\"PO-2026-0001\",\"date\":\"2026-12-05\",\"supplier\":\"샘플볼트 B\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"53,500\",\"tax_amount\":\"5,350\",\"total_amount\":\"58,850\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"M8볼트 30mm\",\"spec\":null,\"quantity\":\"90\",\"unit\":null,\"unit_price\":\"150\",\"amount\":\"13,500\"},{\"page\":1,\"line_no\":2,\"item_name\":\"너트(M8)\",\"spec\":null,\"quantity\":\"100\",\"unit\":null,\"unit_price\":\"80\",\"amount\":\"8,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"와셔 평 M8\",\"spec\":null,\"quantity\":\"200\",\"unit\":null,\"unit_price\":\"35\",\"amount\":\"7,000\"},{\"page\":1,\"line_no\":4,\"item_name\":\"육각렌치 5mm\",\"spec\":null,\"quantity\":\"10\",\"unit\":null,\"unit_price\":\"2,500\",\"amount\":\"25,000\"}]}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "EpoLCpcLAVjVB3unDV72MEV1JzM0z91wK+RI9iGay3fMSXj9MIeFEgynYfLa7x/NavE+DMVUI5LWbg/Hdofx+ZddUpUevuaed+DNV9QX8U5SndkIJrZE+7qXZ8hARpTFKR0kicY8pxEH/JQ1DAsQ3YCii02kSnT7/om3Wj5qloxS+o4g8BWo2QiIv8E8ykmxNRr9/pM9WNO7oRNW6fX69fIIbGQnx8yuNt3cqqmzvzmSUa4vxymsdkWIpXpAw5XBbYnYYeQVk7b+OAjmtOYIU0NTeCwtHaUIaSo/v1KwB/3Y5+m6shpz0tdPsbQLqESjIoGODR+VU9HpxQPLyRs1cKhTDewfeqyHU9FxT/yttd8CVFEqZ+fOuCy6DVmTQ27QYYhaJaT9Gcn2aHi4/NkJ5IIa1zhEUdBqZrRBRrURucqMmqvWUrCcJzbu1QnT0wAQoiLJB8NN4MmOgH0JxIGE4z36gDWWJhgHoobQadKNY4y8xJ/3WgN7fMdH6UKeJSanRtrnw98MLzNTF3i5EPqx9YUuAkIlQAeIepFHhYvK2CSQMIj9f2AyDESpVMiN9fOxmXmNtvSe4iQ/1oTCAAycfDxSNOzC7D6c32IwropUETiYSb8sohDIDi+7VayNoEdh9shk/CxH9KL6BlAZ1Gw/Vi/SeBiQCZKh08c+Uawnj1wYrqHJ3JiuFp9x/X7aOBRYXs/ClwXXTJNd0ZPsa/crWYfrXYIK/NTCAgWWugB1ZOjMfq5fBvpzrCbJ7SnLRf4npHdogLnujDbW7J66ISSNL5x+tTbFr/rJ/2E+fP4wLG9TL8tiQB2h70i/MaSN9CHnBWtlfOQtW95MiCxh2IGzVPPOZxFsW3SITp5dvAFJm6ini1OUwtEmK0BwgphXsztSDBmMW+ESPDFhMNo26lgWAGOt5sgH4pj9jiMCGhMLGG7A9jbhldEcYxRV7ZllV5rCvwjiOiBPUyX2BvkLF4Gzu2dX8//LfY73lsM8d/8/FLcDG5EuP4XpZAywwsZhO1UnI6uylDx7diOdKml5GNahB/IA+/hEUNZu6uynAIdoZctjZ6hKSHuYbXugcAWq3IdbCBCL1ajcTW+at1HdJ+KX9sjTAxLHq7IjoiButgBVvi2w1X9AVZ3qhu4yipZJ5D/wo6pup81CXQkLfwTQhGF+f3pRKtUFjmq+k1yhWh21gn8zRjpoJQ2d4+W0LohmdqZpzwT415HFvxKue6Lun2FB7oYOvnb9VrdQ83CkxSB4Y6nVkPtdKmX6pLzcJK60MPaOHPgot6Ln5n4EHYNYnDZ/Ir6wQuTGdIHGyfXyAD1x9dyllCEgAp1oCIsdi/XHEirTApQtjdzfJWqvkgVgA3OskztwhKjBZNeDNczBbHZhjjrilgsLaqtPQ4H3eCEchyw61suoFBP7EIXGSt12fbxqYm0jtvcpgmkKJ5WU4OIK0YUoAiXLKqzwdeXmxqLHbvVr1l+S3ol1dOg6Ga8J183ZG138OeYgRWlNSfF+E8FsXieQdUZT+qRFylNPiAvof8ZOcNLGBck3dV8Ps+462XrJge0xaY6682PX+DbkDIhOgF4dVwJ7RiHYTWaEEuzwMgrGwi1rBIzy372qOxYWbjpeFC/cwo5ec9n6Ey64qdIMFmcBH7Aff1tXV0xo00jK2p0YDEjK8jFprT7AV5C9u2gJTi4QYbDQeHY8m8EVh5ddA7UOI9knCbXJ5ygaAQVE2f/xixrE4BeKi4EYMjHMCgolrhfSNrkGqluLutz2GQpBb1nZuQAnbLcuKzjKNnlNRWdXFDXe+44dqAD6AyL6qE/y5xMfEbz8BB5SBJFS+g8CTUWD723C5lAFy1kpQmn5p0Oh9La8ez12fPFHNW9M2VrvfYFoDtW7iMBQlnQCyfsj28pSU4obuKTUOF6Em7Yc",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0002\",\"order_no\":\"PO-2026-0001\",\"date\":\"2026-12-05\",\"supplier\":\"샘플볼트 B\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"53,500\",\"tax_amount\":\"5,350\",\"total_amount\":\"58,850\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"M8볼트 30mm\",\"spec\":null,\"quantity\":\"90\",\"unit\":null,\"unit_price\":\"150\",\"amount\":\"13,500\"},{\"page\":1,\"line_no\":2,\"item_name\":\"너트(M8)\",\"spec\":null,\"quantity\":\"100\",\"unit\":null,\"unit_price\":\"80\",\"amount\":\"8,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"와셔 평 M8\",\"spec\":null,\"quantity\":\"200\",\"unit\":null,\"unit_price\":\"35\",\"amount\":\"7,000\"},{\"page\":1,\"line_no\":4,\"item_name\":\"육각렌치 5mm\",\"spec\":null,\"quantity\":\"10\",\"unit\":null,\"unit_price\":\"2,500\",\"amount\":\"25,000\"}]}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-12-30T07:52:35Z",
+    "usage": {
+      "initial_input_tokens": 800,
+      "input_tokens_by_modality": [
+        {
+          "modality": "image",
+          "tokens": 532
+        },
+        {
+          "modality": "text",
+          "tokens": 268
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 800,
+      "total_output_tokens": 311,
+      "total_thought_tokens": 599,
+      "total_tokens": 1710,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

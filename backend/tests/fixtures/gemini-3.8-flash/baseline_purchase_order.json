@@ -1,0 +1,48 @@
+{
+  "model": "gemini-3.8-flash",
+  "prompt_version": "v2",
+  "response": {
+    "status": "completed",
+    "created": "2026-12-30T08:04:08Z",
+    "id": "",
+    "model": "gemini-3.8-flash",
+    "output_text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0001\",\"order_no\":\"PO-2026-0001\",\"date\":\"2026-12-01\",\"supplier\":\"샘플볼트 B\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"54,000\",\"tax_amount\":\"5,400\",\"total_amount\":\"59,400\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"볼트 M8×30\",\"spec\":null,\"quantity\":\"100\",\"unit\":\"EA\",\"unit_price\":\"150\",\"amount\":\"15,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"너트 M8\",\"spec\":null,\"quantity\":\"100\",\"unit\":\"EA\",\"unit_price\":\"80\",\"amount\":\"8,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"평와셔 M8\",\"spec\":null,\"quantity\":\"200\",\"unit\":\"EA\",\"unit_price\":\"30\",\"amount\":\"6,000\"},{\"page\":1,\"line_no\":4,\"item_name\":\"육각렌치 5mm\",\"spec\":null,\"quantity\":\"10\",\"unit\":\"EA\",\"unit_price\":\"2,500\",\"amount\":\"25,000\"}]}",
+    "service_tier": "standard",
+    "steps": [
+      {
+        "signature": "Eq0BCqoBAVjVB3sbWiG+oM+YG8JQCHKZtf2nkJr5ddESsn3t6w9fXmmIh+VtosWW5D59BIIcKaLmqdxOALSGyMMpLU1Mkfo6IGVv4AZMshmy/5xSf7AoTzMmZSRz8MREv/oHw/aL8XVX+hK3Xn/U+yAPRjBHVdog9yNHWs2uCxKHlXQ2dqcu7iqFZVBKaGR402Fow0MfLVspjlzWp9OQNt6ZWDb/burfKGKVTngdCyE=",
+        "type": "thought"
+      },
+      {
+        "content": [
+          {
+            "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0001\",\"order_no\":\"PO-2026-0001\",\"date\":\"2026-12-01\",\"supplier\":\"샘플볼트 B\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"54,000\",\"tax_amount\":\"5,400\",\"total_amount\":\"59,400\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"볼트 M8×30\",\"spec\":null,\"quantity\":\"100\",\"unit\":\"EA\",\"unit_price\":\"150\",\"amount\":\"15,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"너트 M8\",\"spec\":null,\"quantity\":\"100\",\"unit\":\"EA\",\"unit_price\":\"80\",\"amount\":\"8,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"평와셔 M8\",\"spec\":null,\"quantity\":\"200\",\"unit\":\"EA\",\"unit_price\":\"30\",\"amount\":\"6,000\"},{\"page\":1,\"line_no\":4,\"item_name\":\"육각렌치 5mm\",\"spec\":null,\"quantity\":\"10\",\"unit\":\"EA\",\"unit_price\":\"2,500\",\"amount\":\"25,000\"}]}",
+            "type": "text"
+          }
+        ],
+        "type": "model_output"
+      }
+    ],
+    "updated": "2026-12-30T08:04:08Z",
+    "usage": {
+      "initial_input_tokens": 823,
+      "input_tokens_by_modality": [
+        {
+          "modality": "image",
+          "tokens": 532
+        },
+        {
+          "modality": "text",
+          "tokens": 291
+        }
+      ],
+      "total_cached_tokens": 0,
+      "total_input_tokens": 823,
+      "total_output_tokens": 309,
+      "total_thought_tokens": 0,
+      "total_tokens": 1132,
+      "total_tool_use_tokens": 0
+    },
+    "object": "interaction"
+  }
+}

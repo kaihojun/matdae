@@ -1,0 +1,140 @@
+{
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0001",
+      "order_no": "PO-2026-0001",
+      "date": "2026-12-01",
+      "supplier": "샘플볼트 B",
+      "buyer": "샘플상사 A",
+      "supply_amount": "54000",
+      "tax_amount": "5400",
+      "total_amount": "59400",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "볼트 M8×30",
+          "spec": null,
+          "quantity": "100",
+          "unit": "EA",
+          "unit_price": "150",
+          "amount": "15000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "너트 M8",
+          "spec": null,
+          "quantity": "100",
+          "unit": "EA",
+          "unit_price": "80",
+          "amount": "8000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "평와셔 M8",
+          "spec": null,
+          "quantity": "200",
+          "unit": "EA",
+          "unit_price": "30",
+          "amount": "6000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "육각렌치 5mm",
+          "spec": null,
+          "quantity": "10",
+          "unit": "EA",
+          "unit_price": "2500",
+          "amount": "25000"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0001",
+      "order_no": "PO-2026-0001",
+      "date": "2026-12-05",
+      "supplier": "샘플볼트 B",
+      "buyer": "샘플상사 A",
+      "supply_amount": "53500",
+      "tax_amount": "5350",
+      "total_amount": "58850",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "M8볼트 30mm",
+          "spec": null,
+          "quantity": "90",
+          "unit": null,
+          "unit_price": "150",
+          "amount": "13500"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "너트(M8)",
+          "spec": null,
+          "quantity": "100",
+          "unit": null,
+          "unit_price": "80",
+          "amount": "8000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "와셔 평 M8",
+          "spec": null,
+          "quantity": "200",
+          "unit": null,
+          "unit_price": "35",
+          "amount": "7000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "육각렌치 5mm",
+          "spec": null,
+          "quantity": "10",
+          "unit": null,
+          "unit_price": "2500",
+          "amount": "25000"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 1,
+      "codes": [
+        "QTY_DIFF"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 3,
+      "codes": [
+        "PRICE_DIFF"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ]
+}

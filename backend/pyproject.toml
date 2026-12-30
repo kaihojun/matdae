@@ -3,7 +3,14 @@ name = "matdae-backend"
 version = "0.1.0"
 description = "발주서와 거래명세서를 비교하는 Matdae의 백엔드"
 requires-python = ">=3.13,<3.14"
-dependencies = []
+dependencies = [
+    "anthropic>=2.25.0",
+    "google-genai>=3.12.0",
+    "pydantic>=2.14.4",
+]
+
+[tool.uv]
+default-groups = ["dev", "samples"]
 
 [tool.ruff]
 line-length = 100
@@ -23,4 +30,7 @@ dev = [
     "mypy>=2.5.0",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
+]
+samples = [
+    "playwright>=1.66.1",
 ]

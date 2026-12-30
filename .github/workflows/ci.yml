@@ -19,8 +19,8 @@ jobs:
       - name: 패키지 설치
         run: uv sync --locked
       - name: Ruff
-        run: uv run ruff check .
+        run: uv run ruff check --config pyproject.toml . ../samples
       - name: mypy
-        run: uv run mypy app
+        run: uv run mypy app ../samples/generator
       - name: pytest
         run: uv run pytest
