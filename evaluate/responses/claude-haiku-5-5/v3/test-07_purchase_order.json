@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 2.17,
+      "input_tokens": 5101,
+      "output_tokens": 448,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiY5U53TAvrSUGdGzpKHK",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0117\",\"order_no\":\"PO-2026-0117\",\"date\":\"2026-12-18\",\"supplier\":\"샘플위생 E\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"1,230,600\",\"tax_amount\":\"123,060\",\"total_amount\":\"1,353,660\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"손세정제\",\"spec\":\"500ml\",\"quantity\":\"10\",\"unit\":\"EA\",\"unit_price\":\"3,510\",\"amount\":\"35,100\"},{\"page\":1,\"line_no\":2,\"item_name\":\"유리세정제\",\"spec\":\"500ml\",\"quantity\":\"50\",\"unit\":\"EA\",\"unit_price\":\"3,410\",\"amount\":\"170,500\"},{\"page\":1,\"line_no\":3,\"item_name\":\"수세미\",\"spec\":null,\"quantity\":\"50\",\"unit\":\"봉\",\"unit_price\":\"5,060\",\"amount\":\"253,000\"},{\"page\":1,\"line_no\":4,\"item_name\":\"라텍스장갑\",\"spec\":\"L\",\"quantity\":\"80\",\"unit\":\"박스\",\"unit_price\":\"8,000\",\"amount\":\"640,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"점보롤화장지\",\"spec\":\"300m\",\"quantity\":\"5\",\"unit\":\"박스\",\"unit_price\":\"26,400\",\"amount\":\"132,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5101,
+      "output_tokens": 448,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

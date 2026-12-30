@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 1.99,
+      "input_tokens": 5121,
+      "output_tokens": 505,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiY5XmUtJyvzHtvVxuYBb",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0128\",\"order_no\":\"PO-2026-0128\",\"date\":\"2026-12-09\",\"supplier\":\"샘플볼트 B\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"479,000\",\"tax_amount\":\"47,900\",\"total_amount\":\"526,900\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"접시머리볼트\",\"spec\":\"M6×20\",\"quantity\":\"300\",\"unit\":\"EA\",\"unit_price\":\"90\",\"amount\":\"27,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"평와셔\",\"spec\":\"M8\",\"quantity\":\"200\",\"unit\":\"EA\",\"unit_price\":\"30\",\"amount\":\"6,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"육각너트\",\"spec\":\"M10\",\"quantity\":\"200\",\"unit\":\"EA\",\"unit_price\":\"110\",\"amount\":\"22,000\"},{\"page\":1,\"line_no\":4,\"item_name\":\"육각볼트\",\"spec\":\"M12×60\",\"quantity\":\"1,000\",\"unit\":\"EA\",\"unit_price\":\"380\",\"amount\":\"380,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"육각볼트\",\"spec\":\"M8×35\",\"quantity\":\"200\",\"unit\":\"EA\",\"unit_price\":\"160\",\"amount\":\"32,000\"},{\"page\":1,\"line_no\":6,\"item_name\":\"사각와셔\",\"spec\":\"M10\",\"quantity\":\"100\",\"unit\":\"EA\",\"unit_price\":\"120\",\"amount\":\"12,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5121,
+      "output_tokens": 505,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

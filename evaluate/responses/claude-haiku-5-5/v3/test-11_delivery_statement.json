@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 2.71,
+      "input_tokens": 5126,
+      "output_tokens": 666,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiY5VVpVqHi37jbE9qMkx",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0121\",\"order_no\":\"PO-2026-0121\",\"date\":\"2026-12-03\",\"supplier\":\"샘플포장 C\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"892,400\",\"tax_amount\":\"89,240\",\"total_amount\":\"981,640\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"모서리 보호대 50*50mm\",\"spec\":null,\"quantity\":\"500\",\"unit\":null,\"unit_price\":\"280\",\"amount\":\"140,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"택배박스 5호\",\"spec\":null,\"quantity\":\"300\",\"unit\":null,\"unit_price\":\"890\",\"amount\":\"267,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"테이프(박스용) 48mm×80m\",\"spec\":null,\"quantity\":\"2\",\"unit\":null,\"unit_price\":\"48,400\",\"amount\":\"96,800\"},{\"page\":1,\"line_no\":4,\"item_name\":\"실리카 겔 5g\",\"spec\":null,\"quantity\":\"2\",\"unit\":null,\"unit_price\":\"8,200\",\"amount\":\"16,400\"},{\"page\":1,\"line_no\":5,\"item_name\":\"안전봉투 2호\",\"spec\":null,\"quantity\":\"300\",\"unit\":null,\"unit_price\":\"180\",\"amount\":\"54,000\"},{\"page\":1,\"line_no\":6,\"item_name\":\"에어 캡 50cm*50m\",\"spec\":null,\"quantity\":\"12\",\"unit\":null,\"unit_price\":\"14,500\",\"amount\":\"174,000\"},{\"page\":1,\"line_no\":7,\"item_name\":\"완충 종이 38cm*100m\",\"spec\":null,\"quantity\":\"5\",\"unit\":null,\"unit_price\":\"11,200\",\"amount\":\"56,000\"},{\"page\":1,\"line_no\":8,\"item_name\":\"스트레치필름 500mm×300m\",\"spec\":null,\"quantity\":\"10\",\"unit\":null,\"unit_price\":\"8,820\",\"amount\":\"88,200\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5126,
+      "output_tokens": 666,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

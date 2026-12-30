@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 2.81,
+      "input_tokens": 5167,
+      "output_tokens": 743,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiY5XMjdUXpRpdEcZnqHF",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0127\",\"order_no\":\"PO-2026-0127\",\"date\":\"2026-12-08\",\"supplier\":\"샘플문구 D\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"698,800\",\"tax_amount\":\"69,880\",\"total_amount\":\"768,680\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"A3 복사용지 80g\",\"spec\":null,\"quantity\":\"8\",\"unit\":\"박스\",\"unit_price\":\"31,900\",\"amount\":\"255,200\"},{\"page\":1,\"line_no\":2,\"item_name\":\"볼펜 흑색 0.7mm\",\"spec\":null,\"quantity\":\"5\",\"unit\":\"박스\",\"unit_price\":\"5,400\",\"amount\":\"27,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"코팅필름 A4 100매\",\"spec\":null,\"quantity\":\"2\",\"unit\":\"박스\",\"unit_price\":\"11,700\",\"amount\":\"23,400\"},{\"page\":1,\"line_no\":4,\"item_name\":\"수정테이프 5mm×8m\",\"spec\":null,\"quantity\":\"30\",\"unit\":\"EA\",\"unit_price\":\"1,620\",\"amount\":\"48,600\"},{\"page\":1,\"line_no\":5,\"item_name\":\"볼펜 적색 0.7mm\",\"spec\":null,\"quantity\":\"3\",\"unit\":\"박스\",\"unit_price\":\"6,600\",\"amount\":\"19,800\"},{\"page\":1,\"line_no\":6,\"item_name\":\"점착메모지 76×76mm\",\"spec\":null,\"quantity\":\"50\",\"unit\":\"EA\",\"unit_price\":\"1,080\",\"amount\":\"54,000\"},{\"page\":1,\"line_no\":7,\"item_name\":\"건전지 AA\",\"spec\":null,\"quantity\":\"12\",\"unit\":\"박스\",\"unit_price\":\"14,400\",\"amount\":\"172,800\"},{\"page\":1,\"line_no\":8,\"item_name\":\"클리어파일 A4 40매\",\"spec\":null,\"quantity\":\"20\",\"unit\":\"EA\",\"unit_price\":\"2,700\",\"amount\":\"54,000\"},{\"page\":1,\"line_no\":9,\"item_name\":\"형광펜 노랑\",\"spec\":null,\"quantity\":\"50\",\"unit\":\"EA\",\"unit_price\":\"880\",\"amount\":\"44,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5167,
+      "output_tokens": 743,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

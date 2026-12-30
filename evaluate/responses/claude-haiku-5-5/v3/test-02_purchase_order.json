@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 2.09,
+      "input_tokens": 5087,
+      "output_tokens": 534,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiY5S7R2W5ZdEpatceUFK",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0112\",\"order_no\":\"PO-2026-0112\",\"date\":\"2026-12-13\",\"supplier\":\"샘플포장 C\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"702,740\",\"tax_amount\":\"70,274\",\"total_amount\":\"773,014\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"실리카겔 5g\",\"spec\":null,\"quantity\":\"3\",\"unit\":\"봉\",\"unit_price\":\"7,380\",\"amount\":\"22,140\"},{\"page\":1,\"line_no\":2,\"item_name\":\"파렛트커버 110×110cm\",\"spec\":null,\"quantity\":\"10\",\"unit\":\"EA\",\"unit_price\":\"1,870\",\"amount\":\"18,700\"},{\"page\":1,\"line_no\":3,\"item_name\":\"스트레치필름 500mm×300m\",\"spec\":null,\"quantity\":\"20\",\"unit\":\"롤\",\"unit_price\":\"8,820\",\"amount\":\"176,400\"},{\"page\":1,\"line_no\":4,\"item_name\":\"모서리보호대 50×50mm\",\"spec\":null,\"quantity\":\"300\",\"unit\":\"EA\",\"unit_price\":\"230\",\"amount\":\"69,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"안전봉투 2호\",\"spec\":null,\"quantity\":\"1,000\",\"unit\":\"EA\",\"unit_price\":\"180\",\"amount\":\"180,000\"},{\"page\":1,\"line_no\":6,\"item_name\":\"지퍼백 15×20cm\",\"spec\":null,\"quantity\":\"50\",\"unit\":\"봉\",\"unit_price\":\"4,730\",\"amount\":\"236,500\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5087,
+      "output_tokens": 534,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

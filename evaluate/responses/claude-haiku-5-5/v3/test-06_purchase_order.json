@@ -1,0 +1,49 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 4.08,
+      "input_tokens": 5181,
+      "output_tokens": 919,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiY5TcDQibatnzrKnzbTU",
+    "content": [
+      {
+        "signature": "CAQS/AoKEAgkGAI4AUIIdGhpbmtpbmcSDCGKuiMyZlZjoEE0cRoMyP4Xi4KjLUDK4sOvIjDwCp+7SWRiI6sBFUwwuXt7JIbdHtQrDb9hVkGzyFJ3h9rljLiCvFDf+fah/y5qdqoqmQrDuKpFGjXElFqvKad4VSXJKQVfrPHVpSJRiFofEDobDf3j5RDODF87MEvZa9+d6XIDH901Z/CwuyF+nrafoRDjIYfsgFNNMgwPFHU297wZrrLH+8UgAsPjW+o8ZY5CescgIjRfdXBHy5R1aai+LkmUme0sErb/DH1AxOlHE9CbStfwxRwkknfa6wzECe5xL3xsaX6kg4IiqsyO3wMyZw/BbdieIu6hXLUj+i8I7MSyh82dD+QPvELJfbOG6zDxR3oIEbgvZeRKpVw08cYyaVKS6GSj6+kpFsA2KFUgc2m2X/yfrg+MMssqk3wFpS5GNpUPazYycY+6KWdyjPwYUX1DrnA3YxXjjxwy5TOwJ70m+GJCgU9UIOo6SdgjMTEU80zrulxc8ZI25TGcMTTHMi/CCFj0OVDWkggLI1hCq4c1n1j8XrQyNFdhonVInNwJZSUS9/kElxY9lOGBQzfoJaGtLfPKeB47lOvfSpedN9NmcqNORbX/ag7dG8jNjEZkCw2J6ybTostym+AE98Naj0ou3dcIkCrTXiS6Lx3mJLVDl3tkilq3kQYQ7hTkxt6wfBR89ve1yGiSRtDGuSFpJveYsqpt3/v+iv03T/u7BcOxxQcfgh70aK+5rAqGlHYUcs4HPgG/bN71HAXte4pIr3kmrLpqPTIHJx3v+GSx7cQS4dWc2onHixkODZcMKZsvhXw7L+o7U1DXCF4b+W0kR11ujcbMaP1mlGIFK7d07/JyIL1XALxyqLFqOeMDQzx9CBh33dvn8DVTZqhj1Zxqy04SBJBxkJMnFhgxraUP740A4RIEJORdmZmDNGsJCzuhJcbn5Be2E5ZGS0jnnY4OHSbhIoS3qqNseCn6VoZB/hStkc7G8iVjOYpe17mgLthzZq25b8fkkxq2iz0EnaBJ1cF3AHK7Sv5yfOW5tWmT8TDEJGveWIOH5/zJhZoih5yAsTyNr0P/aIH0TYzOrgFD7+SU6xvRNmWIzOgHX15DTpXI4YRUgCxYP7xWqwCZ4+vkXTFtzoQJz+yKyTIyyWpdFabdlPC719gwNu/GCD+W/jvclct2aOvjIeGNW5AQhOPmiepncWS2eALhEzv7ow/cTz+4G9x//8sXtW+mSP4ItnarJ1OQPC0vBwmZN7BbNdw2gb5X2rR04rZkQ+l6CgUxJ5D6PfAPY7sC90dplm80PMkKtfPLBWwPIWPo0etnQSfqz7RdqyHEvcFsW+xfiWnqiiqNNYNVdpGNsdYubHfjjgj23EaaGYbX+FNlClSKDTeWmeFY+ZzFbuXFF4jOWSTbSWjhDAGZBCoH6Das1zf8d0S0YTB+swUkqdqGmhRJFhg9aW12mRd2YzjN89Fq0Bc3Ps3J2jlAPCZazIret0dursZBiq/Fl4k4beU3s+gft3ee7FdfHmOwJTo+haDdSbnLRXaDjMjZCLVk6HGfB9KyrxIlLbd8EgKpnteaM1unCw+7g5dPLzJICrS61RZUu5hZcqTctnqm9mNIiKW3hM9n8SNW/7NI1Wgg+CBMKpz5V8+Hv1eqUr+7agu5lsW/OzugaL9K0xZpJXWOb0tztiztSffJilWg7v5k9QpCMPZ5x7wy8roA+nVG5+1JsYLeRWmDyZKe9VVS+gjACCJ/Ac5/xur9gfod6jKGPKliW435prFnYe/1red7miYHEDUQ5pquZ5nbb/cz0DMAUaG8CS9wZRBbptPnsLvP/eM+qtpsPLLt3h5RbHO8e42F/vIYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0116\",\"order_no\":\"PO-2026-0116\",\"date\":\"2026-12-17\",\"supplier\":\"샘플포장 C\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"1,371,000\",\"tax_amount\":\"137,100\",\"total_amount\":\"1,508,100\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"PP밴드\",\"spec\":\"15.5mm\",\"quantity\":\"12\",\"unit\":\"롤\",\"unit_price\":\"23,100\",\"amount\":\"277,200\"},{\"page\":1,\"line_no\":2,\"item_name\":\"실리카겔\",\"spec\":\"5g\",\"quantity\":\"12\",\"unit\":\"봉\",\"unit_price\":\"8,200\",\"amount\":\"98,400\"},{\"page\":1,\"line_no\":3,\"item_name\":\"안전봉투\",\"spec\":\"2호\",\"quantity\":\"1,000\",\"unit\":\"EA\",\"unit_price\":\"210\",\"amount\":\"210,000\"},{\"page\":1,\"line_no\":4,\"item_name\":\"스트레치필름\",\"spec\":\"500mm×300m\",\"quantity\":\"10\",\"unit\":\"롤\",\"unit_price\":\"8,820\",\"amount\":\"88,200\"},{\"page\":1,\"line_no\":5,\"item_name\":\"택배박스\",\"spec\":\"3호\",\"quantity\":\"1,000\",\"unit\":\"EA\",\"unit_price\":\"430\",\"amount\":\"430,000\"},{\"page\":1,\"line_no\":6,\"item_name\":\"모서리보호대\",\"spec\":\"50×50mm\",\"quantity\":\"200\",\"unit\":\"EA\",\"unit_price\":\"280\",\"amount\":\"56,000\"},{\"page\":1,\"line_no\":7,\"item_name\":\"크라프트지\",\"spec\":\"90cm×100m\",\"quantity\":\"8\",\"unit\":\"롤\",\"unit_price\":\"26,400\",\"amount\":\"211,200\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5181,
+      "output_tokens": 919,
+      "output_tokens_details": {
+        "thinking_tokens": 329
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

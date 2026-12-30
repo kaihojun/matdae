@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 1.84,
+      "input_tokens": 5167,
+      "output_tokens": 451,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiY5VqUS7XTP5ocEUDDen",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0122\",\"order_no\":\"PO-2026-0122\",\"date\":\"2026-12-08\",\"supplier\":\"샘플문구 D\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"2,270,800\",\"tax_amount\":\"227,080\",\"total_amount\":\"2,497,880\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"코팅필름\",\"spec\":\"A4 100매\",\"quantity\":\"8\",\"unit\":null,\"unit_price\":\"11,700\",\"amount\":\"93,600\"},{\"page\":1,\"line_no\":2,\"item_name\":\"형광펜\",\"spec\":\"노랑\",\"quantity\":\"30\",\"unit\":null,\"unit_price\":\"880\",\"amount\":\"26,400\"},{\"page\":1,\"line_no\":3,\"item_name\":\"복사용지 A3\",\"spec\":\"80g\",\"quantity\":\"2\",\"unit\":null,\"unit_price\":\"29,000\",\"amount\":\"58,000\"},{\"page\":1,\"line_no\":4,\"item_name\":\"바인더\",\"spec\":\"A4 3공\",\"quantity\":\"80\",\"unit\":null,\"unit_price\":\"2,660\",\"amount\":\"212,800\"},{\"page\":1,\"line_no\":5,\"item_name\":\"복사용지 A4\",\"spec\":\"80g\",\"quantity\":\"80\",\"unit\":null,\"unit_price\":\"23,500\",\"amount\":\"1,880,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5167,
+      "output_tokens": 451,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

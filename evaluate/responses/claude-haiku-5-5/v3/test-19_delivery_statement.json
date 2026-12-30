@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 2.05,
+      "input_tokens": 5122,
+      "output_tokens": 452,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiY5YDL8vKmE1PiD3fbZJ",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0129\",\"order_no\":\"PO-2026-0129\",\"date\":\"2026-12-15\",\"supplier\":\"샘플문구 D\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"410,600\",\"tax_amount\":\"41,060\",\"total_amount\":\"451,660\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"A3 복사용지\",\"spec\":\"80g\",\"quantity\":\"8\",\"unit\":\"박스\",\"unit_price\":\"31,900\",\"amount\":\"255,200\"},{\"page\":1,\"line_no\":2,\"item_name\":\"고체풀\",\"spec\":\"35g\",\"quantity\":\"30\",\"unit\":\"EA\",\"unit_price\":\"1,540\",\"amount\":\"46,200\"},{\"page\":1,\"line_no\":3,\"item_name\":\"형광 펜\",\"spec\":\"노랑\",\"quantity\":\"10\",\"unit\":\"EA\",\"unit_price\":\"720\",\"amount\":\"7,200\"},{\"page\":1,\"line_no\":4,\"item_name\":\"적색볼펜\",\"spec\":\"0.7mm\",\"quantity\":\"12\",\"unit\":\"박스\",\"unit_price\":\"6,000\",\"amount\":\"72,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"볼펜 흑색\",\"spec\":\"0.7mm\",\"quantity\":\"60\",\"unit\":\"EA\",\"unit_price\":\"500\",\"amount\":\"30,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5122,
+      "output_tokens": 452,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

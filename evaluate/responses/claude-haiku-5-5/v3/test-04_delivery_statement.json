@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 2.05,
+      "input_tokens": 5030,
+      "output_tokens": 382,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiY5Sy9UAFBHmzZXhhBaE",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0114\",\"order_no\":\"PO-2026-0114\",\"date\":\"2026-12-22\",\"supplier\":\"샘플위생 E\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"584,000\",\"tax_amount\":\"58,400\",\"total_amount\":\"642,400\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"유리세척제 500ml\",\"spec\":null,\"quantity\":\"50\",\"unit\":null,\"unit_price\":\"3,100\",\"amount\":\"155,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"수세미\",\"spec\":null,\"quantity\":\"80\",\"unit\":null,\"unit_price\":\"4,140\",\"amount\":\"331,200\"},{\"page\":1,\"line_no\":3,\"item_name\":\"화장지(점보롤) 300M\",\"spec\":null,\"quantity\":\"2\",\"unit\":null,\"unit_price\":\"26,400\",\"amount\":\"52,800\"},{\"page\":1,\"line_no\":4,\"item_name\":\"물휴지 100매\",\"spec\":null,\"quantity\":\"3\",\"unit\":null,\"unit_price\":\"15,000\",\"amount\":\"45,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5030,
+      "output_tokens": 382,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

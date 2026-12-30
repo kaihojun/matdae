@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 2.73,
+      "input_tokens": 5311,
+      "output_tokens": 791,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiY5XZiT8RL9fz68K7E59",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0127\",\"order_no\":\"PO-2026-0127\",\"date\":\"2026-12-14\",\"supplier\":\"샘플문구 D\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"2,210,800\",\"tax_amount\":\"221,080\",\"total_amount\":\"2,431,880\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"화일(클리어)\",\"spec\":\"A4 40매\",\"quantity\":\"20\",\"unit\":null,\"unit_price\":\"2,700\",\"amount\":\"54,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"형광 펜\",\"spec\":\"노랑\",\"quantity\":\"50\",\"unit\":null,\"unit_price\":\"880\",\"amount\":\"44,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"점착메모지\",\"spec\":\"76×76mm\",\"quantity\":\"50\",\"unit\":null,\"unit_price\":\"1,080\",\"amount\":\"54,000\"},{\"page\":1,\"line_no\":4,\"item_name\":\"수정테이프\",\"spec\":\"5mm×8m\",\"quantity\":\"30\",\"unit\":null,\"unit_price\":\"1,620\",\"amount\":\"48,600\"},{\"page\":1,\"line_no\":5,\"item_name\":\"라미네이팅필름\",\"spec\":\"A4/100매\",\"quantity\":\"2\",\"unit\":null,\"unit_price\":\"11,700\",\"amount\":\"23,400\"},{\"page\":1,\"line_no\":6,\"item_name\":\"건전지\",\"spec\":\"AA\",\"quantity\":\"12\",\"unit\":null,\"unit_price\":\"14,400\",\"amount\":\"172,800\"},{\"page\":1,\"line_no\":7,\"item_name\":\"볼펜(흑)\",\"spec\":\"0.7mm\",\"quantity\":\"5\",\"unit\":null,\"unit_price\":\"5,400\",\"amount\":\"27,000\"},{\"page\":1,\"line_no\":8,\"item_name\":\"적색볼펜\",\"spec\":\"0.7mm\",\"quantity\":\"3\",\"unit\":null,\"unit_price\":\"6,600\",\"amount\":\"19,800\"},{\"page\":1,\"line_no\":9,\"item_name\":\"A4용지\",\"spec\":\"75g\",\"quantity\":\"80\",\"unit\":null,\"unit_price\":\"18,900\",\"amount\":\"1,512,000\"},{\"page\":1,\"line_no\":10,\"item_name\":\"복사용지 A3\",\"spec\":\"80g\",\"quantity\":\"8\",\"unit\":null,\"unit_price\":\"31,900\",\"amount\":\"255,200\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5311,
+      "output_tokens": 791,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

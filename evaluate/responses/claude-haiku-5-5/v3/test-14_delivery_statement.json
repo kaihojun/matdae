@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 2.29,
+      "input_tokens": 5156,
+      "output_tokens": 528,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiY5Wb4Y4WJ91ZVmJTi8M",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0124\",\"order_no\":\"PO-2026-0124\",\"date\":\"2026-12-08\",\"supplier\":\"샘플위생 E\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"922,030\",\"tax_amount\":\"92,203\",\"total_amount\":\"1,014,233\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"유리세척제\",\"spec\":\"500ml\",\"quantity\":\"20\",\"unit\":\"EA\",\"unit_price\":\"2,790\",\"amount\":\"55,800\"},{\"page\":1,\"line_no\":2,\"item_name\":\"라텍스 장갑\",\"spec\":\"L\",\"quantity\":\"20\",\"unit\":\"박스\",\"unit_price\":\"8,800\",\"amount\":\"176,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"공기탈취제\",\"spec\":\"300ml\",\"quantity\":\"80\",\"unit\":\"EA\",\"unit_price\":\"3,780\",\"amount\":\"302,400\"},{\"page\":1,\"line_no\":4,\"item_name\":\"밀대걸레\",\"spec\":\"60cm\",\"quantity\":\"3\",\"unit\":\"EA\",\"unit_price\":\"8,010\",\"amount\":\"24,030\"},{\"page\":1,\"line_no\":5,\"item_name\":\"비닐봉투(쓰레기)\",\"spec\":\"50리터\",\"quantity\":\"10\",\"unit\":\"봉\",\"unit_price\":\"8,300\",\"amount\":\"83,000\"},{\"page\":1,\"line_no\":6,\"item_name\":\"핸드워시\",\"spec\":\"500ml\",\"quantity\":\"80\",\"unit\":\"EA\",\"unit_price\":\"3,510\",\"amount\":\"280,800\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5156,
+      "output_tokens": 528,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 2.01,
+      "input_tokens": 5151,
+      "output_tokens": 516,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiY5UzSQmYck85MZX4Bzx",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0120\",\"order_no\":\"PO-2026-0120\",\"date\":\"2026-12-01\",\"supplier\":\"샘플위생 E\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"1,150,000\",\"tax_amount\":\"115,000\",\"total_amount\":\"1,265,000\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"쓰레기봉투 50L\",\"spec\":null,\"quantity\":\"30\",\"unit\":null,\"unit_price\":\"8,300\",\"amount\":\"249,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"방향제 300ml\",\"spec\":null,\"quantity\":\"50\",\"unit\":null,\"unit_price\":\"4,620\",\"amount\":\"231,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"니트릴장갑 L\",\"spec\":null,\"quantity\":\"50\",\"unit\":null,\"unit_price\":\"9,000\",\"amount\":\"450,000\"},{\"page\":1,\"line_no\":4,\"item_name\":\"니트릴장갑 M\",\"spec\":null,\"quantity\":\"10\",\"unit\":null,\"unit_price\":\"9,900\",\"amount\":\"99,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"수세미\",\"spec\":null,\"quantity\":\"10\",\"unit\":null,\"unit_price\":\"4,600\",\"amount\":\"46,000\"},{\"page\":1,\"line_no\":6,\"item_name\":\"물티슈 100매\",\"spec\":null,\"quantity\":\"5\",\"unit\":null,\"unit_price\":\"15,000\",\"amount\":\"75,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5151,
+      "output_tokens": 516,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

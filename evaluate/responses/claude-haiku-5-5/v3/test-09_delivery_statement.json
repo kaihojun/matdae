@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 1.58,
+      "input_tokens": 5023,
+      "output_tokens": 328,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiY5UsceMcAAfKraC3yxY",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0119\",\"order_no\":\"PO-2026-0119\",\"date\":\"2026-12-25\",\"supplier\":\"샘플문구 D\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"1,264,800\",\"tax_amount\":\"126,480\",\"total_amount\":\"1,391,280\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"코팅 필름 A4 100매\",\"spec\":null,\"quantity\":\"6\",\"unit\":null,\"unit_price\":\"14,300\",\"amount\":\"85,800\"},{\"page\":1,\"line_no\":2,\"item_name\":\"A4 복사용지 75g\",\"spec\":null,\"quantity\":\"50\",\"unit\":null,\"unit_price\":\"23,100\",\"amount\":\"1,155,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"형광 펜 노랑\",\"spec\":null,\"quantity\":\"30\",\"unit\":null,\"unit_price\":\"800\",\"amount\":\"24,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5023,
+      "output_tokens": 328,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

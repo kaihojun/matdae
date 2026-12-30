@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 2.85,
+      "input_tokens": 5243,
+      "output_tokens": 790,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiY5Se22ZxQT4NdcvKgad",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0113\",\"order_no\":\"PO-2026-0113\",\"date\":\"2026-12-16\",\"supplier\":\"샘플문구 D\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"2,651,420\",\"tax_amount\":\"265,142\",\"total_amount\":\"2,916,562\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"A4 복사용지\",\"spec\":\"80g\",\"quantity\":\"80\",\"unit\":\"박스\",\"unit_price\":\"25,850\",\"amount\":\"2,068,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"고체풀\",\"spec\":\"35g\",\"quantity\":\"30\",\"unit\":\"EA\",\"unit_price\":\"1,540\",\"amount\":\"46,200\"},{\"page\":1,\"line_no\":3,\"item_name\":\"호치키스침\",\"spec\":\"10호\",\"quantity\":\"50\",\"unit\":\"EA\",\"unit_price\":\"450\",\"amount\":\"22,500\"},{\"page\":1,\"line_no\":4,\"item_name\":\"AA건전지\",\"spec\":\"1.5V\",\"quantity\":\"5\",\"unit\":\"박스\",\"unit_price\":\"14,400\",\"amount\":\"72,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"각대봉투\",\"spec\":\"A4\",\"quantity\":\"8\",\"unit\":\"봉\",\"unit_price\":\"8,140\",\"amount\":\"65,120\"},{\"page\":1,\"line_no\":6,\"item_name\":\"코팅필름\",\"spec\":\"A4 100매\",\"quantity\":\"5\",\"unit\":\"박스\",\"unit_price\":\"13,000\",\"amount\":\"65,000\"},{\"page\":1,\"line_no\":7,\"item_name\":\"볼펜 흑색\",\"spec\":\"0.7mm\",\"quantity\":\"12\",\"unit\":\"박스\",\"unit_price\":\"6,000\",\"amount\":\"72,000\"},{\"page\":1,\"line_no\":8,\"item_name\":\"볼펜 적색\",\"spec\":\"0.7mm\",\"quantity\":\"5\",\"unit\":\"박스\",\"unit_price\":\"6,000\",\"amount\":\"30,000\"},{\"page\":1,\"line_no\":9,\"item_name\":\"A4 복사용지\",\"spec\":\"75g\",\"quantity\":\"10\",\"unit\":\"박스\",\"unit_price\":\"18,900\",\"amount\":\"189,000\"},{\"page\":1,\"line_no\":10,\"item_name\":\"형광펜\",\"spec\":\"노랑\",\"quantity\":\"30\",\"unit\":\"EA\",\"unit_price\":\"720\",\"amount\":\"21,600\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5243,
+      "output_tokens": 790,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

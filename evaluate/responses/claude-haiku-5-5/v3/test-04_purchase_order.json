@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 1.68,
+      "input_tokens": 5089,
+      "output_tokens": 377,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiY5SquQCTaE35yyXWwD6",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0114\",\"order_no\":\"PO-2026-0114\",\"date\":\"2026-12-15\",\"supplier\":\"샘플위생 E\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"584,000\",\"tax_amount\":\"58,400\",\"total_amount\":\"642,400\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"점보롤화장지\",\"spec\":\"300m\",\"quantity\":\"2\",\"unit\":\"박스\",\"unit_price\":\"26,400\",\"amount\":\"52,800\"},{\"page\":1,\"line_no\":2,\"item_name\":\"물티슈\",\"spec\":\"100매\",\"quantity\":\"3\",\"unit\":\"박스\",\"unit_price\":\"15,000\",\"amount\":\"45,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"수세미\",\"spec\":null,\"quantity\":\"80\",\"unit\":\"봉\",\"unit_price\":\"4,140\",\"amount\":\"331,200\"},{\"page\":1,\"line_no\":4,\"item_name\":\"유리세정제\",\"spec\":\"500ml\",\"quantity\":\"50\",\"unit\":\"EA\",\"unit_price\":\"3,100\",\"amount\":\"155,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5089,
+      "output_tokens": 377,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

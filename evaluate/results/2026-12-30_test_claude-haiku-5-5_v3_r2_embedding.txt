@@ -1,0 +1,84 @@
+평가용 20세트 (claude-haiku-5-5, 프롬프트 v3, 연결 규칙 r2 + 임베딩 0.95) 2026-12-30
+
+지표                           결과
+--------------------------------------------------------------------
+추출: 수량·단가·금액           816개 중 816개 (100.0%)
+추출: 단위                     272개 중 272개 (100.0%)
+추출: 품목명·규격              544개 중 524개 (96.3%)
+추출: 공급가액·세액·합계       120개 중 120개 (100.0%)
+추출: 문서 정보                240개 중 240개 (100.0%)
+추출: 모든 값이 맞은 문서      40개 중 38개 (95.0%)
+추출: 읽지 못한 문서           0개
+연결: 맞게 연결                133쌍 중 106쌍 (79.7%)
+연결: 후보로 남김              17쌍
+연결: 놓침                     10쌍
+연결: 다른 품목과 잘못 연결    0쌍
+오류 검출                      13건 중 11건 (84.6%)
+  수량 차이                    찾음 1건, 후보로만 표시 1건, 놓침 1건
+  단가 차이                    찾음 3건
+  품목 누락                    찾음 2건
+  발주하지 않은 품목           찾음 2건
+  계산 오류                    찾음 1건
+  단위 차이                    찾음 1건
+  대체품                       찾음 1건
+잘못된 경고: 문제없는 품목     126개 중 30개 (23.8%)
+잘못된 경고: 정상 세트         7개 중 6개 (85.7%)
+잘못된 경고: 문서 전체의 계산  0건
+문서당 읽는 시간 (중앙값)      2.2초
+비용 (유료 요금)               $0.0326, 문서당 $0.00082
+
+살펴볼 것
+- test-06_delivery_statement 1행 item_name: 정답 랩핑필름 500mm×300m, 읽은 값 랩핑필름
+- test-06_delivery_statement 1행 spec: 정답 None, 읽은 값 500mm×300m
+- test-06_delivery_statement 2행 item_name: 정답 크라프트 지 90cm*100m, 읽은 값 크라프트 지
+- test-06_delivery_statement 2행 spec: 정답 None, 읽은 값 90cm*100m
+- test-06_delivery_statement 4행 item_name: 정답 모서리 보호대 50*50mm, 읽은 값 모서리 보호대
+- test-06_delivery_statement 4행 spec: 정답 None, 읽은 값 50*50mm
+- test-06_delivery_statement 5행 item_name: 정답 PP 밴드 15.5mm, 읽은 값 PP 밴드
+- test-06_delivery_statement 5행 spec: 정답 None, 읽은 값 15.5mm
+- test-16_purchase_order 1행 item_name: 정답 스트레치필름 500mm×300m, 읽은 값 스트레치필름
+- test-16_purchase_order 1행 spec: 정답 None, 읽은 값 500mm×300m
+- test-16_purchase_order 2행 item_name: 정답 파렛트커버 110×110cm, 읽은 값 파렛트커버
+- test-16_purchase_order 2행 spec: 정답 None, 읽은 값 110×110cm
+- test-16_purchase_order 3행 item_name: 정답 모서리보호대 50×50mm, 읽은 값 모서리보호대
+- test-16_purchase_order 3행 spec: 정답 None, 읽은 값 50×50mm
+- test-16_purchase_order 4행 item_name: 정답 완충종이 38cm×100m, 읽은 값 완충종이
+- test-16_purchase_order 4행 spec: 정답 None, 읽은 값 38cm×100m
+- test-16_purchase_order 5행 item_name: 정답 실리카겔 5g, 읽은 값 실리카겔
+- test-16_purchase_order 5행 spec: 정답 None, 읽은 값 5g
+- test-16_purchase_order 6행 item_name: 정답 크라프트지 90cm×100m, 읽은 값 크라프트지
+- test-16_purchase_order 6행 spec: 정답 None, 읽은 값 90cm×100m
+- test-01 잘못된 경고: 케이블타이 200mm ↔ 타이(케이블) 200mm → UNIT_CHECK
+- test-01 후보로 남김: 육각렌치 5mm ↔ 육각 렌치 5미리
+- test-01 잘못된 경고: 나일론로프 8mm×50m ↔ 나일론 로프 8mm*50m → UNIT_CHECK
+- test-02 후보로 남김: 파렛트커버 110×110cm ↔ 팔레트커버 1100×1100
+- test-02 연결 놓침: 모서리보호대 50×50mm ↔ 코너가드 50×50mm
+- test-02 연결 놓침: 안전봉투 2호 ↔ 에어캡봉투 2호
+- test-03 후보로 남김: 건전지 AA ↔ AA건전지 1.5V
+- test-03 연결 놓침: 서류봉투 A4 ↔ 각대봉투 A4
+- test-03 후보로 남김: 딱풀 35g ↔ 고체풀 35g
+- test-05 후보로 남김: 앵커볼트 M12×100 ↔ 앙카 M12-100
+- test-05 후보로 남김: 호스밴드 25mm ↔ 밴드(호스용) Φ25
+- test-06 잘못된 경고: PP밴드 15.5mm ↔ PP 밴드 15.5mm → UNIT_CHECK
+- test-06 잘못된 경고: 실리카겔 5g ↔ 실리카겔 5g → UNIT_CHECK
+- test-06 연결 놓침: 안전봉투 2호 ↔ 에어캡봉투 2호
+- test-06 연결 놓침: 스트레치필름 500mm×300m ↔ 랩핑필름 500mm×300m
+- test-06 잘못된 경고: 크라프트지 90cm×100m ↔ 크라프트 지 90cm*100m → UNIT_CHECK
+- test-07 연결 놓침: 수세미 ↔ 스크럽패드(수세미)
+- test-08 후보로 남김: 육각렌치 5mm ↔ 육각 렌치 5미리
+- test-08 후보로 남김: 호스밴드 25mm ↔ 밴드(호스용) Φ25
+- test-08 후보로 남김: 직결피스 4×16mm ↔ 직결나사 4×16
+- test-08 오류 후보로만 표시: QTY_DIFF
+- test-10 후보로 남김: 방향제 300ml ↔ 공기탈취제 300ml
+- test-10 연결 놓침: 수세미 ↔ 스크럽패드(수세미)
+- test-10 오류 놓침: QTY_DIFF
+- test-13 후보로 남김: 호스밴드 25mm ↔ 밴드(호스용) Φ25
+- test-14 후보로 남김: 방향제 300ml ↔ 공기탈취제 300ml
+- test-14 연결 놓침: 손세정제 500ml ↔ 핸드워시 500ml
+- test-15 후보로 남김: 호스밴드 25mm ↔ 밴드(호스용) Φ25
+- test-16 연결 놓침: 스트레치필름 500mm×300m ↔ 랩핑필름 500mm×300m
+- test-16 후보로 남김: 파렛트커버 110×110cm ↔ 팔레트커버 1100×1100
+- test-16 연결 놓침: 모서리보호대 50×50mm ↔ 코너가드 50×50mm
+- test-16 후보로 남김: 크라프트지 90cm×100m ↔ 크라프트롤지 900mm×100m
+- test-17 후보로 남김: 코팅필름 A4 100매 ↔ 라미네이팅필름 A4/100매
+- test-19 후보로 남김: 딱풀 35g ↔ 고체풀 35g

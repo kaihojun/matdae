@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 1.88,
+      "input_tokens": 5100,
+      "output_tokens": 444,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiY5WkQrtWfkDS2NybZzs",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0125\",\"order_no\":\"PO-2026-0125\",\"date\":\"2026-12-06\",\"supplier\":\"샘플볼트 B\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"266,750\",\"tax_amount\":\"26,675\",\"total_amount\":\"293,425\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"육각볼트\",\"spec\":\"M8×30\",\"quantity\":\"200\",\"unit\":\"EA\",\"unit_price\":\"130\",\"amount\":\"26,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"나일론로프\",\"spec\":\"8mm×50m\",\"quantity\":\"5\",\"unit\":\"롤\",\"unit_price\":\"20,350\",\"amount\":\"101,750\"},{\"page\":1,\"line_no\":3,\"item_name\":\"사각와셔\",\"spec\":\"M10\",\"quantity\":\"1,000\",\"unit\":\"EA\",\"unit_price\":\"120\",\"amount\":\"120,000\"},{\"page\":1,\"line_no\":4,\"item_name\":\"호스밴드\",\"spec\":\"25mm\",\"quantity\":\"20\",\"unit\":\"EA\",\"unit_price\":\"450\",\"amount\":\"9,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"평와셔\",\"spec\":\"M8\",\"quantity\":\"500\",\"unit\":\"EA\",\"unit_price\":\"20\",\"amount\":\"10,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5100,
+      "output_tokens": 444,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

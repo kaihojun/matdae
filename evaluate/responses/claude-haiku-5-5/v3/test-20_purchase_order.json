@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 1.69,
+      "input_tokens": 5117,
+      "output_tokens": 388,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiY5YMehLL4TxHeCtLTmF",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0130\",\"order_no\":\"PO-2026-0130\",\"date\":\"2026-12-11\",\"supplier\":\"샘플위생 E\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"1,064,320\",\"tax_amount\":\"106,432\",\"total_amount\":\"1,170,752\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"니트릴장갑 L\",\"spec\":null,\"quantity\":\"80\",\"unit\":null,\"unit_price\":\"9,900\",\"amount\":\"792,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"밀대걸레 60cm\",\"spec\":null,\"quantity\":\"12\",\"unit\":null,\"unit_price\":\"8,010\",\"amount\":\"96,120\"},{\"page\":1,\"line_no\":3,\"item_name\":\"핸드타월 200매\",\"spec\":null,\"quantity\":\"5\",\"unit\":null,\"unit_price\":\"26,000\",\"amount\":\"130,000\"},{\"page\":1,\"line_no\":4,\"item_name\":\"방향제 300ml\",\"spec\":null,\"quantity\":\"10\",\"unit\":null,\"unit_price\":\"4,620\",\"amount\":\"46,200\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5117,
+      "output_tokens": 388,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

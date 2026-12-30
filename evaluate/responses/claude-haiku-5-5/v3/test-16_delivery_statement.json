@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-30",
+      "seconds": 2.31,
+      "input_tokens": 5196,
+      "output_tokens": 611,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiY5XBmbZ788LWgj3Av9U",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0126\",\"order_no\":\"PO-2026-0126\",\"date\":\"2026-12-11\",\"supplier\":\"샘플포장 C\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"1,252,180\",\"tax_amount\":\"125,218\",\"total_amount\":\"1,377,398\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"랩핑필름\",\"spec\":\"500mm×300m\",\"quantity\":\"80\",\"unit\":\"롤\",\"unit_price\":\"9,800\",\"amount\":\"784,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"종이완충재\",\"spec\":\"38cm×100m\",\"quantity\":\"8\",\"unit\":\"롤\",\"unit_price\":\"10,080\",\"amount\":\"80,640\"},{\"page\":1,\"line_no\":3,\"item_name\":\"에어캡(뽁뽁이)\",\"spec\":\"500mm×50m\",\"quantity\":\"2\",\"unit\":\"롤\",\"unit_price\":\"13,050\",\"amount\":\"26,100\"},{\"page\":1,\"line_no\":4,\"item_name\":\"코너가드\",\"spec\":\"50×50mm\",\"quantity\":\"1,000\",\"unit\":\"EA\",\"unit_price\":\"260\",\"amount\":\"260,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"크라프트롤지\",\"spec\":\"900mm×100m\",\"quantity\":\"2\",\"unit\":\"롤\",\"unit_price\":\"26,400\",\"amount\":\"52,800\"},{\"page\":1,\"line_no\":6,\"item_name\":\"팔레트커버\",\"spec\":\"1100×1100\",\"quantity\":\"20\",\"unit\":\"EA\",\"unit_price\":\"1,530\",\"amount\":\"30,600\"},{\"page\":1,\"line_no\":7,\"item_name\":\"실리카겔\",\"spec\":\"5g\",\"quantity\":\"2\",\"unit\":\"봉\",\"unit_price\":\"9,020\",\"amount\":\"18,040\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5196,
+      "output_tokens": 611,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}
