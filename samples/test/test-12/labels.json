@@ -1,0 +1,178 @@
+{
+  "type": "price_diff",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0122",
+      "order_no": "PO-2026-0122",
+      "date": "2026-12-03",
+      "supplier": "샘플문구 D",
+      "buyer": "샘플상사 A",
+      "supply_amount": "2281200",
+      "tax_amount": "228120",
+      "total_amount": "2509320",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "A3 복사용지",
+          "spec": "80g",
+          "quantity": "2",
+          "unit": "박스",
+          "unit_price": "29000",
+          "amount": "58000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "바인더",
+          "spec": "A4 3공",
+          "quantity": "80",
+          "unit": "EA",
+          "unit_price": "2790",
+          "amount": "223200"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "A4 복사용지",
+          "spec": "80g",
+          "quantity": "80",
+          "unit": "박스",
+          "unit_price": "23500",
+          "amount": "1880000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "코팅필름",
+          "spec": "A4 100매",
+          "quantity": "8",
+          "unit": "박스",
+          "unit_price": "11700",
+          "amount": "93600"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "형광펜",
+          "spec": "노랑",
+          "quantity": "30",
+          "unit": "EA",
+          "unit_price": "880",
+          "amount": "26400"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0122",
+      "order_no": "PO-2026-0122",
+      "date": "2026-12-08",
+      "supplier": "샘플문구 D",
+      "buyer": "샘플상사 A",
+      "supply_amount": "2270800",
+      "tax_amount": "227080",
+      "total_amount": "2497880",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "코팅필름",
+          "spec": "A4 100매",
+          "quantity": "8",
+          "unit": null,
+          "unit_price": "11700",
+          "amount": "93600"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "형광펜",
+          "spec": "노랑",
+          "quantity": "30",
+          "unit": null,
+          "unit_price": "880",
+          "amount": "26400"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "복사용지 A3",
+          "spec": "80g",
+          "quantity": "2",
+          "unit": null,
+          "unit_price": "29000",
+          "amount": "58000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "바인더",
+          "spec": "A4 3공",
+          "quantity": "80",
+          "unit": null,
+          "unit_price": "2660",
+          "amount": "212800"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "복사용지 A4",
+          "spec": "80g",
+          "quantity": "80",
+          "unit": null,
+          "unit_price": "23500",
+          "amount": "1880000"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 4,
+      "codes": [
+        "PRICE_DIFF"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "PRICE_DIFF"
+      ],
+      "order_line": 2,
+      "statement_line": 4,
+      "check": null
+    }
+  ]
+}

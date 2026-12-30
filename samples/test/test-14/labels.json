@@ -1,0 +1,222 @@
+{
+  "type": "missing",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0124",
+      "order_no": "PO-2026-0124",
+      "date": "2026-12-05",
+      "supplier": "샘플위생 E",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1007830",
+      "tax_amount": "100783",
+      "total_amount": "1108613",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "유리세정제",
+          "spec": "500ml",
+          "quantity": "20",
+          "unit": "EA",
+          "unit_price": "2790",
+          "amount": "55800"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "라텍스장갑",
+          "spec": "L",
+          "quantity": "20",
+          "unit": "박스",
+          "unit_price": "8800",
+          "amount": "176000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "방향제",
+          "spec": "300ml",
+          "quantity": "80",
+          "unit": "EA",
+          "unit_price": "3780",
+          "amount": "302400"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "밀대걸레",
+          "spec": "60cm",
+          "quantity": "3",
+          "unit": "EA",
+          "unit_price": "8010",
+          "amount": "24030"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "쓰레기봉투",
+          "spec": "50L",
+          "quantity": "10",
+          "unit": "봉",
+          "unit_price": "8300",
+          "amount": "83000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "핸드타월",
+          "spec": "200매",
+          "quantity": "3",
+          "unit": "박스",
+          "unit_price": "28600",
+          "amount": "85800"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "손세정제",
+          "spec": "500ml",
+          "quantity": "80",
+          "unit": "EA",
+          "unit_price": "3510",
+          "amount": "280800"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0124",
+      "order_no": "PO-2026-0124",
+      "date": "2026-12-08",
+      "supplier": "샘플위생 E",
+      "buyer": "샘플상사 A",
+      "supply_amount": "922030",
+      "tax_amount": "92203",
+      "total_amount": "1014233",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "유리세척제",
+          "spec": "500ml",
+          "quantity": "20",
+          "unit": "EA",
+          "unit_price": "2790",
+          "amount": "55800"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "라텍스 장갑",
+          "spec": "L",
+          "quantity": "20",
+          "unit": "박스",
+          "unit_price": "8800",
+          "amount": "176000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "공기탈취제",
+          "spec": "300ml",
+          "quantity": "80",
+          "unit": "EA",
+          "unit_price": "3780",
+          "amount": "302400"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "밀대걸레",
+          "spec": "60cm",
+          "quantity": "3",
+          "unit": "EA",
+          "unit_price": "8010",
+          "amount": "24030"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "비닐봉투(쓰레기)",
+          "spec": "50리터",
+          "quantity": "10",
+          "unit": "봉",
+          "unit_price": "8300",
+          "amount": "83000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "핸드워시",
+          "spec": "500ml",
+          "quantity": "80",
+          "unit": "EA",
+          "unit_price": "3510",
+          "amount": "280800"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": null,
+      "codes": [
+        "MISSING"
+      ]
+    },
+    {
+      "order_line": 7,
+      "statement_line": 6,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "MISSING"
+      ],
+      "order_line": 6,
+      "statement_line": null,
+      "check": null
+    }
+  ]
+}

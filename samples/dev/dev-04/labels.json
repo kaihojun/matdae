@@ -1,0 +1,232 @@
+{
+  "type": "qty_diff",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0104",
+      "order_no": "PO-2026-0104",
+      "date": "2026-12-05",
+      "supplier": "샘플볼트 B",
+      "buyer": "샘플상사 A",
+      "supply_amount": "305950",
+      "tax_amount": "30595",
+      "total_amount": "336545",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "육각볼트",
+          "spec": "M10×50",
+          "quantity": "200",
+          "unit": "EA",
+          "unit_price": "220",
+          "amount": "44000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "육각너트",
+          "spec": "M8",
+          "quantity": "1000",
+          "unit": "EA",
+          "unit_price": "70",
+          "amount": "70000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "나일론로프",
+          "spec": "8mm×50m",
+          "quantity": "3",
+          "unit": "롤",
+          "unit_price": "20350",
+          "amount": "61050"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "앵커볼트",
+          "spec": "M12×100",
+          "quantity": "10",
+          "unit": "EA",
+          "unit_price": "650",
+          "amount": "6500"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "실리콘 실란트",
+          "spec": "300ml",
+          "quantity": "20",
+          "unit": "EA",
+          "unit_price": "3500",
+          "amount": "70000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "육각너트",
+          "spec": "M10",
+          "quantity": "200",
+          "unit": "EA",
+          "unit_price": "110",
+          "amount": "22000"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "절연테이프",
+          "spec": "19mm×10m",
+          "quantity": "3",
+          "unit": "박스",
+          "unit_price": "10800",
+          "amount": "32400"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0104",
+      "order_no": "PO-2026-0104",
+      "date": "2026-12-10",
+      "supplier": "샘플볼트 B",
+      "buyer": "샘플상사 A",
+      "supply_amount": "305300",
+      "tax_amount": "30530",
+      "total_amount": "335830",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "나일론 로프 8mm*50m",
+          "spec": null,
+          "quantity": "3",
+          "unit": "롤",
+          "unit_price": "20350",
+          "amount": "61050"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "앵커볼트 M12×100",
+          "spec": null,
+          "quantity": "9",
+          "unit": "EA",
+          "unit_price": "650",
+          "amount": "5850"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "너트(육각) M10",
+          "spec": null,
+          "quantity": "200",
+          "unit": "EA",
+          "unit_price": "110",
+          "amount": "22000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "육각 볼트 M10*50",
+          "spec": null,
+          "quantity": "200",
+          "unit": "EA",
+          "unit_price": "220",
+          "amount": "44000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "너트(육각) M8",
+          "spec": null,
+          "quantity": "1000",
+          "unit": "EA",
+          "unit_price": "70",
+          "amount": "70000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "실리콘실란트 300㎖",
+          "spec": null,
+          "quantity": "20",
+          "unit": "EA",
+          "unit_price": "3500",
+          "amount": "70000"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "전기절연테이프 19mm×10m",
+          "spec": null,
+          "quantity": "3",
+          "unit": "박스",
+          "unit_price": "10800",
+          "amount": "32400"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 2,
+      "codes": [
+        "QTY_DIFF"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 6,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 7,
+      "statement_line": 7,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "QTY_DIFF"
+      ],
+      "order_line": 4,
+      "statement_line": 2,
+      "check": null
+    }
+  ]
+}

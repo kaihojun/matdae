@@ -1,0 +1,195 @@
+{
+  "type": "missing",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0106",
+      "order_no": "PO-2026-0106",
+      "date": "2026-12-07",
+      "supplier": "샘플포장 C",
+      "buyer": "샘플상사 A",
+      "supply_amount": "643040",
+      "tax_amount": "64304",
+      "total_amount": "707344",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "취급주의스티커",
+          "spec": null,
+          "quantity": "12",
+          "unit": null,
+          "unit_price": "2970",
+          "amount": "35640"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "지퍼백 15×20cm",
+          "spec": null,
+          "quantity": "80",
+          "unit": null,
+          "unit_price": "3870",
+          "amount": "309600"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "에어캡 50cm×50m",
+          "spec": null,
+          "quantity": "2",
+          "unit": null,
+          "unit_price": "13050",
+          "amount": "26100"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "PP밴드 15.5mm",
+          "spec": null,
+          "quantity": "5",
+          "unit": null,
+          "unit_price": "18900",
+          "amount": "94500"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "택배박스 3호",
+          "spec": null,
+          "quantity": "200",
+          "unit": null,
+          "unit_price": "430",
+          "amount": "86000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "밴딩클립 16mm",
+          "spec": null,
+          "quantity": "12",
+          "unit": null,
+          "unit_price": "7600",
+          "amount": "91200"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0106",
+      "order_no": "PO-2026-0106",
+      "date": "2026-12-08",
+      "supplier": "샘플포장 C",
+      "buyer": "샘플상사 A",
+      "supply_amount": "551840",
+      "tax_amount": "55184",
+      "total_amount": "607024",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "스티커(취급주의)",
+          "spec": null,
+          "quantity": "12",
+          "unit": null,
+          "unit_price": "2970",
+          "amount": "35640"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "지퍼팩 15×20cm",
+          "spec": null,
+          "quantity": "80",
+          "unit": null,
+          "unit_price": "3870",
+          "amount": "309600"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "에어 캡 50cm*50m",
+          "spec": null,
+          "quantity": "2",
+          "unit": null,
+          "unit_price": "13050",
+          "amount": "26100"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "PP 밴드 15.5mm",
+          "spec": null,
+          "quantity": "5",
+          "unit": null,
+          "unit_price": "18900",
+          "amount": "94500"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "택배 박스 3호",
+          "spec": null,
+          "quantity": "200",
+          "unit": null,
+          "unit_price": "430",
+          "amount": "86000"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": null,
+      "codes": [
+        "MISSING"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "MISSING"
+      ],
+      "order_line": 6,
+      "statement_line": null,
+      "check": null
+    }
+  ]
+}

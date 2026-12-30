@@ -5,7 +5,7 @@ from typing import Any
 
 import pytest
 
-SAMPLES = Path(__file__).resolve().parents[2] / "samples" / "dev"
+SAMPLES = Path(__file__).resolve().parents[2] / "samples" / "check"
 
 
 @pytest.fixture(autouse=True)

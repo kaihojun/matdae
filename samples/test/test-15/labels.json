@@ -1,0 +1,168 @@
+{
+  "type": "missing",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0125",
+      "order_no": "PO-2026-0125",
+      "date": "2026-12-06",
+      "supplier": "샘플볼트 B",
+      "buyer": "샘플상사 A",
+      "supply_amount": "266750",
+      "tax_amount": "26675",
+      "total_amount": "293425",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "육각볼트",
+          "spec": "M8×30",
+          "quantity": "200",
+          "unit": "EA",
+          "unit_price": "130",
+          "amount": "26000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "나일론로프",
+          "spec": "8mm×50m",
+          "quantity": "5",
+          "unit": "롤",
+          "unit_price": "20350",
+          "amount": "101750"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "사각와셔",
+          "spec": "M10",
+          "quantity": "1000",
+          "unit": "EA",
+          "unit_price": "120",
+          "amount": "120000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "호스밴드",
+          "spec": "25mm",
+          "quantity": "20",
+          "unit": "EA",
+          "unit_price": "450",
+          "amount": "9000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "평와셔",
+          "spec": "M8",
+          "quantity": "500",
+          "unit": "EA",
+          "unit_price": "20",
+          "amount": "10000"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0125",
+      "order_no": "PO-2026-0125",
+      "date": "2026-12-07",
+      "supplier": "샘플볼트 B",
+      "buyer": "샘플상사 A",
+      "supply_amount": "165000",
+      "tax_amount": "16500",
+      "total_amount": "181500",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "사각와셔",
+          "spec": "M10",
+          "quantity": "1000",
+          "unit": null,
+          "unit_price": "120",
+          "amount": "120000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "와셔(평)",
+          "spec": "M8",
+          "quantity": "500",
+          "unit": null,
+          "unit_price": "20",
+          "amount": "10000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "볼트(육각)",
+          "spec": "M8x30mm",
+          "quantity": "200",
+          "unit": null,
+          "unit_price": "130",
+          "amount": "26000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "밴드(호스용)",
+          "spec": "Φ25",
+          "quantity": "20",
+          "unit": null,
+          "unit_price": "450",
+          "amount": "9000"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": null,
+      "codes": [
+        "MISSING"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "MISSING"
+      ],
+      "order_line": 2,
+      "statement_line": null,
+      "check": null
+    }
+  ]
+}

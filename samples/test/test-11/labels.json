@@ -1,0 +1,259 @@
+{
+  "type": "price_diff",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0121",
+      "order_no": "PO-2026-0121",
+      "date": "2026-12-02",
+      "supplier": "샘플포장 C",
+      "buyer": "샘플상사 A",
+      "supply_amount": "883600",
+      "tax_amount": "88360",
+      "total_amount": "971960",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "모서리보호대",
+          "spec": "50×50mm",
+          "quantity": "500",
+          "unit": "EA",
+          "unit_price": "280",
+          "amount": "140000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "택배박스",
+          "spec": "5호",
+          "quantity": "300",
+          "unit": "EA",
+          "unit_price": "890",
+          "amount": "267000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "박스테이프",
+          "spec": "48mm×80m",
+          "quantity": "2",
+          "unit": "박스",
+          "unit_price": "44000",
+          "amount": "88000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "실리카겔",
+          "spec": "5g",
+          "quantity": "2",
+          "unit": "봉",
+          "unit_price": "8200",
+          "amount": "16400"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "안전봉투",
+          "spec": "2호",
+          "quantity": "300",
+          "unit": "EA",
+          "unit_price": "180",
+          "amount": "54000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "에어캡",
+          "spec": "50cm×50m",
+          "quantity": "12",
+          "unit": "롤",
+          "unit_price": "14500",
+          "amount": "174000"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "완충종이",
+          "spec": "38cm×100m",
+          "quantity": "5",
+          "unit": "롤",
+          "unit_price": "11200",
+          "amount": "56000"
+        },
+        {
+          "page": 1,
+          "line_no": 8,
+          "item_name": "스트레치필름",
+          "spec": "500mm×300m",
+          "quantity": "10",
+          "unit": "롤",
+          "unit_price": "8820",
+          "amount": "88200"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0121",
+      "order_no": "PO-2026-0121",
+      "date": "2026-12-03",
+      "supplier": "샘플포장 C",
+      "buyer": "샘플상사 A",
+      "supply_amount": "892400",
+      "tax_amount": "89240",
+      "total_amount": "981640",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "모서리 보호대 50*50mm",
+          "spec": null,
+          "quantity": "500",
+          "unit": null,
+          "unit_price": "280",
+          "amount": "140000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "택배박스 5호",
+          "spec": null,
+          "quantity": "300",
+          "unit": null,
+          "unit_price": "890",
+          "amount": "267000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "테이프(박스용) 48mm×80m",
+          "spec": null,
+          "quantity": "2",
+          "unit": null,
+          "unit_price": "48400",
+          "amount": "96800"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "실리카 겔 5g",
+          "spec": null,
+          "quantity": "2",
+          "unit": null,
+          "unit_price": "8200",
+          "amount": "16400"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "안전봉투 2호",
+          "spec": null,
+          "quantity": "300",
+          "unit": null,
+          "unit_price": "180",
+          "amount": "54000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "에어 캡 50cm*50m",
+          "spec": null,
+          "quantity": "12",
+          "unit": null,
+          "unit_price": "14500",
+          "amount": "174000"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "완충 종이 38cm*100m",
+          "spec": null,
+          "quantity": "5",
+          "unit": null,
+          "unit_price": "11200",
+          "amount": "56000"
+        },
+        {
+          "page": 1,
+          "line_no": 8,
+          "item_name": "스트레치필름 500mm×300m",
+          "spec": null,
+          "quantity": "10",
+          "unit": null,
+          "unit_price": "8820",
+          "amount": "88200"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 3,
+      "codes": [
+        "PRICE_DIFF"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": 6,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 7,
+      "statement_line": 7,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 8,
+      "statement_line": 8,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "PRICE_DIFF"
+      ],
+      "order_line": 3,
+      "statement_line": 3,
+      "check": null
+    }
+  ]
+}

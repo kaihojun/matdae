@@ -1,0 +1,286 @@
+{
+  "type": "amount_error",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0108",
+      "order_no": "PO-2026-0108",
+      "date": "2026-12-09",
+      "supplier": "샘플위생 E",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1840600",
+      "tax_amount": "184060",
+      "total_amount": "2024660",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "니트릴장갑",
+          "spec": "M",
+          "quantity": "30",
+          "unit": "박스",
+          "unit_price": "9000",
+          "amount": "270000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "핸드타월",
+          "spec": "200매",
+          "quantity": "5",
+          "unit": "박스",
+          "unit_price": "28600",
+          "amount": "143000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "쓰레기봉투",
+          "spec": "50L",
+          "quantity": "50",
+          "unit": "봉",
+          "unit_price": "7470",
+          "amount": "373500"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "쓰레기봉투",
+          "spec": "100L",
+          "quantity": "50",
+          "unit": "봉",
+          "unit_price": "11250",
+          "amount": "562500"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "고무장갑",
+          "spec": "M",
+          "quantity": "10",
+          "unit": "EA",
+          "unit_price": "1900",
+          "amount": "19000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "유리세정제",
+          "spec": "500ml",
+          "quantity": "50",
+          "unit": "EA",
+          "unit_price": "3410",
+          "amount": "170500"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "종이컵",
+          "spec": "6.5oz",
+          "quantity": "12",
+          "unit": "박스",
+          "unit_price": "17100",
+          "amount": "205200"
+        },
+        {
+          "page": 1,
+          "line_no": 8,
+          "item_name": "락스",
+          "spec": "4L",
+          "quantity": "10",
+          "unit": "EA",
+          "unit_price": "5400",
+          "amount": "54000"
+        },
+        {
+          "page": 1,
+          "line_no": 9,
+          "item_name": "손세정제",
+          "spec": "500ml",
+          "quantity": "10",
+          "unit": "EA",
+          "unit_price": "4290",
+          "amount": "42900"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0108",
+      "order_no": "PO-2026-0108",
+      "date": "2026-12-15",
+      "supplier": "샘플위생 E",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1835200",
+      "tax_amount": "183520",
+      "total_amount": "2018720",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "니트릴 장갑",
+          "spec": "M",
+          "quantity": "30",
+          "unit": null,
+          "unit_price": "9000",
+          "amount": "270000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "핸드타월",
+          "spec": "200매",
+          "quantity": "5",
+          "unit": null,
+          "unit_price": "28600",
+          "amount": "143000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "쓰레기 봉투",
+          "spec": "50L",
+          "quantity": "50",
+          "unit": null,
+          "unit_price": "7470",
+          "amount": "373500"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "쓰레기봉투",
+          "spec": "100L",
+          "quantity": "50",
+          "unit": null,
+          "unit_price": "11250",
+          "amount": "562500"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "고무 장갑",
+          "spec": "M",
+          "quantity": "10",
+          "unit": null,
+          "unit_price": "1900",
+          "amount": "19000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "유리 세정제",
+          "spec": "500㎖",
+          "quantity": "50",
+          "unit": null,
+          "unit_price": "3410",
+          "amount": "170500"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "종이컵",
+          "spec": "6.5oz",
+          "quantity": "12",
+          "unit": null,
+          "unit_price": "17100",
+          "amount": "205200"
+        },
+        {
+          "page": 1,
+          "line_no": 8,
+          "item_name": "락스(대)",
+          "spec": "4리터",
+          "quantity": "10",
+          "unit": null,
+          "unit_price": "5400",
+          "amount": "48600"
+        },
+        {
+          "page": 1,
+          "line_no": 9,
+          "item_name": "손세정제",
+          "spec": "500ml",
+          "quantity": "10",
+          "unit": null,
+          "unit_price": "4290",
+          "amount": "42900"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": 6,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 7,
+      "statement_line": 7,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 8,
+      "statement_line": 8,
+      "codes": [
+        "AMOUNT_ERROR"
+      ]
+    },
+    {
+      "order_line": 9,
+      "statement_line": 9,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "AMOUNT_ERROR"
+      ],
+      "order_line": 8,
+      "statement_line": 8,
+      "check": "line_amount"
+    }
+  ]
+}

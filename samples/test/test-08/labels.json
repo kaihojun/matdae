@@ -1,0 +1,286 @@
+{
+  "type": "qty_diff",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0118",
+      "order_no": "PO-2026-0118",
+      "date": "2026-12-19",
+      "supplier": "샘플볼트 B",
+      "buyer": "샘플상사 A",
+      "supply_amount": "404900",
+      "tax_amount": "40490",
+      "total_amount": "445390",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "육각볼트",
+          "spec": "M8×30",
+          "quantity": "1000",
+          "unit": "EA",
+          "unit_price": "160",
+          "amount": "160000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "육각너트",
+          "spec": "M10",
+          "quantity": "100",
+          "unit": "EA",
+          "unit_price": "110",
+          "amount": "11000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "나일론너트",
+          "spec": "M8",
+          "quantity": "500",
+          "unit": "EA",
+          "unit_price": "150",
+          "amount": "75000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "육각너트",
+          "spec": "M8",
+          "quantity": "100",
+          "unit": "EA",
+          "unit_price": "80",
+          "amount": "8000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "육각렌치",
+          "spec": "5mm",
+          "quantity": "12",
+          "unit": "EA",
+          "unit_price": "2250",
+          "amount": "27000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "육각볼트",
+          "spec": "M8×35",
+          "quantity": "300",
+          "unit": "EA",
+          "unit_price": "170",
+          "amount": "51000"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "호스밴드",
+          "spec": "25mm",
+          "quantity": "10",
+          "unit": "EA",
+          "unit_price": "490",
+          "amount": "4900"
+        },
+        {
+          "page": 1,
+          "line_no": 8,
+          "item_name": "직결피스",
+          "spec": "4×16mm",
+          "quantity": "10",
+          "unit": "봉",
+          "unit_price": "3200",
+          "amount": "32000"
+        },
+        {
+          "page": 1,
+          "line_no": 9,
+          "item_name": "사각와셔",
+          "spec": "M10",
+          "quantity": "300",
+          "unit": "EA",
+          "unit_price": "120",
+          "amount": "36000"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0118",
+      "order_no": "PO-2026-0118",
+      "date": "2026-12-26",
+      "supplier": "샘플볼트 B",
+      "buyer": "샘플상사 A",
+      "supply_amount": "402650",
+      "tax_amount": "40265",
+      "total_amount": "442915",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "육각볼트",
+          "spec": "M8×35",
+          "quantity": "300",
+          "unit": "개",
+          "unit_price": "170",
+          "amount": "51000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "나일론 너트",
+          "spec": "M8",
+          "quantity": "500",
+          "unit": "개",
+          "unit_price": "150",
+          "amount": "75000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "육각너트",
+          "spec": "M10",
+          "quantity": "100",
+          "unit": "개",
+          "unit_price": "110",
+          "amount": "11000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "육각너트",
+          "spec": "M8",
+          "quantity": "100",
+          "unit": "개",
+          "unit_price": "80",
+          "amount": "8000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "와셔(사각)",
+          "spec": "M10",
+          "quantity": "300",
+          "unit": "개",
+          "unit_price": "120",
+          "amount": "36000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "육각볼트",
+          "spec": "M8×30",
+          "quantity": "1000",
+          "unit": "개",
+          "unit_price": "160",
+          "amount": "160000"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "육각 렌치",
+          "spec": "5미리",
+          "quantity": "11",
+          "unit": "개",
+          "unit_price": "2250",
+          "amount": "24750"
+        },
+        {
+          "page": 1,
+          "line_no": 8,
+          "item_name": "밴드(호스용)",
+          "spec": "Φ25",
+          "quantity": "10",
+          "unit": "개",
+          "unit_price": "490",
+          "amount": "4900"
+        },
+        {
+          "page": 1,
+          "line_no": 9,
+          "item_name": "직결나사",
+          "spec": "4×16",
+          "quantity": "10",
+          "unit": "봉지",
+          "unit_price": "3200",
+          "amount": "32000"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 6,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 7,
+      "codes": [
+        "QTY_DIFF"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 7,
+      "statement_line": 8,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 8,
+      "statement_line": 9,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 9,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "QTY_DIFF"
+      ],
+      "order_line": 5,
+      "statement_line": 7,
+      "check": null
+    }
+  ]
+}

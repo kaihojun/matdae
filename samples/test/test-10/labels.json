@@ -1,0 +1,205 @@
+{
+  "type": "qty_diff",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0120",
+      "order_no": "PO-2026-0120",
+      "date": "2026-12-01",
+      "supplier": "샘플위생 E",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1150000",
+      "tax_amount": "115000",
+      "total_amount": "1265000",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "쓰레기봉투 50L",
+          "spec": null,
+          "quantity": "30",
+          "unit": null,
+          "unit_price": "8300",
+          "amount": "249000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "방향제 300ml",
+          "spec": null,
+          "quantity": "50",
+          "unit": null,
+          "unit_price": "4620",
+          "amount": "231000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "니트릴장갑 L",
+          "spec": null,
+          "quantity": "50",
+          "unit": null,
+          "unit_price": "9000",
+          "amount": "450000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "니트릴장갑 M",
+          "spec": null,
+          "quantity": "10",
+          "unit": null,
+          "unit_price": "9900",
+          "amount": "99000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "수세미",
+          "spec": null,
+          "quantity": "10",
+          "unit": null,
+          "unit_price": "4600",
+          "amount": "46000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "물티슈 100매",
+          "spec": null,
+          "quantity": "5",
+          "unit": null,
+          "unit_price": "15000",
+          "amount": "75000"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0120",
+      "order_no": "PO-2026-0120",
+      "date": "2026-12-06",
+      "supplier": "샘플위생 E",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1145400",
+      "tax_amount": "114540",
+      "total_amount": "1259940",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "비닐봉투(쓰레기)",
+          "spec": "50리터",
+          "quantity": "30",
+          "unit": "봉지",
+          "unit_price": "8300",
+          "amount": "249000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "공기탈취제",
+          "spec": "300ml",
+          "quantity": "50",
+          "unit": "개",
+          "unit_price": "4620",
+          "amount": "231000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "니트릴 장갑",
+          "spec": "L",
+          "quantity": "50",
+          "unit": "BOX",
+          "unit_price": "9000",
+          "amount": "450000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "니트릴 장갑",
+          "spec": "M",
+          "quantity": "10",
+          "unit": "BOX",
+          "unit_price": "9900",
+          "amount": "99000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "스크럽패드(수세미)",
+          "spec": null,
+          "quantity": "9",
+          "unit": "봉지",
+          "unit_price": "4600",
+          "amount": "41400"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "물 티슈",
+          "spec": "100매",
+          "quantity": "5",
+          "unit": "BOX",
+          "unit_price": "15000",
+          "amount": "75000"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 5,
+      "codes": [
+        "QTY_DIFF"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": 6,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "QTY_DIFF"
+      ],
+      "order_line": 5,
+      "statement_line": 5,
+      "check": null
+    }
+  ]
+}

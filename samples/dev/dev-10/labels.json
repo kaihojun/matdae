@@ -1,0 +1,132 @@
+{
+  "type": "substitute",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0110",
+      "order_no": "PO-2026-0110",
+      "date": "2026-12-11",
+      "supplier": "샘플볼트 B",
+      "buyer": "샘플상사 A",
+      "supply_amount": "69400",
+      "tax_amount": "6940",
+      "total_amount": "76340",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "스프링와셔 M10",
+          "spec": null,
+          "quantity": "100",
+          "unit": null,
+          "unit_price": "40",
+          "amount": "4000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "케이블타이 200mm",
+          "spec": null,
+          "quantity": "20",
+          "unit": null,
+          "unit_price": "2520",
+          "amount": "50400"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "육각볼트 M8×30",
+          "spec": null,
+          "quantity": "100",
+          "unit": null,
+          "unit_price": "150",
+          "amount": "15000"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0110",
+      "order_no": "PO-2026-0110",
+      "date": "2026-12-18",
+      "supplier": "샘플볼트 B",
+      "buyer": "샘플상사 A",
+      "supply_amount": "69400",
+      "tax_amount": "6940",
+      "total_amount": "76340",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "스프링와셔 M10",
+          "spec": null,
+          "quantity": "100",
+          "unit": null,
+          "unit_price": "40",
+          "amount": "4000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "타이(케이블) 200mm",
+          "spec": null,
+          "quantity": "20",
+          "unit": null,
+          "unit_price": "2520",
+          "amount": "50400"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "볼트(육각) M8x35mm",
+          "spec": null,
+          "quantity": "100",
+          "unit": null,
+          "unit_price": "150",
+          "amount": "15000"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": null,
+      "codes": [
+        "MISSING"
+      ]
+    },
+    {
+      "order_line": null,
+      "statement_line": 3,
+      "codes": [
+        "EXTRA"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "MISSING",
+        "EXTRA"
+      ],
+      "order_line": 3,
+      "statement_line": 3,
+      "check": null
+    }
+  ]
+}

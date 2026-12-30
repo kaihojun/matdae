@@ -23,7 +23,7 @@ strict = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = [".", "../samples/generator"]
 
 [dependency-groups]
 dev = [

@@ -1,0 +1,222 @@
+{
+  "type": "extra",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0126",
+      "order_no": "PO-2026-0126",
+      "date": "2026-12-07",
+      "supplier": "샘플포장 C",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1226080",
+      "tax_amount": "122608",
+      "total_amount": "1348688",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "스트레치필름 500mm×300m",
+          "spec": null,
+          "quantity": "80",
+          "unit": null,
+          "unit_price": "9800",
+          "amount": "784000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "파렛트커버 110×110cm",
+          "spec": null,
+          "quantity": "20",
+          "unit": null,
+          "unit_price": "1530",
+          "amount": "30600"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "모서리보호대 50×50mm",
+          "spec": null,
+          "quantity": "1000",
+          "unit": null,
+          "unit_price": "260",
+          "amount": "260000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "완충종이 38cm×100m",
+          "spec": null,
+          "quantity": "8",
+          "unit": null,
+          "unit_price": "10080",
+          "amount": "80640"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "실리카겔 5g",
+          "spec": null,
+          "quantity": "2",
+          "unit": null,
+          "unit_price": "9020",
+          "amount": "18040"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "크라프트지 90cm×100m",
+          "spec": null,
+          "quantity": "2",
+          "unit": null,
+          "unit_price": "26400",
+          "amount": "52800"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0126",
+      "order_no": "PO-2026-0126",
+      "date": "2026-12-11",
+      "supplier": "샘플포장 C",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1252180",
+      "tax_amount": "125218",
+      "total_amount": "1377398",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "랩핑필름",
+          "spec": "500mm×300m",
+          "quantity": "80",
+          "unit": "롤",
+          "unit_price": "9800",
+          "amount": "784000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "종이완충재",
+          "spec": "38cm×100m",
+          "quantity": "8",
+          "unit": "롤",
+          "unit_price": "10080",
+          "amount": "80640"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "에어캡(뽁뽁이)",
+          "spec": "500mm×50m",
+          "quantity": "2",
+          "unit": "롤",
+          "unit_price": "13050",
+          "amount": "26100"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "코너가드",
+          "spec": "50×50mm",
+          "quantity": "1000",
+          "unit": "EA",
+          "unit_price": "260",
+          "amount": "260000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "크라프트롤지",
+          "spec": "900mm×100m",
+          "quantity": "2",
+          "unit": "롤",
+          "unit_price": "26400",
+          "amount": "52800"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "팔레트커버",
+          "spec": "1100×1100",
+          "quantity": "20",
+          "unit": "EA",
+          "unit_price": "1530",
+          "amount": "30600"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "실리카겔",
+          "spec": "5g",
+          "quantity": "2",
+          "unit": "봉",
+          "unit_price": "9020",
+          "amount": "18040"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 6,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 7,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": null,
+      "statement_line": 3,
+      "codes": [
+        "EXTRA"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "EXTRA"
+      ],
+      "order_line": null,
+      "statement_line": 3,
+      "check": null
+    }
+  ]
+}

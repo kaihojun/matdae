@@ -149,3 +149,14 @@ def test_compare_all_match() -> None:
     order, statement = document(PO, row("볼트")), document(STATEMENT, row("볼트"))
     text = format_comparison(reconcile(order, statement), order, statement)
     assert text.endswith("모두 일치합니다.")
+
+
+def test_compare_shows_spec_column() -> None:
+    """이름이 같고 규격만 다른 품목을 표에서 구분할 수 있다."""
+    order = document(PO, row("쓰레기봉투", spec="50L"), row("쓰레기봉투", spec="100L"))
+    statement = document(STATEMENT, row("쓰레기봉투 100L"), row("쓰레기봉투", spec="50L"))
+    lines = format_comparison(reconcile(order, statement), order, statement).splitlines()
+    assert [line.split() for line in lines[2:4]] == [
+        ["쓰레기봉투", "50L", "쓰레기봉투", "50L", "일치"],
+        ["쓰레기봉투", "100L", "쓰레기봉투", "100L", "일치"],
+    ]

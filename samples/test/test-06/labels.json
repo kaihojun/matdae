@@ -1,0 +1,223 @@
+{
+  "type": "normal",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0116",
+      "order_no": "PO-2026-0116",
+      "date": "2026-12-17",
+      "supplier": "샘플포장 C",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1371000",
+      "tax_amount": "137100",
+      "total_amount": "1508100",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "PP밴드",
+          "spec": "15.5mm",
+          "quantity": "12",
+          "unit": "롤",
+          "unit_price": "23100",
+          "amount": "277200"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "실리카겔",
+          "spec": "5g",
+          "quantity": "12",
+          "unit": "봉",
+          "unit_price": "8200",
+          "amount": "98400"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "안전봉투",
+          "spec": "2호",
+          "quantity": "1000",
+          "unit": "EA",
+          "unit_price": "210",
+          "amount": "210000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "스트레치필름",
+          "spec": "500mm×300m",
+          "quantity": "10",
+          "unit": "롤",
+          "unit_price": "8820",
+          "amount": "88200"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "택배박스",
+          "spec": "3호",
+          "quantity": "1000",
+          "unit": "EA",
+          "unit_price": "430",
+          "amount": "430000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "모서리보호대",
+          "spec": "50×50mm",
+          "quantity": "200",
+          "unit": "EA",
+          "unit_price": "280",
+          "amount": "56000"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "크라프트지",
+          "spec": "90cm×100m",
+          "quantity": "8",
+          "unit": "롤",
+          "unit_price": "26400",
+          "amount": "211200"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0116",
+      "order_no": "PO-2026-0116",
+      "date": "2026-12-20",
+      "supplier": "샘플포장 C",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1371000",
+      "tax_amount": "137100",
+      "total_amount": "1508100",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "랩핑필름 500mm×300m",
+          "spec": null,
+          "quantity": "10",
+          "unit": "ROLL",
+          "unit_price": "8820",
+          "amount": "88200"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "크라프트 지 90cm*100m",
+          "spec": null,
+          "quantity": "8",
+          "unit": "ROLL",
+          "unit_price": "26400",
+          "amount": "211200"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "택배 박스 3호",
+          "spec": null,
+          "quantity": "1000",
+          "unit": "개",
+          "unit_price": "430",
+          "amount": "430000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "모서리 보호대 50*50mm",
+          "spec": null,
+          "quantity": "200",
+          "unit": "개",
+          "unit_price": "280",
+          "amount": "56000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "PP 밴드 15.5mm",
+          "spec": null,
+          "quantity": "12",
+          "unit": "ROLL",
+          "unit_price": "23100",
+          "amount": "277200"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "실리카겔 5g",
+          "spec": null,
+          "quantity": "12",
+          "unit": "봉지",
+          "unit_price": "8200",
+          "amount": "98400"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "에어캡봉투 2호",
+          "spec": null,
+          "quantity": "1000",
+          "unit": "개",
+          "unit_price": "210",
+          "amount": "210000"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 6,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 7,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 7,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,142 @@
+{
+  "type": "normal",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0114",
+      "order_no": "PO-2026-0114",
+      "date": "2026-12-15",
+      "supplier": "샘플위생 E",
+      "buyer": "샘플상사 A",
+      "supply_amount": "584000",
+      "tax_amount": "58400",
+      "total_amount": "642400",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "점보롤화장지",
+          "spec": "300m",
+          "quantity": "2",
+          "unit": "박스",
+          "unit_price": "26400",
+          "amount": "52800"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "물티슈",
+          "spec": "100매",
+          "quantity": "3",
+          "unit": "박스",
+          "unit_price": "15000",
+          "amount": "45000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "수세미",
+          "spec": null,
+          "quantity": "80",
+          "unit": "봉",
+          "unit_price": "4140",
+          "amount": "331200"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "유리세정제",
+          "spec": "500ml",
+          "quantity": "50",
+          "unit": "EA",
+          "unit_price": "3100",
+          "amount": "155000"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0114",
+      "order_no": "PO-2026-0114",
+      "date": "2026-12-22",
+      "supplier": "샘플위생 E",
+      "buyer": "샘플상사 A",
+      "supply_amount": "584000",
+      "tax_amount": "58400",
+      "total_amount": "642400",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "유리세척제 500ml",
+          "spec": null,
+          "quantity": "50",
+          "unit": null,
+          "unit_price": "3100",
+          "amount": "155000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "수세미",
+          "spec": null,
+          "quantity": "80",
+          "unit": null,
+          "unit_price": "4140",
+          "amount": "331200"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "화장지(점보롤) 300M",
+          "spec": null,
+          "quantity": "2",
+          "unit": null,
+          "unit_price": "26400",
+          "amount": "52800"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "물휴지 100매",
+          "spec": null,
+          "quantity": "3",
+          "unit": null,
+          "unit_price": "15000",
+          "amount": "45000"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": []
+}

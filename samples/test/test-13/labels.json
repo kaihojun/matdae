@@ -1,0 +1,340 @@
+{
+  "type": "price_diff",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0123",
+      "order_no": "PO-2026-0123",
+      "date": "2026-12-04",
+      "supplier": "샘플볼트 B",
+      "buyer": "샘플상사 A",
+      "supply_amount": "835420",
+      "tax_amount": "83542",
+      "total_amount": "918962",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "육각너트 M8",
+          "spec": null,
+          "quantity": "200",
+          "unit": "EA",
+          "unit_price": "80",
+          "amount": "16000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "육각렌치 5mm",
+          "spec": null,
+          "quantity": "5",
+          "unit": "EA",
+          "unit_price": "2500",
+          "amount": "12500"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "실리콘 실란트 300ml",
+          "spec": null,
+          "quantity": "30",
+          "unit": "EA",
+          "unit_price": "3500",
+          "amount": "105000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "육각볼트 M8×35",
+          "spec": null,
+          "quantity": "1000",
+          "unit": "EA",
+          "unit_price": "170",
+          "amount": "170000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "드릴비트 6mm",
+          "spec": null,
+          "quantity": "8",
+          "unit": "EA",
+          "unit_price": "2090",
+          "amount": "16720"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "평와셔 M8",
+          "spec": null,
+          "quantity": "200",
+          "unit": "EA",
+          "unit_price": "30",
+          "amount": "6000"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "스프링와셔 M10",
+          "spec": null,
+          "quantity": "100",
+          "unit": "EA",
+          "unit_price": "40",
+          "amount": "4000"
+        },
+        {
+          "page": 1,
+          "line_no": 8,
+          "item_name": "사각와셔 M10",
+          "spec": null,
+          "quantity": "100",
+          "unit": "EA",
+          "unit_price": "120",
+          "amount": "12000"
+        },
+        {
+          "page": 1,
+          "line_no": 9,
+          "item_name": "육각볼트 M10×50",
+          "spec": null,
+          "quantity": "200",
+          "unit": "EA",
+          "unit_price": "220",
+          "amount": "44000"
+        },
+        {
+          "page": 1,
+          "line_no": 10,
+          "item_name": "육각볼트 M12×60",
+          "spec": null,
+          "quantity": "1000",
+          "unit": "EA",
+          "unit_price": "410",
+          "amount": "410000"
+        },
+        {
+          "page": 1,
+          "line_no": 11,
+          "item_name": "호스밴드 25mm",
+          "spec": null,
+          "quantity": "80",
+          "unit": "EA",
+          "unit_price": "490",
+          "amount": "39200"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0123",
+      "order_no": "PO-2026-0123",
+      "date": "2026-12-10",
+      "supplier": "샘플볼트 B",
+      "buyer": "샘플상사 A",
+      "supply_amount": "837420",
+      "tax_amount": "83742",
+      "total_amount": "921162",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "HEX너트 M8",
+          "spec": null,
+          "quantity": "200",
+          "unit": "EA",
+          "unit_price": "90",
+          "amount": "18000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "육각렌치 5mm",
+          "spec": null,
+          "quantity": "5",
+          "unit": "EA",
+          "unit_price": "2500",
+          "amount": "12500"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "실란트 300ml",
+          "spec": null,
+          "quantity": "30",
+          "unit": "EA",
+          "unit_price": "3500",
+          "amount": "105000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "볼트(육각) M8x35mm",
+          "spec": null,
+          "quantity": "1000",
+          "unit": "EA",
+          "unit_price": "170",
+          "amount": "170000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "드릴 비트 6.0mm",
+          "spec": null,
+          "quantity": "8",
+          "unit": "EA",
+          "unit_price": "2090",
+          "amount": "16720"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "와셔(평) M8",
+          "spec": null,
+          "quantity": "200",
+          "unit": "EA",
+          "unit_price": "30",
+          "amount": "6000"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "와셔(스프링) M10",
+          "spec": null,
+          "quantity": "100",
+          "unit": "EA",
+          "unit_price": "40",
+          "amount": "4000"
+        },
+        {
+          "page": 1,
+          "line_no": 8,
+          "item_name": "사각와셔 M10",
+          "spec": null,
+          "quantity": "100",
+          "unit": "EA",
+          "unit_price": "120",
+          "amount": "12000"
+        },
+        {
+          "page": 1,
+          "line_no": 9,
+          "item_name": "육각볼트 M10×50",
+          "spec": null,
+          "quantity": "200",
+          "unit": "EA",
+          "unit_price": "220",
+          "amount": "44000"
+        },
+        {
+          "page": 1,
+          "line_no": 10,
+          "item_name": "육각볼트 M12×60",
+          "spec": null,
+          "quantity": "1000",
+          "unit": "EA",
+          "unit_price": "410",
+          "amount": "410000"
+        },
+        {
+          "page": 1,
+          "line_no": 11,
+          "item_name": "밴드(호스용) Φ25",
+          "spec": null,
+          "quantity": "80",
+          "unit": "EA",
+          "unit_price": "490",
+          "amount": "39200"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 1,
+      "codes": [
+        "PRICE_DIFF"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": 6,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 7,
+      "statement_line": 7,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 8,
+      "statement_line": 8,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 9,
+      "statement_line": 9,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 10,
+      "statement_line": 10,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 11,
+      "statement_line": 11,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "PRICE_DIFF"
+      ],
+      "order_line": 1,
+      "statement_line": 1,
+      "check": null
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "type": "normal",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0112",
+      "order_no": "PO-2026-0112",
+      "date": "2026-12-13",
+      "supplier": "샘플포장 C",
+      "buyer": "샘플상사 A",
+      "supply_amount": "702740",
+      "tax_amount": "70274",
+      "total_amount": "773014",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "실리카겔 5g",
+          "spec": null,
+          "quantity": "3",
+          "unit": "봉",
+          "unit_price": "7380",
+          "amount": "22140"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "파렛트커버 110×110cm",
+          "spec": null,
+          "quantity": "10",
+          "unit": "EA",
+          "unit_price": "1870",
+          "amount": "18700"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "스트레치필름 500mm×300m",
+          "spec": null,
+          "quantity": "20",
+          "unit": "롤",
+          "unit_price": "8820",
+          "amount": "176400"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "모서리보호대 50×50mm",
+          "spec": null,
+          "quantity": "300",
+          "unit": "EA",
+          "unit_price": "230",
+          "amount": "69000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "안전봉투 2호",
+          "spec": null,
+          "quantity": "1000",
+          "unit": "EA",
+          "unit_price": "180",
+          "amount": "180000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "지퍼백 15×20cm",
+          "spec": null,
+          "quantity": "50",
+          "unit": "봉",
+          "unit_price": "4730",
+          "amount": "236500"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0112",
+      "order_no": "PO-2026-0112",
+      "date": "2026-12-18",
+      "supplier": "샘플포장 C",
+      "buyer": "샘플상사 A",
+      "supply_amount": "702740",
+      "tax_amount": "70274",
+      "total_amount": "773014",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "실리카 겔",
+          "spec": "5g",
+          "quantity": "3",
+          "unit": null,
+          "unit_price": "7380",
+          "amount": "22140"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "팔레트커버",
+          "spec": "1100×1100",
+          "quantity": "10",
+          "unit": null,
+          "unit_price": "1870",
+          "amount": "18700"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "스트레치필름",
+          "spec": "500mm×300m",
+          "quantity": "20",
+          "unit": null,
+          "unit_price": "8820",
+          "amount": "176400"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "지퍼팩",
+          "spec": "15×20cm",
+          "quantity": "50",
+          "unit": null,
+          "unit_price": "4730",
+          "amount": "236500"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "에어캡봉투",
+          "spec": "2호",
+          "quantity": "1000",
+          "unit": null,
+          "unit_price": "180",
+          "amount": "180000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "코너가드",
+          "spec": "50×50mm",
+          "quantity": "300",
+          "unit": null,
+          "unit_price": "230",
+          "amount": "69000"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 6,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": []
+}

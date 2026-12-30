@@ -1,0 +1,159 @@
+{
+  "type": "substitute",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0130",
+      "order_no": "PO-2026-0130",
+      "date": "2026-12-11",
+      "supplier": "샘플위생 E",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1064320",
+      "tax_amount": "106432",
+      "total_amount": "1170752",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "니트릴장갑 L",
+          "spec": null,
+          "quantity": "80",
+          "unit": null,
+          "unit_price": "9900",
+          "amount": "792000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "밀대걸레 60cm",
+          "spec": null,
+          "quantity": "12",
+          "unit": null,
+          "unit_price": "8010",
+          "amount": "96120"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "핸드타월 200매",
+          "spec": null,
+          "quantity": "5",
+          "unit": null,
+          "unit_price": "26000",
+          "amount": "130000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "방향제 300ml",
+          "spec": null,
+          "quantity": "10",
+          "unit": null,
+          "unit_price": "4620",
+          "amount": "46200"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0130",
+      "order_no": "PO-2026-0130",
+      "date": "2026-12-17",
+      "supplier": "샘플위생 E",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1064320",
+      "tax_amount": "106432",
+      "total_amount": "1170752",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "밀대걸레 60cm",
+          "spec": null,
+          "quantity": "12",
+          "unit": null,
+          "unit_price": "8010",
+          "amount": "96120"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "핸드타올 200매",
+          "spec": null,
+          "quantity": "5",
+          "unit": null,
+          "unit_price": "26000",
+          "amount": "130000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "장갑(라텍스) 대",
+          "spec": null,
+          "quantity": "80",
+          "unit": null,
+          "unit_price": "9900",
+          "amount": "792000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "방향제 300㎖",
+          "spec": null,
+          "quantity": "10",
+          "unit": null,
+          "unit_price": "4620",
+          "amount": "46200"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": null,
+      "codes": [
+        "MISSING"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": null,
+      "statement_line": 3,
+      "codes": [
+        "EXTRA"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "MISSING",
+        "EXTRA"
+      ],
+      "order_line": 1,
+      "statement_line": 3,
+      "check": null
+    }
+  ]
+}

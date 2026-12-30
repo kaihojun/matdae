@@ -1,0 +1,178 @@
+{
+  "type": "unit_check",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0109",
+      "order_no": "PO-2026-0109",
+      "date": "2026-12-10",
+      "supplier": "샘플위생 E",
+      "buyer": "샘플상사 A",
+      "supply_amount": "654680",
+      "tax_amount": "65468",
+      "total_amount": "720148",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "주방세제",
+          "spec": "14kg",
+          "quantity": "2",
+          "unit": "EA",
+          "unit_price": "17500",
+          "amount": "35000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "점보롤화장지",
+          "spec": "300m",
+          "quantity": "12",
+          "unit": "박스",
+          "unit_price": "24000",
+          "amount": "288000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "밀대걸레",
+          "spec": "60cm",
+          "quantity": "12",
+          "unit": "EA",
+          "unit_price": "9790",
+          "amount": "117480"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "니트릴장갑",
+          "spec": "L",
+          "quantity": "20",
+          "unit": "박스",
+          "unit_price": "9000",
+          "amount": "180000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "고무장갑",
+          "spec": "M",
+          "quantity": "20",
+          "unit": "EA",
+          "unit_price": "1710",
+          "amount": "34200"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0109",
+      "order_no": "PO-2026-0109",
+      "date": "2026-12-17",
+      "supplier": "샘플위생 E",
+      "buyer": "샘플상사 A",
+      "supply_amount": "654680",
+      "tax_amount": "65468",
+      "total_amount": "720148",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "화장지(점보롤) 300M",
+          "spec": null,
+          "quantity": "192",
+          "unit": "EA",
+          "unit_price": "1500",
+          "amount": "288000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "장갑(고무) M",
+          "spec": null,
+          "quantity": "20",
+          "unit": "EA",
+          "unit_price": "1710",
+          "amount": "34200"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "밀대 걸레 600mm",
+          "spec": null,
+          "quantity": "12",
+          "unit": "EA",
+          "unit_price": "9790",
+          "amount": "117480"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "니트릴 장갑 L",
+          "spec": null,
+          "quantity": "20",
+          "unit": "박스",
+          "unit_price": "9000",
+          "amount": "180000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "주방 세제 14kg",
+          "spec": null,
+          "quantity": "2",
+          "unit": "EA",
+          "unit_price": "17500",
+          "amount": "35000"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 1,
+      "codes": [
+        "UNIT_CHECK"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "UNIT_CHECK"
+      ],
+      "order_line": 2,
+      "statement_line": 1,
+      "check": null
+    }
+  ]
+}

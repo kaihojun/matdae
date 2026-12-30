@@ -1,0 +1,303 @@
+{
+  "type": "extra",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0127",
+      "order_no": "PO-2026-0127",
+      "date": "2026-12-08",
+      "supplier": "샘플문구 D",
+      "buyer": "샘플상사 A",
+      "supply_amount": "698800",
+      "tax_amount": "69880",
+      "total_amount": "768680",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "A3 복사용지 80g",
+          "spec": null,
+          "quantity": "8",
+          "unit": "박스",
+          "unit_price": "31900",
+          "amount": "255200"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "볼펜 흑색 0.7mm",
+          "spec": null,
+          "quantity": "5",
+          "unit": "박스",
+          "unit_price": "5400",
+          "amount": "27000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "코팅필름 A4 100매",
+          "spec": null,
+          "quantity": "2",
+          "unit": "박스",
+          "unit_price": "11700",
+          "amount": "23400"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "수정테이프 5mm×8m",
+          "spec": null,
+          "quantity": "30",
+          "unit": "EA",
+          "unit_price": "1620",
+          "amount": "48600"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "볼펜 적색 0.7mm",
+          "spec": null,
+          "quantity": "3",
+          "unit": "박스",
+          "unit_price": "6600",
+          "amount": "19800"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "점착메모지 76×76mm",
+          "spec": null,
+          "quantity": "50",
+          "unit": "EA",
+          "unit_price": "1080",
+          "amount": "54000"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "건전지 AA",
+          "spec": null,
+          "quantity": "12",
+          "unit": "박스",
+          "unit_price": "14400",
+          "amount": "172800"
+        },
+        {
+          "page": 1,
+          "line_no": 8,
+          "item_name": "클리어파일 A4 40매",
+          "spec": null,
+          "quantity": "20",
+          "unit": "EA",
+          "unit_price": "2700",
+          "amount": "54000"
+        },
+        {
+          "page": 1,
+          "line_no": 9,
+          "item_name": "형광펜 노랑",
+          "spec": null,
+          "quantity": "50",
+          "unit": "EA",
+          "unit_price": "880",
+          "amount": "44000"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0127",
+      "order_no": "PO-2026-0127",
+      "date": "2026-12-14",
+      "supplier": "샘플문구 D",
+      "buyer": "샘플상사 A",
+      "supply_amount": "2210800",
+      "tax_amount": "221080",
+      "total_amount": "2431880",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "화일(클리어)",
+          "spec": "A4 40매",
+          "quantity": "20",
+          "unit": null,
+          "unit_price": "2700",
+          "amount": "54000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "형광 펜",
+          "spec": "노랑",
+          "quantity": "50",
+          "unit": null,
+          "unit_price": "880",
+          "amount": "44000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "점착메모지",
+          "spec": "76×76mm",
+          "quantity": "50",
+          "unit": null,
+          "unit_price": "1080",
+          "amount": "54000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "수정테이프",
+          "spec": "5mm×8m",
+          "quantity": "30",
+          "unit": null,
+          "unit_price": "1620",
+          "amount": "48600"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "라미네이팅필름",
+          "spec": "A4/100매",
+          "quantity": "2",
+          "unit": null,
+          "unit_price": "11700",
+          "amount": "23400"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "건전지",
+          "spec": "AA",
+          "quantity": "12",
+          "unit": null,
+          "unit_price": "14400",
+          "amount": "172800"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "볼펜(흑)",
+          "spec": "0.7mm",
+          "quantity": "5",
+          "unit": null,
+          "unit_price": "5400",
+          "amount": "27000"
+        },
+        {
+          "page": 1,
+          "line_no": 8,
+          "item_name": "적색볼펜",
+          "spec": "0.7mm",
+          "quantity": "3",
+          "unit": null,
+          "unit_price": "6600",
+          "amount": "19800"
+        },
+        {
+          "page": 1,
+          "line_no": 9,
+          "item_name": "A4용지",
+          "spec": "75g",
+          "quantity": "80",
+          "unit": null,
+          "unit_price": "18900",
+          "amount": "1512000"
+        },
+        {
+          "page": 1,
+          "line_no": 10,
+          "item_name": "복사용지 A3",
+          "spec": "80g",
+          "quantity": "8",
+          "unit": null,
+          "unit_price": "31900",
+          "amount": "255200"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 10,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 7,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 8,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 7,
+      "statement_line": 6,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 8,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 9,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": null,
+      "statement_line": 9,
+      "codes": [
+        "EXTRA"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "EXTRA"
+      ],
+      "order_line": null,
+      "statement_line": 9,
+      "check": null
+    }
+  ]
+}

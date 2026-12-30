@@ -32,7 +32,7 @@ from app.llm.prompts import PROMPT_VERSION
 DEFAULT_MODEL = claude.DEFAULT_MODEL
 PRICES = claude.PRICES | gemini.PRICES
 BACKEND = Path(__file__).resolve().parents[1]
-DEFAULT_SAMPLE = BACKEND.parent / "samples" / "dev" / "baseline"
+DEFAULT_SAMPLE = BACKEND.parent / "samples" / "check" / "baseline"
 DEFAULT_RESPONSES = BACKEND / "tests" / "fixtures"
 MAX_FILE_BYTES = 10 * 1024 * 1024
 ASSUMED_INPUT_TOKENS = 5000
@@ -221,7 +221,10 @@ def format_comparison(
     result: Reconciliation, order: ExtractedDocument, statement: ExtractedDocument
 ) -> str:
     def name(document: ExtractedDocument, number: int | None) -> str:
-        return "-" if number is None else document.lines[number - 1].raw.item_name or "(이름 없음)"
+        if number is None:
+            return "-"
+        raw = document.lines[number - 1].raw
+        return " ".join(text for text in (raw.item_name, raw.spec) if text) or "(이름 없음)"
 
     rows = [("발주서", "거래명세서", "결과")]
     rows += [
