@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-31",
+      "seconds": 2.15,
+      "input_tokens": 5172,
+      "output_tokens": 527,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiYw8wMt4wjnLabm43HVL",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0145\",\"order_no\":\"PO-2026-0145\",\"date\":\"2026-12-06\",\"supplier\":\"샘플포장 C\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"1,304,650\",\"tax_amount\":\"130,465\",\"total_amount\":\"1,435,115\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"라벨지\",\"spec\":\"100×150mm\",\"quantity\":\"20\",\"unit\":\"롤\",\"unit_price\":\"6,900\",\"amount\":\"138,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"안전봉투\",\"spec\":\"2호\",\"quantity\":\"1,000\",\"unit\":\"EA\",\"unit_price\":\"180\",\"amount\":\"180,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"노끈\",\"spec\":\"500g\",\"quantity\":\"80\",\"unit\":\"롤\",\"unit_price\":\"3,780\",\"amount\":\"302,400\"},{\"page\":1,\"line_no\":4,\"item_name\":\"쉬링크필름\",\"spec\":\"30cm×200m\",\"quantity\":\"3\",\"unit\":\"롤\",\"unit_price\":\"17,550\",\"amount\":\"52,650\"},{\"page\":1,\"line_no\":5,\"item_name\":\"스트레치필름\",\"spec\":\"500mm×300m\",\"quantity\":\"20\",\"unit\":\"롤\",\"unit_price\":\"10,780\",\"amount\":\"215,600\"},{\"page\":1,\"line_no\":6,\"item_name\":\"OPP봉투\",\"spec\":\"20×30cm\",\"quantity\":\"80\",\"unit\":\"봉\",\"unit_price\":\"5,200\",\"amount\":\"416,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5172,
+      "output_tokens": 527,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

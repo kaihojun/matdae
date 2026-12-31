@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-31",
+      "seconds": 3.01,
+      "input_tokens": 5241,
+      "output_tokens": 841,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiYw7HNbsmt3qK54hh7Yy",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0140\",\"order_no\":\"PO-2026-0140\",\"date\":\"2026-12-01\",\"supplier\":\"샘플볼트 B\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"1,127,900\",\"tax_amount\":\"112,790\",\"total_amount\":\"1,240,690\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"사포 #400\",\"spec\":null,\"quantity\":\"300\",\"unit\":null,\"unit_price\":\"380\",\"amount\":\"114,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"고장력볼트 M16×70\",\"spec\":null,\"quantity\":\"500\",\"unit\":null,\"unit_price\":\"640\",\"amount\":\"320,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"육각볼트 M8×35\",\"spec\":null,\"quantity\":\"1,000\",\"unit\":null,\"unit_price\":\"160\",\"amount\":\"160,000\"},{\"page\":1,\"line_no\":4,\"item_name\":\"나일론너트 M8\",\"spec\":null,\"quantity\":\"100\",\"unit\":null,\"unit_price\":\"140\",\"amount\":\"14,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"평와셔 M8\",\"spec\":null,\"quantity\":\"300\",\"unit\":null,\"unit_price\":\"30\",\"amount\":\"9,000\"},{\"page\":1,\"line_no\":6,\"item_name\":\"육각볼트 M8×30\",\"spec\":null,\"quantity\":\"500\",\"unit\":null,\"unit_price\":\"160\",\"amount\":\"80,000\"},{\"page\":1,\"line_no\":7,\"item_name\":\"앵커볼트 M12×100\",\"spec\":null,\"quantity\":\"30\",\"unit\":null,\"unit_price\":\"580\",\"amount\":\"17,400\"},{\"page\":1,\"line_no\":8,\"item_name\":\"볼베어링 6204\",\"spec\":null,\"quantity\":\"10\",\"unit\":null,\"unit_price\":\"3,800\",\"amount\":\"38,000\"},{\"page\":1,\"line_no\":9,\"item_name\":\"고무패킹 50A\",\"spec\":null,\"quantity\":\"500\",\"unit\":null,\"unit_price\":\"660\",\"amount\":\"330,000\"},{\"page\":1,\"line_no\":10,\"item_name\":\"드릴비트 6mm\",\"spec\":null,\"quantity\":\"5\",\"unit\":null,\"unit_price\":\"1,900\",\"amount\":\"9,500\"},{\"page\":1,\"line_no\":11,\"item_name\":\"호스밴드 25mm\",\"spec\":null,\"quantity\":\"80\",\"unit\":null,\"unit_price\":\"450\",\"amount\":\"36,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5241,
+      "output_tokens": 841,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

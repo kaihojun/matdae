@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-31",
+      "seconds": 2.44,
+      "input_tokens": 5235,
+      "output_tokens": 588,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiYw9TbZNt9t8YRCVNGTw",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0146\",\"order_no\":\"PO-2026-0146\",\"date\":\"2026-12-14\",\"supplier\":\"샘플볼트 B\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"615,000\",\"tax_amount\":\"61,500\",\"total_amount\":\"1,026,500\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"육각볼트 M10×50\",\"spec\":null,\"quantity\":\"500\",\"unit\":\"EA\",\"unit_price\":\"190\",\"amount\":\"95,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"육각머리볼트 M8-30\",\"spec\":null,\"quantity\":\"1,000\",\"unit\":\"EA\",\"unit_price\":\"160\",\"amount\":\"160,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"육각너트 M8\",\"spec\":null,\"quantity\":\"300\",\"unit\":\"EA\",\"unit_price\":\"80\",\"amount\":\"24,000\"},{\"page\":1,\"line_no\":4,\"item_name\":\"사 포 #400\",\"spec\":null,\"quantity\":\"100\",\"unit\":\"EA\",\"unit_price\":\"310\",\"amount\":\"31,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"고무 패킹 50A\",\"spec\":null,\"quantity\":\"300\",\"unit\":\"EA\",\"unit_price\":\"600\",\"amount\":\"180,000\"},{\"page\":1,\"line_no\":6,\"item_name\":\"플랫와샤 M8\",\"spec\":null,\"quantity\":\"500\",\"unit\":\"EA\",\"unit_price\":\"20\",\"amount\":\"10,000\"},{\"page\":1,\"line_no\":7,\"item_name\":\"전산봉 M10×1m\",\"spec\":null,\"quantity\":\"50\",\"unit\":\"EA\",\"unit_price\":\"2,300\",\"amount\":\"115,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5235,
+      "output_tokens": 588,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

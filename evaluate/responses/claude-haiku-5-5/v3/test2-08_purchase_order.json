@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-31",
+      "seconds": 1.94,
+      "input_tokens": 5134,
+      "output_tokens": 445,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiYw6YZdQhvyMrw4qCUh5",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0138\",\"order_no\":\"PO-2026-0138\",\"date\":\"2026-12-19\",\"supplier\":\"샘플위생\",\"buyer\":\"샘플상사\",\"supply_amount\":\"2,503,100\",\"tax_amount\":\"250,310\",\"total_amount\":\"2,753,410\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"마스크\",\"spec\":\"KF94\",\"quantity\":\"80\",\"unit\":\"박스\",\"unit_price\":\"21,000\",\"amount\":\"1,680,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"점보롤화장지\",\"spec\":\"300m\",\"quantity\":\"12\",\"unit\":\"박스\",\"unit_price\":\"24,000\",\"amount\":\"288,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"방수앞치마\",\"spec\":\"M\",\"quantity\":\"30\",\"unit\":\"EA\",\"unit_price\":\"4,680\",\"amount\":\"140,400\"},{\"page\":1,\"line_no\":4,\"item_name\":\"수세미\",\"spec\":null,\"quantity\":\"80\",\"unit\":\"봉\",\"unit_price\":\"4,600\",\"amount\":\"368,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"밀대걸레\",\"spec\":\"60cm\",\"quantity\":\"3\",\"unit\":\"EA\",\"unit_price\":\"8,900\",\"amount\":\"26,700\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5134,
+      "output_tokens": 445,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

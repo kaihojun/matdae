@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-31",
+      "seconds": 2.64,
+      "input_tokens": 5302,
+      "output_tokens": 700,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiYw4tFkCks9eW2q4TAkq",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0133\",\"order_no\":\"PO-2026-0133\",\"date\":\"2026-12-21\",\"supplier\":\"샘플포장 C\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"1,108,120\",\"tax_amount\":\"110,812\",\"total_amount\":\"1,568,932\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"PP 밴드 15.5mm\",\"spec\":null,\"quantity\":\"8\",\"unit\":\"ROLL\",\"unit_price\":\"23,100\",\"amount\":\"184,800\"},{\"page\":1,\"line_no\":2,\"item_name\":\"포장끈(노끈) 0.5kg\",\"spec\":null,\"quantity\":\"30\",\"unit\":\"ROLL\",\"unit_price\":\"4,200\",\"amount\":\"126,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"모서리보호대 50×50mm\",\"spec\":null,\"quantity\":\"500\",\"unit\":\"개\",\"unit_price\":\"280\",\"amount\":\"140,000\"},{\"page\":1,\"line_no\":4,\"item_name\":\"클립(밴딩용) 16mm\",\"spec\":null,\"quantity\":\"5\",\"unit\":\"봉지\",\"unit_price\":\"8,360\",\"amount\":\"41,800\"},{\"page\":1,\"line_no\":5,\"item_name\":\"수축필름 30cm×200m\",\"spec\":null,\"quantity\":\"5\",\"unit\":\"ROLL\",\"unit_price\":\"21,450\",\"amount\":\"107,250\"},{\"page\":1,\"line_no\":6,\"item_name\":\"완충 종이 38cm*100m\",\"spec\":null,\"quantity\":\"12\",\"unit\":\"ROLL\",\"unit_price\":\"10,080\",\"amount\":\"120,960\"},{\"page\":1,\"line_no\":7,\"item_name\":\"스티커(취급주의)\",\"spec\":null,\"quantity\":\"3\",\"unit\":\"ROLL\",\"unit_price\":\"2,970\",\"amount\":\"8,910\"},{\"page\":1,\"line_no\":8,\"item_name\":\"지퍼 백 15*20cm\",\"spec\":null,\"quantity\":\"80\",\"unit\":\"봉지\",\"unit_price\":\"4,730\",\"amount\":\"378,400\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5302,
+      "output_tokens": 700,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

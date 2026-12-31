@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-31",
+      "seconds": 1.64,
+      "input_tokens": 5074,
+      "output_tokens": 319,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiYw9eAZR6ccY2MLq3RVP",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0147\",\"order_no\":\"PO-2026-0147\",\"date\":\"2026-12-08\",\"supplier\":\"샘플문구 D\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"577,500\",\"tax_amount\":\"57,750\",\"total_amount\":\"635,250\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"클리어파일\",\"spec\":\"A4 40매\",\"quantity\":\"50\",\"unit\":\"EA\",\"unit_price\":\"2,700\",\"amount\":\"135,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"서류봉투\",\"spec\":\"A4\",\"quantity\":\"5\",\"unit\":\"봉\",\"unit_price\":\"6,660\",\"amount\":\"33,300\"},{\"page\":1,\"line_no\":3,\"item_name\":\"화이트보드\",\"spec\":\"90×60cm\",\"quantity\":\"12\",\"unit\":\"EA\",\"unit_price\":\"34,100\",\"amount\":\"409,200\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5074,
+      "output_tokens": 319,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

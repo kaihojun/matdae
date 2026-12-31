@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-31",
+      "seconds": 2.8,
+      "input_tokens": 5238,
+      "output_tokens": 729,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiYwARKB2uX96mLrvmYCm",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0149\",\"order_no\":\"PO-2026-0149\",\"date\":\"2026-12-10\",\"supplier\":\"샘플포장 C\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"1,692,500\",\"tax_amount\":\"169,250\",\"total_amount\":\"1,861,750\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"진공봉투\",\"spec\":\"20×30cm\",\"quantity\":\"20\",\"unit\":\"봉\",\"unit_price\":\"6,120\",\"amount\":\"122,400\"},{\"page\":1,\"line_no\":2,\"item_name\":\"골판지박스\",\"spec\":\"400×300×250mm\",\"quantity\":\"1,000\",\"unit\":\"EA\",\"unit_price\":\"850\",\"amount\":\"850,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"크라프트지\",\"spec\":\"90cm×100m\",\"quantity\":\"12\",\"unit\":\"롤\",\"unit_price\":\"21,600\",\"amount\":\"259,200\"},{\"page\":1,\"line_no\":4,\"item_name\":\"택배박스\",\"spec\":\"3호\",\"quantity\":\"200\",\"unit\":\"EA\",\"unit_price\":\"430\",\"amount\":\"86,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"OPP봉투\",\"spec\":\"20×30cm\",\"quantity\":\"30\",\"unit\":\"봉\",\"unit_price\":\"4,680\",\"amount\":\"140,400\"},{\"page\":1,\"line_no\":6,\"item_name\":\"노끈\",\"spec\":\"500g\",\"quantity\":\"20\",\"unit\":\"롤\",\"unit_price\":\"4,200\",\"amount\":\"84,000\"},{\"page\":1,\"line_no\":7,\"item_name\":\"파렛트커버\",\"spec\":\"110×110cm\",\"quantity\":\"30\",\"unit\":\"EA\",\"unit_price\":\"1,530\",\"amount\":\"45,900\"},{\"page\":1,\"line_no\":8,\"item_name\":\"종이테이프\",\"spec\":\"24mm×40m\",\"quantity\":\"10\",\"unit\":\"롤\",\"unit_price\":\"1,500\",\"amount\":\"15,000\"},{\"page\":1,\"line_no\":9,\"item_name\":\"완충종이\",\"spec\":\"38cm×100m\",\"quantity\":\"8\",\"unit\":\"롤\",\"unit_price\":\"11,200\",\"amount\":\"89,600\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5238,
+      "output_tokens": 729,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-31",
+      "seconds": 2.67,
+      "input_tokens": 5160,
+      "output_tokens": 510,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiYw3wc8Lm34GSUjWn1Wo",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0131\",\"order_no\":\"PO-2026-0131\",\"date\":\"2026-12-12\",\"supplier\":\"샘플위생\",\"buyer\":\"샘플상사\",\"supply_amount\":\"1,866,480\",\"tax_amount\":\"186,648\",\"total_amount\":\"2,053,128\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"물티슈\",\"spec\":\"100매\",\"quantity\":\"8\",\"unit\":\"박스\",\"unit_price\":\"13,500\",\"amount\":\"108,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"마스크\",\"spec\":\"KF94\",\"quantity\":\"20\",\"unit\":\"박스\",\"unit_price\":\"21,000\",\"amount\":\"420,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"밀대걸레\",\"spec\":\"60cm\",\"quantity\":\"8\",\"unit\":\"EA\",\"unit_price\":\"8,010\",\"amount\":\"64,080\"},{\"page\":1,\"line_no\":4,\"item_name\":\"방수앞치마\",\"spec\":\"M\",\"quantity\":\"20\",\"unit\":\"EA\",\"unit_price\":\"5,720\",\"amount\":\"114,400\"},{\"page\":1,\"line_no\":5,\"item_name\":\"니트릴장갑\",\"spec\":\"M\",\"quantity\":\"80\",\"unit\":\"박스\",\"unit_price\":\"9,000\",\"amount\":\"720,000\"},{\"page\":1,\"line_no\":6,\"item_name\":\"라텍스장갑\",\"spec\":\"L\",\"quantity\":\"50\",\"unit\":\"박스\",\"unit_price\":\"8,800\",\"amount\":\"440,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5160,
+      "output_tokens": 510,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

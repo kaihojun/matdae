@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-31",
+      "seconds": 2.06,
+      "input_tokens": 5112,
+      "output_tokens": 457,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiYw8MskBN4owGESAgoqX",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0143\",\"order_no\":\"PO-2026-0143\",\"date\":\"2026-12-04\",\"supplier\":\"샘플문구 D\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"265,300\",\"tax_amount\":\"26,530\",\"total_amount\":\"291,830\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"코팅필름\",\"spec\":\"A4 100매\",\"quantity\":\"2\",\"unit\":\"박스\",\"unit_price\":\"14,300\",\"amount\":\"28,600\"},{\"page\":1,\"line_no\":2,\"item_name\":\"화이트보드\",\"spec\":\"90×60cm\",\"quantity\":\"3\",\"unit\":\"EA\",\"unit_price\":\"34,100\",\"amount\":\"102,300\"},{\"page\":1,\"line_no\":3,\"item_name\":\"수정테이프\",\"spec\":\"5mm×8m\",\"quantity\":\"20\",\"unit\":\"EA\",\"unit_price\":\"1,800\",\"amount\":\"36,000\"},{\"page\":1,\"line_no\":4,\"item_name\":\"볼펜 흑색\",\"spec\":\"0.7mm\",\"quantity\":\"12\",\"unit\":\"박스\",\"unit_price\":\"6,000\",\"amount\":\"72,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"집게\",\"spec\":\"50mm\",\"quantity\":\"10\",\"unit\":\"봉\",\"unit_price\":\"2,640\",\"amount\":\"26,400\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5112,
+      "output_tokens": 457,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

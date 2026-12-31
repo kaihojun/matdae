@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-31",
+      "seconds": 2.22,
+      "input_tokens": 5184,
+      "output_tokens": 509,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiYwAF61xoRbpiSH76aaT",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0148\",\"order_no\":\"PO-2026-0148\",\"date\":\"2026-12-12\",\"supplier\":\"샘플문구 D\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"825,400\",\"tax_amount\":\"82,540\",\"total_amount\":\"907,940\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"가위\",\"spec\":\"대\",\"quantity\":\"30\",\"unit\":null,\"unit_price\":\"2,600\",\"amount\":\"78,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"화이트 보드\",\"spec\":\"900×600mm\",\"quantity\":\"5\",\"unit\":null,\"unit_price\":\"31,000\",\"amount\":\"155,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"코팅 필름\",\"spec\":\"A4 100매\",\"quantity\":\"8\",\"unit\":null,\"unit_price\":\"13,000\",\"amount\":\"104,000\"},{\"page\":1,\"line_no\":4,\"item_name\":\"A4 복사용지\",\"spec\":\"80g\",\"quantity\":\"20\",\"unit\":null,\"unit_price\":\"21,150\",\"amount\":\"423,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"고체풀\",\"spec\":\"35g\",\"quantity\":\"10\",\"unit\":null,\"unit_price\":\"1,260\",\"amount\":\"12,600\"},{\"page\":1,\"line_no\":6,\"item_name\":\"건전지(AA)\",\"spec\":null,\"quantity\":\"3\",\"unit\":null,\"unit_price\":\"17,600\",\"amount\":\"52,800\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5184,
+      "output_tokens": 509,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

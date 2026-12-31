@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-31",
+      "seconds": 3.0,
+      "input_tokens": 5269,
+      "output_tokens": 825,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiYw74Vwj3tnKYwPq2UTh",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0139\",\"order_no\":\"PO-2026-0139\",\"date\":\"2026-12-21\",\"supplier\":\"샘플위생 E\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"1,926,000\",\"tax_amount\":\"192,600\",\"total_amount\":\"2,118,600\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"유연제(세탁용) 3000ml\",\"spec\":null,\"quantity\":\"10\",\"unit\":\"EA\",\"unit_price\":\"6,120\",\"amount\":\"61,200\"},{\"page\":1,\"line_no\":2,\"item_name\":\"일회용컵(종이) 6.5온즈\",\"spec\":null,\"quantity\":\"12\",\"unit\":\"박스\",\"unit_price\":\"20,900\",\"amount\":\"250,800\"},{\"page\":1,\"line_no\":3,\"item_name\":\"라텍스 장갑 L\",\"spec\":null,\"quantity\":\"10\",\"unit\":\"박스\",\"unit_price\":\"8,800\",\"amount\":\"88,000\"},{\"page\":1,\"line_no\":4,\"item_name\":\"방수 앞치마 M\",\"spec\":null,\"quantity\":\"80\",\"unit\":\"EA\",\"unit_price\":\"5,200\",\"amount\":\"416,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"고무장갑(주방용) M\",\"spec\":null,\"quantity\":\"20\",\"unit\":\"EA\",\"unit_price\":\"1,900\",\"amount\":\"38,000\"},{\"page\":1,\"line_no\":6,\"item_name\":\"앞치마(방수) 대\",\"spec\":null,\"quantity\":\"50\",\"unit\":\"EA\",\"unit_price\":\"5,600\",\"amount\":\"280,000\"},{\"page\":1,\"line_no\":7,\"item_name\":\"소독알콜 1000ml\",\"spec\":null,\"quantity\":\"30\",\"unit\":\"EA\",\"unit_price\":\"4,800\",\"amount\":\"144,000\"},{\"page\":1,\"line_no\":8,\"item_name\":\"점보롤 화장지 300m\",\"spec\":null,\"quantity\":\"8\",\"unit\":\"박스\",\"unit_price\":\"24,000\",\"amount\":\"192,000\"},{\"page\":1,\"line_no\":9,\"item_name\":\"쓰레기 봉투 100L\",\"spec\":null,\"quantity\":\"30\",\"unit\":\"봉\",\"unit_price\":\"12,500\",\"amount\":\"375,000\"},{\"page\":1,\"line_no\":10,\"item_name\":\"니트릴글러브 M\",\"spec\":null,\"quantity\":\"10\",\"unit\":\"박스\",\"unit_price\":\"8,100\",\"amount\":\"81,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5269,
+      "output_tokens": 825,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

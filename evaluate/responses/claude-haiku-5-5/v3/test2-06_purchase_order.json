@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-31",
+      "seconds": 3.19,
+      "input_tokens": 6908,
+      "output_tokens": 933,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiYw5jqWPU1Vug54QsyqV",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0136\",\"order_no\":\"PO-2026-0136\",\"date\":\"2026-12-17\",\"supplier\":\"샘플포장 C\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"1,174,590\",\"tax_amount\":\"117,459\",\"total_amount\":\"1,292,049\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"완충종이\",\"spec\":\"38cm×100m\",\"quantity\":\"12\",\"unit\":\"롤\",\"unit_price\":\"12,320\",\"amount\":\"147,840\"},{\"page\":1,\"line_no\":2,\"item_name\":\"노끈\",\"spec\":\"500g\",\"quantity\":\"20\",\"unit\":\"롤\",\"unit_price\":\"4,620\",\"amount\":\"92,400\"},{\"page\":1,\"line_no\":3,\"item_name\":\"OPP봉투\",\"spec\":\"20×30cm\",\"quantity\":\"20\",\"unit\":\"봉\",\"unit_price\":\"4,680\",\"amount\":\"93,600\"},{\"page\":1,\"line_no\":4,\"item_name\":\"안전봉투\",\"spec\":\"2호\",\"quantity\":\"300\",\"unit\":\"EA\",\"unit_price\":\"180\",\"amount\":\"54,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"크라프트지\",\"spec\":\"90cm×100m\",\"quantity\":\"5\",\"unit\":\"롤\",\"unit_price\":\"21,600\",\"amount\":\"108,000\"},{\"page\":1,\"line_no\":6,\"item_name\":\"골판지박스\",\"spec\":\"400×300×250mm\",\"quantity\":\"200\",\"unit\":\"EA\",\"unit_price\":\"850\",\"amount\":\"170,000\"},{\"page\":1,\"line_no\":7,\"item_name\":\"진공봉투\",\"spec\":\"20×30cm\",\"quantity\":\"10\",\"unit\":\"봉\",\"unit_price\":\"6,800\",\"amount\":\"68,000\"},{\"page\":1,\"line_no\":8,\"item_name\":\"쉬링크필름\",\"spec\":\"30cm×200m\",\"quantity\":\"8\",\"unit\":\"롤\",\"unit_price\":\"21,450\",\"amount\":\"171,600\"},{\"page\":2,\"line_no\":9,\"item_name\":\"에어캡\",\"spec\":\"50cm×50m\",\"quantity\":\"3\",\"unit\":\"롤\",\"unit_price\":\"15,950\",\"amount\":\"47,850\"},{\"page\":2,\"line_no\":10,\"item_name\":\"지퍼백\",\"spec\":\"15×20cm\",\"quantity\":\"10\",\"unit\":\"봉\",\"unit_price\":\"4,730\",\"amount\":\"47,300\"},{\"page\":2,\"line_no\":11,\"item_name\":\"파렛트커버\",\"spec\":\"110×110cm\",\"quantity\":\"80\",\"unit\":\"EA\",\"unit_price\":\"1,700\",\"amount\":\"136,000\"},{\"page\":2,\"line_no\":12,\"item_name\":\"밴딩클립\",\"spec\":\"16mm\",\"quantity\":\"5\",\"unit\":\"봉\",\"unit_price\":\"7,600\",\"amount\":\"38,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 6908,
+      "output_tokens": 933,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

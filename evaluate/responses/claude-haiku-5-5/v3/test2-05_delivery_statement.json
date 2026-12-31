@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-31",
+      "seconds": 2.51,
+      "input_tokens": 5277,
+      "output_tokens": 668,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiYw5Z2ssBzWvb78Mn55e",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0135\",\"order_no\":\"PO-2026-0135\",\"date\":\"2026-12-23\",\"supplier\":\"샘플위생 E\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"2,708,300\",\"tax_amount\":\"270,830\",\"total_amount\":\"2,979,130\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"물 티슈 100매\",\"spec\":null,\"quantity\":\"12\",\"unit\":\"상자\",\"unit_price\":\"15,000\",\"amount\":\"180,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"빗 자루\",\"spec\":null,\"quantity\":\"80\",\"unit\":\"PCS\",\"unit_price\":\"3,740\",\"amount\":\"299,200\"},{\"page\":1,\"line_no\":3,\"item_name\":\"손 세정제 500㎖\",\"spec\":null,\"quantity\":\"30\",\"unit\":\"PCS\",\"unit_price\":\"4,290\",\"amount\":\"128,700\"},{\"page\":1,\"line_no\":4,\"item_name\":\"앞치마(방수) 대\",\"spec\":null,\"quantity\":\"80\",\"unit\":\"PCS\",\"unit_price\":\"5,040\",\"amount\":\"403,200\"},{\"page\":1,\"line_no\":5,\"item_name\":\"니트릴 장갑 L\",\"spec\":null,\"quantity\":\"10\",\"unit\":\"상자\",\"unit_price\":\"9,900\",\"amount\":\"99,000\"},{\"page\":1,\"line_no\":6,\"item_name\":\"종이컵 6.5oz\",\"spec\":null,\"quantity\":\"2\",\"unit\":\"상자\",\"unit_price\":\"17,100\",\"amount\":\"34,200\"},{\"page\":1,\"line_no\":7,\"item_name\":\"마스크 KF94\",\"spec\":null,\"quantity\":\"80\",\"unit\":\"상자\",\"unit_price\":\"18,900\",\"amount\":\"1,512,000\"},{\"page\":1,\"line_no\":8,\"item_name\":\"핸드타올 200매\",\"spec\":null,\"quantity\":\"2\",\"unit\":\"상자\",\"unit_price\":\"26,000\",\"amount\":\"52,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5277,
+      "output_tokens": 668,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

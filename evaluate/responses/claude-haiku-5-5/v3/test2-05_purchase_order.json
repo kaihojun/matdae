@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-31",
+      "seconds": 2.35,
+      "input_tokens": 5147,
+      "output_tokens": 576,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiYw5P6ahTEFQEYLRegcL",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"purchase_order\",\"document_no\":\"PO-2026-0135\",\"order_no\":\"PO-2026-0135\",\"date\":\"2026-12-16\",\"supplier\":\"샘플위생 E\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"2,674,100\",\"tax_amount\":\"267,410\",\"total_amount\":\"2,941,510\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"물티슈\",\"spec\":\"100매\",\"quantity\":\"12\",\"unit\":\"박스\",\"unit_price\":\"15,000\",\"amount\":\"180,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"빗자루\",\"spec\":null,\"quantity\":\"80\",\"unit\":\"EA\",\"unit_price\":\"3,740\",\"amount\":\"299,200\"},{\"page\":1,\"line_no\":3,\"item_name\":\"손세정제\",\"spec\":\"500ml\",\"quantity\":\"30\",\"unit\":\"EA\",\"unit_price\":\"4,290\",\"amount\":\"128,700\"},{\"page\":1,\"line_no\":4,\"item_name\":\"방수앞치마\",\"spec\":\"L\",\"quantity\":\"80\",\"unit\":\"EA\",\"unit_price\":\"5,040\",\"amount\":\"403,200\"},{\"page\":1,\"line_no\":5,\"item_name\":\"니트릴장갑\",\"spec\":\"L\",\"quantity\":\"10\",\"unit\":\"박스\",\"unit_price\":\"9,900\",\"amount\":\"99,000\"},{\"page\":1,\"line_no\":6,\"item_name\":\"마스크\",\"spec\":\"KF94\",\"quantity\":\"80\",\"unit\":\"박스\",\"unit_price\":\"18,900\",\"amount\":\"1,512,000\"},{\"page\":1,\"line_no\":7,\"item_name\":\"핸드타월\",\"spec\":\"200매\",\"quantity\":\"2\",\"unit\":\"박스\",\"unit_price\":\"26,000\",\"amount\":\"52,000\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5147,
+      "output_tokens": 576,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

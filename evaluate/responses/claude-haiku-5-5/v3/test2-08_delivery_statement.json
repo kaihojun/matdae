@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "error": null,
+  "attempts": [
+    {
+      "date": "2026-12-31",
+      "seconds": 2.15,
+      "input_tokens": 5196,
+      "output_tokens": 467,
+      "error": null,
+      "failed_response": null
+    }
+  ],
+  "response": {
+    "id": "msg_011CiYw6goifq29rmBMNJTnR",
+    "content": [
+      {
+        "text": "{\"doc_type\":\"delivery_statement\",\"document_no\":\"TS-2026-0138\",\"order_no\":\"PO-2026-0138\",\"date\":\"2026-12-21\",\"supplier\":\"샘플위생 E\",\"buyer\":\"샘플상사 A\",\"supply_amount\":\"2,503,100\",\"tax_amount\":\"250,310\",\"total_amount\":\"3,103,410\",\"lines\":[{\"page\":1,\"line_no\":1,\"item_name\":\"마스크 KF-94\",\"spec\":null,\"quantity\":\"80\",\"unit\":\"상자\",\"unit_price\":\"21,000\",\"amount\":\"1,680,000\"},{\"page\":1,\"line_no\":2,\"item_name\":\"화장지(점보롤) 300M\",\"spec\":null,\"quantity\":\"192\",\"unit\":\"PCS\",\"unit_price\":\"1,500\",\"amount\":\"288,000\"},{\"page\":1,\"line_no\":3,\"item_name\":\"방수 앞치마 M\",\"spec\":null,\"quantity\":\"30\",\"unit\":\"PCS\",\"unit_price\":\"4,680\",\"amount\":\"140,400\"},{\"page\":1,\"line_no\":4,\"item_name\":\"수 세미\",\"spec\":null,\"quantity\":\"80\",\"unit\":\"봉지\",\"unit_price\":\"4,600\",\"amount\":\"368,000\"},{\"page\":1,\"line_no\":5,\"item_name\":\"밀대걸레 60cm\",\"spec\":null,\"quantity\":\"3\",\"unit\":\"PCS\",\"unit_price\":\"8,900\",\"amount\":\"26,700\"}]}",
+        "type": "text"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_reason": "end_turn",
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 5196,
+      "output_tokens": 467,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

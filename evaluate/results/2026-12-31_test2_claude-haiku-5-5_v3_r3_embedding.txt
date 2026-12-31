@@ -1,0 +1,78 @@
+평가용 20세트 (claude-haiku-5-5, 프롬프트 v3, 연결 규칙 r3 + 임베딩 0.95) 2026-12-31
+
+지표                           결과
+-------------------------------------------------------
+추출: 수량·단가·금액           816개 중 816개 (100.0%)
+추출: 단위                     272개 중 272개 (100.0%)
+추출: 품목명·규격              544개 중 536개 (98.5%)
+추출: 공급가액·세액·합계       120개 중 114개 (95.0%)
+추출: 문서 정보                240개 중 236개 (98.3%)
+추출: 모든 값이 맞은 문서      40개 중 29개 (72.5%)
+추출: 읽지 못한 문서           0개
+연결: 맞게 연결                133쌍 중 116쌍 (87.2%)
+연결: 후보로 남김              9쌍
+연결: 놓침                     8쌍
+연결: 다른 품목과 잘못 연결    0쌍
+오류 검출                      13건 중 11건 (84.6%)
+  수량 차이                    찾음 3건
+  단가 차이                    찾음 2건, 놓침 1건
+  품목 누락                    찾음 2건
+  발주하지 않은 품목           찾음 2건
+  계산 오류                    찾음 1건
+  단위 차이                    찾음 1건
+  대체품                       후보로만 표시 1건
+잘못된 경고: 문제없는 품목     126개 중 22개 (17.5%)
+잘못된 경고: 정상 세트         7개 중 5개 (71.4%)
+잘못된 경고: 문서 전체의 계산  5건
+문서당 읽는 시간 (중앙값)      2.3초
+비용 (유료 요금)               $0.0330, 문서당 $0.00082
+
+살펴볼 것
+- test2-01_purchase_order supplier: 정답 샘플위생 E, 읽은 값 샘플위생
+- test2-01_purchase_order buyer: 정답 샘플상사 A, 읽은 값 샘플상사
+- test2-02_delivery_statement total_amount: 정답 2236740, 읽은 값 2586740
+- test2-03_delivery_statement total_amount: 정답 1218932, 읽은 값 1568932
+- test2-07_delivery_statement 2행 item_name: 정답 가 위, 읽은 값 가위
+- test2-08_purchase_order supplier: 정답 샘플위생 E, 읽은 값 샘플위생
+- test2-08_purchase_order buyer: 정답 샘플상사 A, 읽은 값 샘플상사
+- test2-08_delivery_statement total_amount: 정답 2753410, 읽은 값 3103410
+- test2-10_delivery_statement total_amount: 정답 1239700, 읽은 값 1589700
+- test2-12_delivery_statement 5행 item_name: 정답 사 포, 읽은 값 사포
+- test2-15_delivery_statement total_amount: 정답 1506115, 읽은 값 1856115
+- test2-16_delivery_statement total_amount: 정답 676500, 읽은 값 1026500
+- test2-17_delivery_statement 1행 item_name: 정답 클리어 파일 A4/40매, 읽은 값 클리어 파일
+- test2-17_delivery_statement 1행 spec: 정답 None, 읽은 값 A4/40매
+- test2-17_delivery_statement 2행 item_name: 정답 서류 봉투 A4, 읽은 값 서류 봉투
+- test2-17_delivery_statement 2행 spec: 정답 None, 읽은 값 A4
+- test2-17_delivery_statement 3행 item_name: 정답 화이트 보드 900×600mm, 읽은 값 화이트 보드
+- test2-17_delivery_statement 3행 spec: 정답 None, 읽은 값 900×600mm
+- test2-01 후보로 남김: 마스크 KF94 ↔ 방역마스크 KF94
+- test2-02 연결 놓침: 가위 대 ↔ 사무용가위 大
+- test2-02 후보로 남김: A3 복사용지 80g ↔ A3용지 80g
+- test2-02 연결 놓침: 집게 50mm ↔ 더블클립(집게) 50mm
+- test2-02 후보로 남김: A4 복사용지 75g ↔ 복사지(A4) 75g/㎡
+- test2-02 넣지 않은 계산 경고: total
+- test2-03 넣지 않은 계산 경고: total
+- test2-05 잘못된 경고: 물티슈 100매 ↔ 물 티슈 100매 → UNIT_CHECK
+- test2-05 잘못된 경고: 니트릴장갑 L ↔ 니트릴 장갑 L → UNIT_CHECK
+- test2-05 잘못된 경고: 마스크 KF94 ↔ 마스크 KF94 → UNIT_CHECK
+- test2-05 잘못된 경고: 핸드타월 200매 ↔ 핸드타올 200매 → UNIT_CHECK
+- test2-06 후보로 남김: 안전봉투 2호 ↔ 완충봉투 2호
+- test2-08 후보로 남김: 마스크 KF94 ↔ 마스크 KF-94
+- test2-08 넣지 않은 계산 경고: total
+- test2-09 연결 놓침: 종이컵 6.5oz ↔ 일회용컵(종이) 6.5온즈
+- test2-10 연결 놓침: 사포 #400 ↔ 샌드페이퍼 400방
+- test2-10 후보로 남김: 고무패킹 50A ↔ 가스켓(고무) 50A
+- test2-10 넣지 않은 계산 경고: total
+- test2-11 잘못된 경고: A3 복사용지 80g ↔ A3 복사용지 80g → UNIT_CHECK
+- test2-11 연결 놓침: 화이트보드 90×60cm ↔ 백칠판 90×60cm
+- test2-11 잘못된 경고: 코팅필름 A4 100매 ↔ 코팅 필름 A4 100매 → UNIT_CHECK
+- test2-11 오류 놓침: PRICE_DIFF
+- test2-12 후보로 남김: 고무패킹 50A ↔ 가스켓(고무) 50A
+- test2-12 연결 놓침: 드릴비트 6mm ↔ 기리 6mm
+- test2-12 연결 놓침: 고장력볼트 M16×70 ↔ H.T볼트 M16×70
+- test2-13 오류 후보로만 표시: MISSING, EXTRA
+- test2-15 후보로 남김: 스트레치필름 500mm×300m ↔ 랩(스트레치) 500mm×300m
+- test2-16 연결 놓침: 전산볼트 M10×1000 ↔ 전산봉 M10×1m
+- test2-16 넣지 않은 계산 경고: total
+- test2-18 후보로 남김: 딱풀 35g ↔ 고체풀 35g
