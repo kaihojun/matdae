@@ -1,9 +1,19 @@
 import json
+import os
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
 import pytest
+from alembic import command
+from alembic.config import Config
+from sqlalchemy import Connection, Engine, create_engine, make_url, text
+from sqlalchemy.exc import OperationalError
+from sqlalchemy.orm import Session
+
+from app.config import database_url
+
+TEST_DATABASE = "matdae_test"
 
 SAMPLES = Path(__file__).resolve().parents[2] / "samples" / "check"
 
@@ -35,3 +45,43 @@ def raw_order(baseline_labels: dict[str, Any]) -> dict[str, Any]:
     """직접 만든 가짜 AI 답. 실제 모델의 응답이 아니다."""
     order: dict[str, Any] = baseline_labels["documents"]["purchase_order.pdf"]
     return order
+
+
+def migrate(connection: Connection, revision: str, down: bool = False) -> None:
+    config = Config()
+    migrations = Path(__file__).resolve().parents[1] / "app" / "db" / "migrations"
+    config.set_main_option("script_location", str(migrations))
+    config.attributes["connection"] = connection
+    (command.downgrade if down else command.upgrade)(config, revision)
+
+
+@pytest.fixture(scope="session")
+def engine() -> Iterator[Engine]:
+    """개발용 DB를 건드리지 않도록 같은 서버에 테스트용 DB를 따로 만들어 쓴다."""
+    url = make_url(database_url())
+    server = create_engine(url, isolation_level="AUTOCOMMIT", connect_args={"connect_timeout": 3})
+    try:
+        with server.connect() as connection:
+            connection.execute(text(f"DROP DATABASE IF EXISTS {TEST_DATABASE} WITH (FORCE)"))
+            connection.execute(text(f"CREATE DATABASE {TEST_DATABASE}"))
+    except OperationalError:
+        if os.environ.get("CI"):
+            raise
+        pytest.skip("DB가 꺼져 있습니다. docker compose up -d --wait로 켜 주세요")
+    finally:
+        server.dispose()
+    test_engine = create_engine(url.set(database=TEST_DATABASE))
+    with test_engine.connect() as connection:
+        migrate(connection, "head")
+    yield test_engine
+    test_engine.dispose()
+
+
+@pytest.fixture
+def db(engine: Engine) -> Iterator[Session]:
+    """테스트가 끝나면 넣은 값을 모두 되돌린다."""
+    with engine.connect() as connection:
+        transaction = connection.begin()
+        with Session(connection, join_transaction_mode="create_savepoint") as session:
+            yield session
+        transaction.rollback()

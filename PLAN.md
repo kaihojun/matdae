@@ -43,7 +43,9 @@ AI 기반 발주서·거래명세서 자동 대조 시스템 (Matdae는 가칭)
 
 | 구분 | 선택 | 이유 |
 |---|---|---|
-| DB | PostgreSQL, SQLAlchemy 2, Alembic | 서류, 대조 결과, 처리 기록을 남겨야 함 |
+| DB | PostgreSQL, SQLAlchemy 2, Alembic, psycopg | 서류, 대조 결과, 처리 기록을 남겨야 함 |
+| 파일 처리 | python-multipart, pypdf, openpyxl | 업로드, PDF 쪽수 확인, Excel 내보내기 |
+| 서버 실행과 API 테스트 | uvicorn, httpx | FastAPI를 실행하고 테스트하는 데 필요함 |
 | 문서 추출 | Claude API (`anthropic`), Gemini API (`google-genai`) | PDF의 표를 직접 읽고 구조화된 결과 반환 |
 | 테스트 | pytest, Playwright | 많은 입력 사례를 표로 관리, 전체 흐름 확인 |
 | 코드 품질 | uv, Ruff, mypy, ESLint | 패키지 관리와 자동 검사 |
@@ -83,6 +85,8 @@ Kubernetes, Redis, Celery, Kafka, 별도 벡터 DB도 넣지 않는다. 서류 2
 | `FAILED` | 처리 실패, 이유를 표시하고 다시 시도 가능 |
 
 모두 일치해도 자동으로 `COMPLETED`가 되지 않는다.
+
+위 상태는 대조 건의 상태다. 서류는 따로 `PROCESSING`, `EXTRACTED`(읽기 완료), `FAILED`를 가진다.
 
 ## 4. 핵심 규칙
 
@@ -207,9 +211,11 @@ Kubernetes, Redis, Celery, Kafka, 별도 벡터 DB도 넣지 않는다. 서류 2
 | `extraction_runs` | 문서, 모델, 프롬프트 버전, 원본 응답, 토큰, 걸린 시간, 오류 |
 | `reconciliations` | 발주서, 거래명세서, 상태, 완료 시각 |
 | `reconciliation_lines` | 대조, 발주 행, 명세 행, 유사도, 결과 코드, 차이 |
-| `reviews` | 대조 행, 처리(승인·수정·문의), 이유, 이전 값, 바꾼 값, 시각 |
+| `reviews` | 대조 행, 처리(승인·수정·문의·연결·다른 품목), 이유, 이전 값, 바꾼 값, 시각 |
 
 AI가 읽은 원래 값은 덮어쓰지 않는다. 담당자가 고친 값은 따로 저장한다.
+
+다시 대조하면 지난 결과를 지우지 않고 바뀐 시각을 적는다. 후보와 문서 전체의 계산 오류도 `reconciliation_lines`에 종류를 구분해 저장한다.
 
 ### API
 
@@ -217,11 +223,14 @@ AI가 읽은 원래 값은 덮어쓰지 않는다. 담당자가 고친 값은 �
 |---|---|---|
 | POST | `/api/documents` | 서류 업로드 및 추출 시작 |
 | GET | `/api/documents/{id}` | 추출 결과와 상태 |
+| POST | `/api/documents/{id}/retry` | 실패한 서류 다시 읽기 |
+| PATCH | `/api/documents/{id}` | 공급가액·세액·합계 수정 |
 | PATCH | `/api/document-lines/{id}` | 잘못 읽은 값 수정 |
 | POST | `/api/reconciliations` | 두 서류 대조 |
 | GET | `/api/reconciliations` | 목록 |
 | GET | `/api/reconciliations/{id}` | 대조 결과 |
-| POST | `/api/reconciliation-lines/{id}/reviews` | 승인·수정·문의 처리 |
+| POST | `/api/reconciliation-lines/{id}/reviews` | 승인·수정·문의 처리, 후보를 연결하거나 다른 품목으로 처리 |
+| POST | `/api/reconciliations/{id}/links` | 자동으로 잇지 못한 두 행을 직접 연결 |
 | POST | `/api/reconciliations/{id}/complete` | 확인 완료 |
 | GET | `/api/reconciliations/{id}/export` | Excel 다운로드 |
 
@@ -308,7 +317,7 @@ matdae/
 
 ### 5단계. 백엔드
 
-- [ ] PostgreSQL, 모델, 마이그레이션, Docker Compose
+- [x] PostgreSQL, 모델, 마이그레이션, Docker Compose
 - [ ] 8장의 API
 - [ ] 업로드 검사, 처리 상태, 실패 후 재시도
 - [ ] 처리 기록과 Excel 내보내기
