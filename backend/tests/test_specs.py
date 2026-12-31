@@ -83,8 +83,90 @@ def test_units() -> None:
         ("세제 4L", "세제", SpecRelation.UNSURE),
         # 나사 길이 뒤의 L은 용량이 아니다
         ("볼트 M8×30L", "볼트 M8×30", SpecRelation.SAME),
-        ("장갑 L", "장갑 M", SpecRelation.SAME),
     ],
 )
 def test_volume(left: str, right: str, relation: SpecRelation) -> None:
     assert compare_specs(parse_item(left), parse_item(right)) is relation
+
+
+@pytest.mark.parametrize(
+    ("left", "right", "relation"),
+    [
+        # 숫자마다 단위가 붙은 규격
+        ("종이 90cm×100m", "종이 900mm×100m", SpecRelation.SAME),
+        ("종이 90cm×100m", "종이 90cm×50m", SpecRelation.CONFLICT),
+        ("종이 90cm×100m", "종이 90mm×100m", SpecRelation.CONFLICT),
+        ("테이프 19mm × 10m", "테이프 1.9cm*10m", SpecRelation.SAME),
+        # 미리
+        ("렌치 5mm", "렌치 5미리", SpecRelation.SAME),
+        ("렌치 5mm", "렌치 6 미리", SpecRelation.CONFLICT),
+        ("세제 500ml", "세제 500미리", SpecRelation.UNSURE),
+        # 지름 기호
+        ("밴드 25mm", "밴드 Φ25", SpecRelation.SAME),
+        ("밴드 25mm", "밴드 ø 25mm", SpecRelation.SAME),
+        ("밴드 25mm", "밴드 25φ", SpecRelation.SAME),
+        ("밴드 25mm", "밴드 Φ30", SpecRelation.CONFLICT),
+        ("파이프 25mm×3m", "파이프 Φ25×3m", SpecRelation.SAME),
+        # 나사 길이
+        ("볼트 M12×100", "볼트 M12-100", SpecRelation.SAME),
+        ("볼트 M6×20", "볼트 M6 L20", SpecRelation.SAME),
+        ("볼트 M12×100", "볼트 M12-120", SpecRelation.CONFLICT),
+        ("볼트 M8×30", "볼트 M8-1.25", SpecRelation.UNSURE),
+        ("볼트 M10×10", "볼트 M10-10.9", SpecRelation.UNSURE),
+        # 한쪽에 단위가 없는 가로×세로. 맞지 않으면 다르다고 단정하지 않는다
+        ("피스 4×16mm", "피스 4×16", SpecRelation.SAME),
+        ("커버 110×110cm", "커버 1100×1100", SpecRelation.SAME),
+        ("봉투 20×30cm", "봉투 20 x 30", SpecRelation.SAME),
+        ("봉투 20×30cm", "봉투 20×40", SpecRelation.UNSURE),
+        ("테이프 19mm×10m", "테이프 19×10", SpecRelation.UNSURE),
+        ("커버 110×110cm", "커버 110", SpecRelation.UNSURE),
+        ("커버 110×110", "커버 1100×1100", SpecRelation.UNSURE),
+    ],
+)
+def test_notations(left: str, right: str, relation: SpecRelation) -> None:
+    assert compare_specs(parse_item(left), parse_item(right)) is relation
+    assert compare_specs(parse_item(right), parse_item(left)) is relation
+
+
+def test_notation_is_not_left_in_the_name() -> None:
+    assert parse_item("육각 렌치 5미리").name == "육각렌치"
+    assert parse_item("밴드(호스용) Φ25").name == "밴드호스용"
+
+
+def test_roll_and_bag_units() -> None:
+    assert normalize_unit("ROLL") == normalize_unit("롤") != normalize_unit("봉")
+    assert normalize_unit("봉지") == normalize_unit("봉") != normalize_unit("박스")
+
+
+@pytest.mark.parametrize(
+    ("left", "right", "relation"),
+    [
+        ("니트릴장갑 L", "장갑(니트릴) L", SpecRelation.SAME),
+        ("니트릴장갑 L", "니트릴장갑(l)", SpecRelation.SAME),
+        ("니트릴장갑L", "니트릴장갑 L사이즈", SpecRelation.SAME),
+        ("작업복 XXL", "작업복 2XL", SpecRelation.SAME),
+        ("니트릴장갑 L", "니트릴 장갑 M", SpecRelation.CONFLICT),
+        ("작업복 L", "작업복 XL", SpecRelation.CONFLICT),
+        # 한쪽에만 있으면 사람이 확인한다
+        ("니트릴장갑 L", "니트릴장갑", SpecRelation.UNSURE),
+        ("니트릴장갑 L 100매", "니트릴장갑 M 100매", SpecRelation.CONFLICT),
+        ("라텍스장갑 L", "장갑(라텍스) 대", SpecRelation.SAME),
+        ("라텍스장갑 M", "장갑(라텍스) 대", SpecRelation.CONFLICT),
+        ("락스(대) 4L", "락스(소) 4L", SpecRelation.CONFLICT),
+        # 상대가 사이즈를 적지 않았으면 대는 이름의 일부로 둔다
+        ("락스 4L", "락스(대) 4리터", SpecRelation.SAME),
+        ("대봉투 L", "중봉투 L", SpecRelation.SAME),
+        # 용량, 길이, 나사, 모양을 뜻하는 글자는 사이즈가 아니다
+        ("락스 4 L", "락스 4리터", SpecRelation.SAME),
+        ("화장지 300 M", "화장지 300m", SpecRelation.SAME),
+        ("볼트 M8×30L", "볼트 M8×30", SpecRelation.SAME),
+        ("L자 브라켓", "브라켓(L형)", SpecRelation.SAME),
+    ],
+)
+def test_sizes(left: str, right: str, relation: SpecRelation) -> None:
+    assert compare_specs(parse_item(left), parse_item(right)) is relation
+    assert compare_specs(parse_item(right), parse_item(left)) is relation
+
+
+def test_size_in_spec_column_is_counted_once() -> None:
+    assert parse_item("장갑 L", "L").specs == parse_item("장갑", "L").specs

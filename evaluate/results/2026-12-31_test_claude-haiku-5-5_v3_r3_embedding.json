@@ -1,0 +1,170 @@
+{
+  "extraction": {
+    "fields": {
+      "수량·단가·금액": {
+        "good": 816,
+        "total": 816
+      },
+      "단위": {
+        "good": 272,
+        "total": 272
+      },
+      "품목명·규격": {
+        "good": 524,
+        "total": 544
+      },
+      "공급가액·세액·합계": {
+        "good": 120,
+        "total": 120
+      },
+      "문서 정보": {
+        "good": 240,
+        "total": 240
+      }
+    },
+    "documents": {
+      "good": 38,
+      "total": 40
+    },
+    "failed": 0,
+    "notes": [
+      "test-06_delivery_statement 1행 item_name: 정답 랩핑필름 500mm×300m, 읽은 값 랩핑필름",
+      "test-06_delivery_statement 1행 spec: 정답 None, 읽은 값 500mm×300m",
+      "test-06_delivery_statement 2행 item_name: 정답 크라프트 지 90cm*100m, 읽은 값 크라프트 지",
+      "test-06_delivery_statement 2행 spec: 정답 None, 읽은 값 90cm*100m",
+      "test-06_delivery_statement 4행 item_name: 정답 모서리 보호대 50*50mm, 읽은 값 모서리 보호대",
+      "test-06_delivery_statement 4행 spec: 정답 None, 읽은 값 50*50mm",
+      "test-06_delivery_statement 5행 item_name: 정답 PP 밴드 15.5mm, 읽은 값 PP 밴드",
+      "test-06_delivery_statement 5행 spec: 정답 None, 읽은 값 15.5mm",
+      "test-16_purchase_order 1행 item_name: 정답 스트레치필름 500mm×300m, 읽은 값 스트레치필름",
+      "test-16_purchase_order 1행 spec: 정답 None, 읽은 값 500mm×300m",
+      "test-16_purchase_order 2행 item_name: 정답 파렛트커버 110×110cm, 읽은 값 파렛트커버",
+      "test-16_purchase_order 2행 spec: 정답 None, 읽은 값 110×110cm",
+      "test-16_purchase_order 3행 item_name: 정답 모서리보호대 50×50mm, 읽은 값 모서리보호대",
+      "test-16_purchase_order 3행 spec: 정답 None, 읽은 값 50×50mm",
+      "test-16_purchase_order 4행 item_name: 정답 완충종이 38cm×100m, 읽은 값 완충종이",
+      "test-16_purchase_order 4행 spec: 정답 None, 읽은 값 38cm×100m",
+      "test-16_purchase_order 5행 item_name: 정답 실리카겔 5g, 읽은 값 실리카겔",
+      "test-16_purchase_order 5행 spec: 정답 None, 읽은 값 5g",
+      "test-16_purchase_order 6행 item_name: 정답 크라프트지 90cm×100m, 읽은 값 크라프트지",
+      "test-16_purchase_order 6행 spec: 정답 None, 읽은 값 90cm×100m"
+    ]
+  },
+  "comparison": {
+    "pairs": 133,
+    "linked": 116,
+    "candidates": 7,
+    "missed": 10,
+    "wrong_links": 0,
+    "errors": {
+      "qty_diff": {
+        "찾음": 2,
+        "후보로만 표시": 0,
+        "놓침": 1
+      },
+      "price_diff": {
+        "찾음": 3,
+        "후보로만 표시": 0,
+        "놓침": 0
+      },
+      "missing": {
+        "찾음": 2,
+        "후보로만 표시": 0,
+        "놓침": 0
+      },
+      "extra": {
+        "찾음": 2,
+        "후보로만 표시": 0,
+        "놓침": 0
+      },
+      "amount_error": {
+        "찾음": 1,
+        "후보로만 표시": 0,
+        "놓침": 0
+      },
+      "unit_check": {
+        "찾음": 1,
+        "후보로만 표시": 0,
+        "놓침": 0
+      },
+      "substitute": {
+        "찾음": 1,
+        "후보로만 표시": 0,
+        "놓침": 0
+      }
+    },
+    "item_alarms": {
+      "good": 16,
+      "total": 126
+    },
+    "set_alarms": {
+      "good": 5,
+      "total": 7
+    },
+    "document_alarms": 0,
+    "failed_sets": 0,
+    "notes": [
+      "test-02 연결 놓침: 모서리보호대 50×50mm ↔ 코너가드 50×50mm",
+      "test-02 연결 놓침: 안전봉투 2호 ↔ 에어캡봉투 2호",
+      "test-03 후보로 남김: 건전지 AA ↔ AA건전지 1.5V",
+      "test-03 연결 놓침: 서류봉투 A4 ↔ 각대봉투 A4",
+      "test-03 후보로 남김: 딱풀 35g ↔ 고체풀 35g",
+      "test-05 후보로 남김: 앵커볼트 M12×100 ↔ 앙카 M12-100",
+      "test-06 연결 놓침: 안전봉투 2호 ↔ 에어캡봉투 2호",
+      "test-06 연결 놓침: 스트레치필름 500mm×300m ↔ 랩핑필름 500mm×300m",
+      "test-07 연결 놓침: 수세미 ↔ 스크럽패드(수세미)",
+      "test-10 후보로 남김: 방향제 300ml ↔ 공기탈취제 300ml",
+      "test-10 연결 놓침: 수세미 ↔ 스크럽패드(수세미)",
+      "test-10 오류 놓침: QTY_DIFF",
+      "test-14 후보로 남김: 방향제 300ml ↔ 공기탈취제 300ml",
+      "test-14 연결 놓침: 손세정제 500ml ↔ 핸드워시 500ml",
+      "test-16 연결 놓침: 스트레치필름 500mm×300m ↔ 랩핑필름 500mm×300m",
+      "test-16 연결 놓침: 모서리보호대 50×50mm ↔ 코너가드 50×50mm",
+      "test-17 후보로 남김: 코팅필름 A4 100매 ↔ 라미네이팅필름 A4/100매",
+      "test-19 후보로 남김: 딱풀 35g ↔ 고체풀 35g"
+    ]
+  },
+  "seconds": [
+    3.16,
+    2.62,
+    2.09,
+    2.14,
+    2.85,
+    2.85,
+    1.68,
+    2.05,
+    3.3,
+    3.13,
+    4.08,
+    2.25,
+    2.17,
+    2.07,
+    2.66,
+    2.54,
+    1.51,
+    1.58,
+    2.01,
+    2.4,
+    2.45,
+    2.71,
+    1.85,
+    1.84,
+    2.91,
+    2.98,
+    2.35,
+    2.29,
+    1.88,
+    1.89,
+    2.16,
+    2.31,
+    2.81,
+    2.73,
+    1.99,
+    2.08,
+    1.86,
+    2.05,
+    1.69,
+    1.68
+  ],
+  "cost": "0.0326163"
+}

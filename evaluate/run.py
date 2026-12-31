@@ -55,7 +55,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SAMPLES = ROOT / "samples"
 RESPONSES = ROOT / "evaluate" / "responses"
 RESULTS = ROOT / "evaluate" / "results"
-SPLIT_NAMES = {"dev": "개발용", "test": "평가용"}
+SPLIT_NAMES = {"dev": "개발용", "test": "첫 평가용(개발용으로 전환)"}
 KIND_NAMES = {
     "qty_diff": "수량 차이",
     "price_diff": "단가 차이",

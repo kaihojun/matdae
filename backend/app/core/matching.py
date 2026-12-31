@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from app.core.schema import ExtractedLine
 from app.core.specs import ParsedItem, SpecRelation, compare_specs, parse_item
 
-RULES_VERSION = "r2"
+RULES_VERSION = "r3"
 """규격 해석, 유사도, 기준값을 바꾸면 올린다. 평가 결과에 함께 적는다."""
 
 # 임시 값이다. 4단계에서 개발용 세트로 조정한다 (docs/decisions.md)

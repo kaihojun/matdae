@@ -137,3 +137,15 @@ def test_empty_documents_need_review() -> None:
 def test_swapped_documents_are_rejected() -> None:
     with pytest.raises(ValueError, match="발주서가 아닙니다"):
         reconcile(document(STATEMENT, row("볼트")), document(ORDER, row("볼트")))
+
+
+def test_same_unit_in_another_notation_is_compared() -> None:
+    line = only(compare([row("로프", "2", unit="롤")], [row("로프", "3", unit="ROLL")]))
+    assert line.codes == (R.QTY_DIFF,)
+
+
+def test_other_size_is_not_the_ordered_item() -> None:
+    """L을 발주했는데 M이 오면 수량과 단가가 같아도 일치가 아니다."""
+    result = compare([row("니트릴장갑 L", "10")], [row("니트릴 장갑 M", "10")])
+    assert [line.codes for line in result.lines] == [(R.MISSING,), (R.EXTRA,)]
+    assert not result.candidates
