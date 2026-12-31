@@ -46,6 +46,17 @@ class Fallback:
     candidate_threshold: float
 
 
+@dataclass(frozen=True)
+class Decisions:
+    """담당자가 정한 (발주 행, 명세 행). 규칙과 임베딩보다 먼저 따른다."""
+
+    linked: frozenset[tuple[int, int]] = frozenset()
+    rejected: frozenset[tuple[int, int]] = frozenset()
+
+
+NO_DECISIONS = Decisions()
+
+
 def similarity(left: ParsedItem, right: ParsedItem) -> float:
     """순서와 상관없이 같은 글자가 겹치는 비율. 0에서 1 사이."""
     a, b = Counter(left.name), Counter(right.name)
@@ -60,14 +71,23 @@ def match_lines(
     order: Sequence[ExtractedLine],
     statement: Sequence[ExtractedLine],
     fallback: Fallback | None = None,
+    decisions: Decisions = NO_DECISIONS,
 ) -> Matching:
     left = [parse_item(line.raw.item_name, line.raw.spec) for line in order]
     right = [parse_item(line.raw.item_name, line.raw.spec) for line in statement]
+
+    chosen = [Pair(i, j, similarity(left[i - 1], right[j - 1])) for i, j in decisions.linked]
+    chosen_order = {pair.order_line for pair in chosen}
+    chosen_statement = {pair.statement_line for pair in chosen}
+    if len(chosen_order) != len(chosen) or len(chosen_statement) != len(chosen):
+        raise ValueError("한 행을 여러 행과 연결할 수 없습니다")
 
     possible: list[Pair] = []
     automatic: list[Pair] = []
     for i, a in enumerate(left, start=1):
         for j, b in enumerate(right, start=1):
+            if i in chosen_order or j in chosen_statement or (i, j) in decisions.rejected:
+                continue
             relation = compare_specs(a, b)
             pair = Pair(i, j, similarity(a, b))
             if relation is SpecRelation.CONFLICT or pair.similarity < CANDIDATE_THRESHOLD:
@@ -76,14 +96,14 @@ def match_lines(
             if relation is SpecRelation.SAME and pair.similarity >= AUTO_THRESHOLD:
                 automatic.append(pair)
 
-    links = _link(automatic)
+    links = chosen + _link(automatic)
     linked_order = {pair.order_line for pair in links}
     linked_statement = {pair.statement_line for pair in links}
     if fallback:
         extra: list[Pair] = []
         for i, a in enumerate(left, start=1):
             for j, b in enumerate(right, start=1):
-                if i in linked_order or j in linked_statement:
+                if i in linked_order or j in linked_statement or (i, j) in decisions.rejected:
                     continue
                 relation = compare_specs(a, b)
                 if relation is SpecRelation.CONFLICT:

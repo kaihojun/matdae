@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from enum import StrEnum
 
-from app.core.matching import Fallback, Pair, match_lines
+from app.core.matching import NO_DECISIONS, Decisions, Fallback, Pair, match_lines
 from app.core.schema import DocumentType, ExtractedDocument, ExtractedLine
 from app.core.specs import normalize_unit
 from app.core.validation import Validation, validate
@@ -59,7 +59,10 @@ class Reconciliation:
 
 
 def reconcile(
-    order: ExtractedDocument, statement: ExtractedDocument, fallback: Fallback | None = None
+    order: ExtractedDocument,
+    statement: ExtractedDocument,
+    fallback: Fallback | None = None,
+    decisions: Decisions = NO_DECISIONS,
 ) -> Reconciliation:
     if order.raw.doc_type is not DocumentType.PURCHASE_ORDER:
         raise ValueError("첫 번째 문서가 발주서가 아닙니다")
@@ -67,7 +70,7 @@ def reconcile(
         raise ValueError("두 번째 문서가 거래명세서가 아닙니다")
 
     order_validation, statement_validation = validate(order), validate(statement)
-    matching = match_lines(order.lines, statement.lines, fallback)
+    matching = match_lines(order.lines, statement.lines, fallback, decisions)
     results = [
         _compare(
             pair,

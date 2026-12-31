@@ -1,12 +1,12 @@
-"""서류 업로드, 조회, 다시 읽기."""
+"""서류 업로드, 조회, 다시 읽기, 값 수정."""
 
 import unicodedata
 from typing import Annotated
 
 from fastapi import APIRouter, BackgroundTasks, Form, HTTPException, UploadFile
 
-from app.api.deps import ExtractorDep, SessionDep
-from app.api.schemas import DocumentOut
+from app.api.deps import ExtractorDep, ReconcilerDep, SessionDep
+from app.api.schemas import DocumentCorrection, DocumentOut, LineCorrection
 from app.core.schema import DocumentType
 from app.db.models import Document, DocumentStatus
 from app.services.extraction import restart
@@ -18,8 +18,10 @@ from app.services.files import (
     check_file,
     save_file,
 )
+from app.services.reconciliation import correct_document, correct_line
 
 router = APIRouter(prefix="/api/documents", tags=["서류"])
+lines = APIRouter(prefix="/api/document-lines", tags=["서류"])
 MAX_NAME = 200
 
 
@@ -86,3 +88,23 @@ def retry(
     session.commit()
     tasks.add_task(extractor.run, document_id)
     return read(document_id, session)
+
+
+@router.patch("/{document_id}", summary="공급가액, 세액, 합계 고치기")
+def correct(
+    document_id: int, body: DocumentCorrection, reconciler: ReconcilerDep, session: SessionDep
+) -> DocumentOut:
+    """AI가 읽은 값은 그대로 두고 고친 값을 따로 저장한다. 이 서류를 쓴 대조는 다시 비교한다."""
+    correct_document(session, document_id, body.values(), body.reason, reconciler.meaning)
+    session.commit()
+    return read(document_id, session)
+
+
+@lines.patch("/{line_id}", summary="품목의 값 고치기")
+def correct_item(
+    line_id: int, body: LineCorrection, reconciler: ReconcilerDep, session: SessionDep
+) -> DocumentOut:
+    """AI가 읽은 값은 그대로 두고 고친 값을 따로 저장한다. 이 서류를 쓴 대조는 다시 비교한다."""
+    document = correct_line(session, line_id, body.values(), body.reason, reconciler.meaning)
+    session.commit()
+    return read(document.id, session)

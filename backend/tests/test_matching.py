@@ -1,7 +1,7 @@
 import pytest
 from builders import ORDER, STATEMENT, document, row
 
-from app.core.matching import Fallback, Matching, match_lines, similarity
+from app.core.matching import Decisions, Fallback, Matching, match_lines, similarity
 from app.core.specs import parse_item
 
 
@@ -111,3 +111,32 @@ def test_fallback_tie_is_not_linked() -> None:
     fallback = _fallback(("pp밴드", "피피밴드"), ("pp밴드", "결속밴드끈"))
     result = match_lines(order, statement, fallback)
     assert result.links == () and len(result.candidates) == 2
+
+
+def test_person_decides_before_rules() -> None:
+    order = document(ORDER, row("드릴비트 6mm"), row("너트 M8")).lines
+    statement = document(STATEMENT, row("기리 6mm"), row("너트 M8"), row("너트 M8 ")).lines
+    before = match_lines(order, statement)
+    assert before.links == () and len(before.candidates) == 2
+
+    after = match_lines(
+        order, statement, decisions=Decisions(frozenset({(1, 1)}), frozenset({(2, 3)}))
+    )
+    assert [(pair.order_line, pair.statement_line) for pair in after.links] == [(1, 1), (2, 2)]
+    assert after.candidates == ()
+
+
+def test_rejected_pair_is_not_linked_again() -> None:
+    order = document(ORDER, row("너트 M8")).lines
+    statement = document(STATEMENT, row("너트 M8")).lines
+    rejected = Decisions(rejected=frozenset({(1, 1)}))
+    always = Fallback(lambda a, b: 1.0, 0.95, 0.94)
+    result = match_lines(order, statement, always, rejected)
+    assert result.links == result.candidates == ()
+
+
+def test_one_row_cannot_have_two_partners() -> None:
+    order = document(ORDER, row("너트 M8")).lines
+    statement = document(STATEMENT, row("너트 M8"), row("볼트 M8")).lines
+    with pytest.raises(ValueError, match="여러 행"):
+        match_lines(order, statement, decisions=Decisions(frozenset({(1, 1), (1, 2)})))

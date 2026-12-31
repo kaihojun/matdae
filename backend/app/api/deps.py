@@ -7,6 +7,7 @@ from fastapi import Depends, Request
 from sqlalchemy.orm import Session
 
 from app.services.extraction import Extractor
+from app.services.reconciliation import Reconciler
 
 
 def get_extractor(request: Request) -> Extractor:
@@ -14,7 +15,13 @@ def get_extractor(request: Request) -> Extractor:
     return extractor
 
 
+def get_reconciler(request: Request) -> Reconciler:
+    reconciler: Reconciler = request.app.state.reconciler
+    return reconciler
+
+
 ExtractorDep = Annotated[Extractor, Depends(get_extractor)]
+ReconcilerDep = Annotated[Reconciler, Depends(get_reconciler)]
 
 
 def get_session(extractor: ExtractorDep) -> Iterator[Session]:

@@ -225,11 +225,12 @@ AI가 읽은 원래 값은 덮어쓰지 않는다. 담당자가 고친 값은 �
 | GET | `/api/documents/{id}` | 추출 결과와 상태 |
 | POST | `/api/documents/{id}/retry` | 실패한 서류 다시 읽기 |
 | PATCH | `/api/documents/{id}` | 공급가액·세액·합계 수정 |
-| PATCH | `/api/document-lines/{id}` | 잘못 읽은 값 수정 |
+| PATCH | `/api/document-lines/{id}` | 잘못 읽은 값 수정. 처리 기록도 남긴다 |
 | POST | `/api/reconciliations` | 두 서류 대조 |
 | GET | `/api/reconciliations` | 목록 |
 | GET | `/api/reconciliations/{id}` | 대조 결과 |
-| POST | `/api/reconciliation-lines/{id}/reviews` | 승인·수정·문의 처리, 후보를 연결하거나 다른 품목으로 처리 |
+| POST | `/api/reconciliations/{id}/retry` | 실패했거나 임베딩을 쓰지 못한 대조 다시 비교 |
+| POST | `/api/reconciliation-lines/{id}/reviews` | 승인·문의 처리, 후보를 연결하거나 다른 품목으로 처리 |
 | POST | `/api/reconciliations/{id}/links` | 자동으로 잇지 못한 두 행을 직접 연결 |
 | POST | `/api/reconciliations/{id}/complete` | 확인 완료 |
 | GET | `/api/reconciliations/{id}/export` | Excel 다운로드 |
