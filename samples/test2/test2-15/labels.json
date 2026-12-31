@@ -1,0 +1,205 @@
+{
+  "type": "amount_error",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0145",
+      "order_no": "PO-2026-0145",
+      "date": "2026-12-06",
+      "supplier": "샘플포장 C",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1304650",
+      "tax_amount": "130465",
+      "total_amount": "1435115",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "라벨지",
+          "spec": "100×150mm",
+          "quantity": "20",
+          "unit": "롤",
+          "unit_price": "6900",
+          "amount": "138000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "안전봉투",
+          "spec": "2호",
+          "quantity": "1000",
+          "unit": "EA",
+          "unit_price": "180",
+          "amount": "180000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "노끈",
+          "spec": "500g",
+          "quantity": "80",
+          "unit": "롤",
+          "unit_price": "3780",
+          "amount": "302400"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "쉬링크필름",
+          "spec": "30cm×200m",
+          "quantity": "3",
+          "unit": "롤",
+          "unit_price": "17550",
+          "amount": "52650"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "스트레치필름",
+          "spec": "500mm×300m",
+          "quantity": "20",
+          "unit": "롤",
+          "unit_price": "10780",
+          "amount": "215600"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "OPP봉투",
+          "spec": "20×30cm",
+          "quantity": "80",
+          "unit": "봉",
+          "unit_price": "5200",
+          "amount": "416000"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0145",
+      "order_no": "PO-2026-0145",
+      "date": "2026-12-07",
+      "supplier": "샘플포장 C",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1304650",
+      "tax_amount": "130465",
+      "total_amount": "1506115",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "랩(스트레치) 500mm×300m",
+          "spec": null,
+          "quantity": "20",
+          "unit": "롤",
+          "unit_price": "10780",
+          "amount": "215600"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "노끈 500g",
+          "spec": null,
+          "quantity": "80",
+          "unit": "롤",
+          "unit_price": "3780",
+          "amount": "302400"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "라벨지 100×150mm",
+          "spec": null,
+          "quantity": "20",
+          "unit": "롤",
+          "unit_price": "6900",
+          "amount": "138000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "수축필름 30cm×200m",
+          "spec": null,
+          "quantity": "3",
+          "unit": "롤",
+          "unit_price": "17550",
+          "amount": "52650"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "안전봉투 2호",
+          "spec": null,
+          "quantity": "1000",
+          "unit": "EA",
+          "unit_price": "180",
+          "amount": "180000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "OPP 봉투 20*30cm",
+          "spec": null,
+          "quantity": "80",
+          "unit": "봉",
+          "unit_price": "5200",
+          "amount": "416000"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": 6,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "AMOUNT_ERROR"
+      ],
+      "order_line": null,
+      "statement_line": null,
+      "check": "total"
+    }
+  ]
+}

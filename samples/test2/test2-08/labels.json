@@ -1,0 +1,178 @@
+{
+  "type": "unit_check",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0138",
+      "order_no": "PO-2026-0138",
+      "date": "2026-12-19",
+      "supplier": "샘플위생 E",
+      "buyer": "샘플상사 A",
+      "supply_amount": "2503100",
+      "tax_amount": "250310",
+      "total_amount": "2753410",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "마스크",
+          "spec": "KF94",
+          "quantity": "80",
+          "unit": "박스",
+          "unit_price": "21000",
+          "amount": "1680000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "점보롤화장지",
+          "spec": "300m",
+          "quantity": "12",
+          "unit": "박스",
+          "unit_price": "24000",
+          "amount": "288000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "방수앞치마",
+          "spec": "M",
+          "quantity": "30",
+          "unit": "EA",
+          "unit_price": "4680",
+          "amount": "140400"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "수세미",
+          "spec": null,
+          "quantity": "80",
+          "unit": "봉",
+          "unit_price": "4600",
+          "amount": "368000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "밀대걸레",
+          "spec": "60cm",
+          "quantity": "3",
+          "unit": "EA",
+          "unit_price": "8900",
+          "amount": "26700"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0138",
+      "order_no": "PO-2026-0138",
+      "date": "2026-12-21",
+      "supplier": "샘플위생 E",
+      "buyer": "샘플상사 A",
+      "supply_amount": "2503100",
+      "tax_amount": "250310",
+      "total_amount": "2753410",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "마스크 KF-94",
+          "spec": null,
+          "quantity": "80",
+          "unit": "상자",
+          "unit_price": "21000",
+          "amount": "1680000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "화장지(점보롤) 300M",
+          "spec": null,
+          "quantity": "192",
+          "unit": "PCS",
+          "unit_price": "1500",
+          "amount": "288000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "방수 앞치마 M",
+          "spec": null,
+          "quantity": "30",
+          "unit": "PCS",
+          "unit_price": "4680",
+          "amount": "140400"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "수 세미",
+          "spec": null,
+          "quantity": "80",
+          "unit": "봉지",
+          "unit_price": "4600",
+          "amount": "368000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "밀대걸레 60cm",
+          "spec": null,
+          "quantity": "3",
+          "unit": "PCS",
+          "unit_price": "8900",
+          "amount": "26700"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 2,
+      "codes": [
+        "UNIT_CHECK"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "UNIT_CHECK"
+      ],
+      "order_line": 2,
+      "statement_line": 2,
+      "check": null
+    }
+  ]
+}

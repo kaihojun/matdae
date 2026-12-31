@@ -1,10 +1,11 @@
-"""샘플 30세트의 거래 데이터와 정답. 같은 시드로 만들면 항상 같은 결과가 나온다."""
+"""샘플 50세트의 거래 데이터와 정답. 같은 시드로 만들면 항상 같은 결과가 나온다."""
 
 from dataclasses import dataclass, replace
 from decimal import Decimal
 from random import Random
 
 from catalog import CATALOG, SUPPLIERS, UNIT_STYLES, Item, Notation
+from catalog_test2 import NEW_ALIASES, NEW_ITEMS, NEW_UNIT_STYLE
 from data import (
     DELIVERY_STATEMENT,
     PURCHASE_ORDER,
@@ -39,7 +40,8 @@ class Plan:
         return f"{self.split}-{self.number:02d}"
 
 
-# 이름이 _d로 끝나는 양식은 평가용에만 쓴다. 단위 차이 세트는 양쪽 모두 단위 열이 있어야 한다
+# 이름이 _d로 끝나는 양식은 test에만, _e로 끝나는 양식은 test2에만 쓴다.
+# 단위 차이 세트는 양쪽 모두 단위 열이 있어야 한다
 PLANS = (
     Plan("dev", 1, "normal", "hardware", "order_a", "statement_a", 5),
     Plan("dev", 2, "normal", "packaging", "order_b", "statement_b", 8),
@@ -89,6 +91,36 @@ PLANS = (
         4,
         replaced=(("니트릴장갑", "L"), ("라텍스장갑", "L")),
     ),
+    # test를 보고 규칙을 고친 뒤 새로 만든 평가용. 유형별 개수는 test와 같다
+    Plan("test2", 1, "price_diff", "cleaning", "order_e", "statement_a", 6),
+    Plan("test2", 2, "normal", "office", "order_a", "statement_e", 9),
+    Plan("test2", 3, "qty_diff", "packaging", "order_e", "statement_e", 8),
+    Plan("test2", 4, "normal", "hardware", "order_d", "statement_b", 5),
+    Plan("test2", 5, "extra", "cleaning", "order_b", "statement_e", 7),
+    Plan("test2", 6, "normal", "packaging", "order_b", "statement_e", 12, two_pages=True),
+    Plan("test2", 7, "missing", "office", "order_e", "statement_d", 6),
+    Plan("test2", 8, "unit_check", "cleaning", "order_e", "statement_e", 5),
+    Plan("test2", 9, "normal", "cleaning", "order_e", "statement_c", 10),
+    Plan("test2", 10, "qty_diff", "hardware", "order_c", "statement_e", 11),
+    Plan("test2", 11, "price_diff", "office", "order_a", "statement_c", 4),
+    Plan("test2", 12, "normal", "hardware", "order_e", "statement_d", 7),
+    Plan(
+        "test2",
+        13,
+        "substitute",
+        "office",
+        "order_b",
+        "statement_b",
+        5,
+        replaced=(("볼펜 흑색", "0.7mm"), ("볼펜 적색", "0.7mm")),
+    ),
+    Plan("test2", 14, "normal", "packaging", "order_c", "statement_a", 4),
+    Plan("test2", 15, "total_amount_error", "packaging", "order_e", "statement_e", 6),
+    Plan("test2", 16, "missing", "hardware", "order_a", "statement_e", 8),
+    Plan("test2", 17, "qty_diff", "office", "order_d", "statement_c", 3),
+    Plan("test2", 18, "normal", "office", "order_e", "statement_b", 6),
+    Plan("test2", 19, "price_diff", "packaging", "order_d", "statement_d", 9),
+    Plan("test2", 20, "extra", "hardware", "order_c", "statement_a", 5),
 )
 
 
@@ -110,9 +142,28 @@ def _round10(value: int) -> int:
     return max(10, value // 10 * 10)
 
 
+def _items(plan: Plan) -> tuple[list[Item], list[Item]]:
+    """세트에 쓸 수 있는 품목과, 그중 그 평가용에만 쓰는 품목."""
+    items = list(CATALOG[plan.category])
+    if plan.split == "test2":
+        new = list(NEW_ITEMS[plan.category])
+        return items + new, new
+    if plan.split == "test":
+        return items, [item for item in items if item.eval_only]
+    return [item for item in items if not item.eval_only], []
+
+
+def _new_aliases(plan: Plan, item: Item) -> tuple[Notation, ...]:
+    """그 평가용에만 쓰는 표기."""
+    if plan.split == "test2":
+        new = item in NEW_ITEMS[plan.category]
+        return item.eval_aliases if new else NEW_ALIASES.get(item.notation, ())
+    return item.eval_aliases if plan.split == "test" else ()
+
+
 def _pick(rng: Random, plan: Plan) -> tuple[list[Item], list[Item]]:
     """세트에 넣을 품목과 남은 품목을 고른다. 평가용에는 평가용 품목을 1/3쯤 넣는다."""
-    allowed = [i for i in CATALOG[plan.category] if plan.split == "test" or not i.eval_only]
+    allowed, new = _items(plan)
     reserved: tuple[Notation, ...] = plan.replaced or ()
     chosen = [item for item in allowed if plan.replaced and item.notation == plan.replaced[0]]
     if plan.kind == "unit_check":
@@ -122,8 +173,8 @@ def _pick(rng: Random, plan: Plan) -> tuple[list[Item], list[Item]]:
         free = [i for i in pool if i not in chosen and i.notation not in reserved]
         chosen.extend(rng.sample(free, count))
 
-    if plan.split == "test":
-        add([item for item in allowed if item.eval_only], max(1, plan.rows // 3))
+    if new:
+        add(new, max(1, plan.rows // 3))
     add(allowed, plan.rows - len(chosen))
     rng.shuffle(chosen)
     return chosen, [i for i in allowed if i not in chosen and i.notation not in reserved]
@@ -196,8 +247,9 @@ def _notations(rng: Random, plan: Plan, items: list[Item]) -> list[Notation]:
 
     def other(item: Item) -> Notation:
         # 평가용 표기가 있으면 반반의 확률로 쓴다
-        if plan.split == "test" and item.eval_aliases and rng.random() < 0.5:
-            return rng.choice(item.eval_aliases)
+        new = _new_aliases(plan, item)
+        if new and rng.random() < 0.5:
+            return rng.choice(new)
         return rng.choice(item.aliases)
 
     result = [other(item) if rng.random() < 0.7 else item.notation for item in items]
@@ -217,7 +269,7 @@ def build(plan: Plan) -> SampleSet:
     if rng.random() < 0.4:
         rng.shuffle(rows)
 
-    serial = plan.number + (0 if plan.split == "dev" else 10)
+    serial = plan.number + {"dev": 0, "test": 10, "test2": 30}[plan.split]
     day = 1 + serial % 20
     order_no = f"PO-2026-{100 + serial:04d}"
     supplier = SUPPLIERS[plan.category]
@@ -236,7 +288,7 @@ def build(plan: Plan) -> SampleSet:
             for r in ordered
         ),
     )
-    units = rng.choice(UNIT_STYLES)
+    units = rng.choice(UNIT_STYLES if plan.split != "test2" else (*UNIT_STYLES, NEW_UNIT_STYLE))
     notations = _notations(rng, plan, [row.item for row in rows])
     statement = Document(
         doc_type=DELIVERY_STATEMENT,
@@ -300,8 +352,8 @@ def _errors(plan: Plan, rows: list[_Row], changed: _Row | None) -> tuple[Injecte
 
 
 def all_sets() -> dict[str, tuple[SampleSet, ...]]:
-    """개발용(dev)과 평가용(test)으로 나눈 30세트."""
+    """개발용(dev), 첫 평가용(test), 두 번째 평가용(test2)으로 나눈 50세트."""
     return {
         split: tuple(build(plan) for plan in PLANS if plan.split == split)
-        for split in ("dev", "test")
+        for split in ("dev", "test", "test2")
     }

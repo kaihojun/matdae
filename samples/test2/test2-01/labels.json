@@ -1,0 +1,205 @@
+{
+  "type": "price_diff",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0131",
+      "order_no": "PO-2026-0131",
+      "date": "2026-12-12",
+      "supplier": "샘플위생 E",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1866480",
+      "tax_amount": "186648",
+      "total_amount": "2053128",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "물티슈",
+          "spec": "100매",
+          "quantity": "8",
+          "unit": "박스",
+          "unit_price": "13500",
+          "amount": "108000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "마스크",
+          "spec": "KF94",
+          "quantity": "20",
+          "unit": "박스",
+          "unit_price": "21000",
+          "amount": "420000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "밀대걸레",
+          "spec": "60cm",
+          "quantity": "8",
+          "unit": "EA",
+          "unit_price": "8010",
+          "amount": "64080"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "방수앞치마",
+          "spec": "M",
+          "quantity": "20",
+          "unit": "EA",
+          "unit_price": "5720",
+          "amount": "114400"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "니트릴장갑",
+          "spec": "M",
+          "quantity": "80",
+          "unit": "박스",
+          "unit_price": "9000",
+          "amount": "720000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "라텍스장갑",
+          "spec": "L",
+          "quantity": "50",
+          "unit": "박스",
+          "unit_price": "8800",
+          "amount": "440000"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0131",
+      "order_no": "PO-2026-0131",
+      "date": "2026-12-17",
+      "supplier": "샘플위생 E",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1869880",
+      "tax_amount": "186988",
+      "total_amount": "2056868",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "물 티슈 100매",
+          "spec": null,
+          "quantity": "8",
+          "unit": null,
+          "unit_price": "13500",
+          "amount": "108000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "방역마스크 KF94",
+          "spec": null,
+          "quantity": "20",
+          "unit": null,
+          "unit_price": "21000",
+          "amount": "420000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "밀대 걸레 600mm",
+          "spec": null,
+          "quantity": "8",
+          "unit": null,
+          "unit_price": "8010",
+          "amount": "64080"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "방수 앞치마 M",
+          "spec": null,
+          "quantity": "20",
+          "unit": null,
+          "unit_price": "5890",
+          "amount": "117800"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "니트릴장갑 M",
+          "spec": null,
+          "quantity": "80",
+          "unit": null,
+          "unit_price": "9000",
+          "amount": "720000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "라텍스 장갑 L",
+          "spec": null,
+          "quantity": "50",
+          "unit": null,
+          "unit_price": "8800",
+          "amount": "440000"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "PRICE_DIFF"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": 6,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "PRICE_DIFF"
+      ],
+      "order_line": 4,
+      "statement_line": 4,
+      "check": null
+    }
+  ]
+}

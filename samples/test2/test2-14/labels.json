@@ -1,0 +1,142 @@
+{
+  "type": "normal",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0144",
+      "order_no": "PO-2026-0144",
+      "date": "2026-12-05",
+      "supplier": "샘플포장 C",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1210160",
+      "tax_amount": "121016",
+      "total_amount": "1331176",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "노끈 500g",
+          "spec": null,
+          "quantity": "10",
+          "unit": null,
+          "unit_price": "4200",
+          "amount": "42000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "스트레치필름 500mm×300m",
+          "spec": null,
+          "quantity": "80",
+          "unit": null,
+          "unit_price": "8820",
+          "amount": "705600"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "실리카겔 5g",
+          "spec": null,
+          "quantity": "12",
+          "unit": null,
+          "unit_price": "7380",
+          "amount": "88560"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "진공봉투 20×30cm",
+          "spec": null,
+          "quantity": "50",
+          "unit": null,
+          "unit_price": "7480",
+          "amount": "374000"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0144",
+      "order_no": "PO-2026-0144",
+      "date": "2026-12-08",
+      "supplier": "샘플포장 C",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1210160",
+      "tax_amount": "121016",
+      "total_amount": "1331176",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "노끈 500g",
+          "spec": null,
+          "quantity": "10",
+          "unit": null,
+          "unit_price": "4200",
+          "amount": "42000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "스트레치 필름 50cm×300m",
+          "spec": null,
+          "quantity": "80",
+          "unit": null,
+          "unit_price": "8820",
+          "amount": "705600"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "실리카 겔 5g",
+          "spec": null,
+          "quantity": "12",
+          "unit": null,
+          "unit_price": "7380",
+          "amount": "88560"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "진공 봉투 20*30cm",
+          "spec": null,
+          "quantity": "50",
+          "unit": null,
+          "unit_price": "7480",
+          "amount": "374000"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": []
+}

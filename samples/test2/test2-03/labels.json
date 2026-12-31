@@ -1,0 +1,259 @@
+{
+  "type": "qty_diff",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0133",
+      "order_no": "PO-2026-0133",
+      "date": "2026-12-14",
+      "supplier": "샘플포장 C",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1105150",
+      "tax_amount": "110515",
+      "total_amount": "1215665",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "PP밴드",
+          "spec": "15.5mm",
+          "quantity": "8",
+          "unit": "롤",
+          "unit_price": "23100",
+          "amount": "184800"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "노끈",
+          "spec": "500g",
+          "quantity": "30",
+          "unit": "롤",
+          "unit_price": "4200",
+          "amount": "126000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "모서리보호대",
+          "spec": "50×50mm",
+          "quantity": "500",
+          "unit": "EA",
+          "unit_price": "280",
+          "amount": "140000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "밴딩클립",
+          "spec": "16mm",
+          "quantity": "5",
+          "unit": "봉",
+          "unit_price": "8360",
+          "amount": "41800"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "쉬링크필름",
+          "spec": "30cm×200m",
+          "quantity": "5",
+          "unit": "롤",
+          "unit_price": "21450",
+          "amount": "107250"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "완충종이",
+          "spec": "38cm×100m",
+          "quantity": "12",
+          "unit": "롤",
+          "unit_price": "10080",
+          "amount": "120960"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "취급주의스티커",
+          "spec": null,
+          "quantity": "2",
+          "unit": "롤",
+          "unit_price": "2970",
+          "amount": "5940"
+        },
+        {
+          "page": 1,
+          "line_no": 8,
+          "item_name": "지퍼백",
+          "spec": "15×20cm",
+          "quantity": "80",
+          "unit": "봉",
+          "unit_price": "4730",
+          "amount": "378400"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0133",
+      "order_no": "PO-2026-0133",
+      "date": "2026-12-21",
+      "supplier": "샘플포장 C",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1108120",
+      "tax_amount": "110812",
+      "total_amount": "1218932",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "PP 밴드 15.5mm",
+          "spec": null,
+          "quantity": "8",
+          "unit": "ROLL",
+          "unit_price": "23100",
+          "amount": "184800"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "포장끈(노끈) 0.5kg",
+          "spec": null,
+          "quantity": "30",
+          "unit": "ROLL",
+          "unit_price": "4200",
+          "amount": "126000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "모서리보호대 50×50mm",
+          "spec": null,
+          "quantity": "500",
+          "unit": "개",
+          "unit_price": "280",
+          "amount": "140000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "클립(밴딩용) 16mm",
+          "spec": null,
+          "quantity": "5",
+          "unit": "봉지",
+          "unit_price": "8360",
+          "amount": "41800"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "수축필름 30cm×200m",
+          "spec": null,
+          "quantity": "5",
+          "unit": "ROLL",
+          "unit_price": "21450",
+          "amount": "107250"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "완충 종이 38cm*100m",
+          "spec": null,
+          "quantity": "12",
+          "unit": "ROLL",
+          "unit_price": "10080",
+          "amount": "120960"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "스티커(취급주의)",
+          "spec": null,
+          "quantity": "3",
+          "unit": "ROLL",
+          "unit_price": "2970",
+          "amount": "8910"
+        },
+        {
+          "page": 1,
+          "line_no": 8,
+          "item_name": "지퍼 백 15*20cm",
+          "spec": null,
+          "quantity": "80",
+          "unit": "봉지",
+          "unit_price": "4730",
+          "amount": "378400"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": 6,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 7,
+      "statement_line": 7,
+      "codes": [
+        "QTY_DIFF"
+      ]
+    },
+    {
+      "order_line": 8,
+      "statement_line": 8,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "QTY_DIFF"
+      ],
+      "order_line": 7,
+      "statement_line": 7,
+      "check": null
+    }
+  ]
+}

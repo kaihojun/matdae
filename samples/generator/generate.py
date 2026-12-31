@@ -1,6 +1,6 @@
 """샘플 PDF와 정답을 만든다.
 
-backend/에서 실행한다: uv run python ../samples/generator/generate.py dev test
+backend/에서 실행한다: uv run python ../samples/generator/generate.py test2
 양식만 미리 보려면 preview, PDF 없이 정답만 다시 쓰려면 --labels-only를 붙인다.
 처음 한 번은 브라우저가 필요하다: uv run playwright install chromium --only-shell
 """
@@ -33,7 +33,7 @@ def write_pdfs(files: Iterable[tuple[Path, Document]]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="샘플 PDF와 정답 생성")
-    parser.add_argument("groups", nargs="+", choices=("dev", "test", "check", "preview"))
+    parser.add_argument("groups", nargs="+", choices=("dev", "test", "test2", "check", "preview"))
     parser.add_argument("--labels-only", action="store_true", help="PDF는 그대로 두고 정답만 쓴다")
     args = parser.parse_args()
 

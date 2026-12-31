@@ -1,0 +1,195 @@
+{
+  "type": "missing",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0137",
+      "order_no": "PO-2026-0137",
+      "date": "2026-12-18",
+      "supplier": "샘플문구 D",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1172100",
+      "tax_amount": "117210",
+      "total_amount": "1289310",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "건전지",
+          "spec": "AA",
+          "quantity": "5",
+          "unit": "박스",
+          "unit_price": "16000",
+          "amount": "80000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "클리어파일",
+          "spec": "A4 40매",
+          "quantity": "10",
+          "unit": "EA",
+          "unit_price": "2700",
+          "amount": "27000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "가위",
+          "spec": "대",
+          "quantity": "50",
+          "unit": "EA",
+          "unit_price": "2340",
+          "amount": "117000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "레이저토너",
+          "spec": "검정",
+          "quantity": "12",
+          "unit": "EA",
+          "unit_price": "61200",
+          "amount": "734400"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "볼펜 적색",
+          "spec": "0.7mm",
+          "quantity": "8",
+          "unit": "박스",
+          "unit_price": "5400",
+          "amount": "43200"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "바인더",
+          "spec": "A4 3공",
+          "quantity": "50",
+          "unit": "EA",
+          "unit_price": "3410",
+          "amount": "170500"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0137",
+      "order_no": "PO-2026-0137",
+      "date": "2026-12-22",
+      "supplier": "샘플문구 D",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1092100",
+      "tax_amount": "109210",
+      "total_amount": "1201310",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "투명파일",
+          "spec": "A4 40매",
+          "quantity": "10",
+          "unit": "개",
+          "unit_price": "2700",
+          "amount": "27000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "가 위",
+          "spec": "대",
+          "quantity": "50",
+          "unit": "개",
+          "unit_price": "2340",
+          "amount": "117000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "레이저 토너",
+          "spec": "검정",
+          "quantity": "12",
+          "unit": "개",
+          "unit_price": "61200",
+          "amount": "734400"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "볼펜(빨강)",
+          "spec": "0.7mm",
+          "quantity": "8",
+          "unit": "BOX",
+          "unit_price": "5400",
+          "amount": "43200"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "바인더(3공)",
+          "spec": "A4",
+          "quantity": "50",
+          "unit": "개",
+          "unit_price": "3410",
+          "amount": "170500"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": null,
+      "codes": [
+        "MISSING"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "MISSING"
+      ],
+      "order_line": 1,
+      "statement_line": null,
+      "check": null
+    }
+  ]
+}

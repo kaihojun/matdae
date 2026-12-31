@@ -55,7 +55,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SAMPLES = ROOT / "samples"
 RESPONSES = ROOT / "evaluate" / "responses"
 RESULTS = ROOT / "evaluate" / "results"
-SPLIT_NAMES = {"dev": "개발용", "test": "첫 평가용(개발용으로 전환)"}
+SPLIT_NAMES = {"dev": "개발용", "test": "첫 평가용(개발용으로 전환)", "test2": "평가용"}
 KIND_NAMES = {
     "qty_diff": "수량 차이",
     "price_diff": "단가 차이",
@@ -406,7 +406,7 @@ def main(
     embed: Callable[[Sequence[str]], list[Vector]] | None = None,
 ) -> int:
     parser = argparse.ArgumentParser(description="샘플 세트를 채점한다")
-    parser.add_argument("split", choices=("dev", "test"))
+    parser.add_argument("split", choices=tuple(SPLIT_NAMES))
     parser.add_argument("--labels", action="store_true", help="정답 데이터로 대조 규칙만 채점")
     parser.add_argument("--model", default=DEFAULT_MODEL, choices=sorted(PRICES))
     parser.add_argument("--prompt", default=PROMPT_VERSION, help="채점할 응답의 프롬프트 버전")
@@ -423,7 +423,7 @@ def main(
     parser.add_argument("--results", type=Path, default=RESULTS)
     args = parser.parse_args(argv)
 
-    if args.split == "test" and not args.final:
+    if args.split == "test2" and not args.final:
         print(
             "평가용은 모델과 규칙을 확정한 뒤에만 채점합니다. 확정했다면 --final을 붙이세요.",
             file=sys.stderr,

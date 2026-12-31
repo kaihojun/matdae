@@ -1,6 +1,6 @@
-"""30세트의 정답이 맞는지 확인한다.
+"""50세트의 정답이 맞는지 확인한다.
 
-평가용 세트로는 대조 프로그램을 돌리지 않는다. 4단계 전에 결과를 보게 되기 때문이다.
+평가용(test2)으로는 대조 프로그램을 돌리지 않는다. 최종 측정 전에 결과를 보게 되기 때문이다.
 """
 
 import json
@@ -11,7 +11,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from catalog import CATALOG, UNIT_STYLES
+from catalog import CATALOG, UNIT_STYLES, Item, Notation
+from catalog_test2 import NEW_ALIASES, NEW_ITEMS, NEW_UNIT_STYLE
 from conftest import SAMPLES
 from data import CHECK_SETS, SampleSet
 from render import to_labels
@@ -21,7 +22,7 @@ ROOT = SAMPLES.parent
 SETS = all_sets()
 ALL = [(split, sample) for split, samples in SETS.items() for sample in samples]
 KINDS = {
-    # 유형: (개발용, 평가용). PLAN.md 6장의 표
+    # 유형: (개발용, 평가용 한 벌). PLAN.md 6장의 표. test와 test2는 개수가 같다
     "normal": (3, 7),
     "qty_diff": (1, 3),
     "price_diff": (1, 3),
@@ -52,11 +53,11 @@ def load(split: str, name: str) -> dict[str, Any]:
 
 
 def test_counts_match_plan() -> None:
-    for index, split in enumerate(("dev", "test")):
+    for index, split in enumerate(("dev", "test", "test2")):
         folders = sorted(path.name for path in (ROOT / split).iterdir())
         assert folders == [sample.name for sample in SETS[split]]
         counts = Counter(load(split, name)["type"] for name in folders)
-        assert counts == {kind: numbers[index] for kind, numbers in KINDS.items()}
+        assert counts == {kind: numbers[min(index, 1)] for kind, numbers in KINDS.items()}
 
 
 def test_same_seed_gives_same_data() -> None:
@@ -108,7 +109,7 @@ def test_values_differ_only_where_labelled(split: str, sample: SampleSet) -> Non
     order = labels["documents"]["purchase_order.pdf"]["lines"]
     statement = labels["documents"]["delivery_statement.pdf"]["lines"]
     unit_names = {
-        name: base for style in UNIT_STYLES for base, name in style.items()
+        name: base for style in (*UNIT_STYLES, NEW_UNIT_STYLE) for base, name in style.items()
     }  # 표기가 달라도 뜻이 같은 단위
     for match in labels["matches"]:
         if match["order_line"] is None or match["statement_line"] is None:
@@ -176,28 +177,38 @@ def test_evaluation_only_parts_stay_out_of_dev() -> None:
     assert not dev_items & hidden
     assert test_items & hidden
 
+    test2_layouts, test2_items = used("test2")
+    new_items = [item for group in NEW_ITEMS.values() for item in group]
+    new = {item.notation for item in new_items}
+    new |= {alias for item in new_items for alias in (*item.aliases, *item.eval_aliases)}
+    new |= {alias for aliases in NEW_ALIASES.values() for alias in aliases}
+    assert test2_layouts - dev_layouts - test_layouts == {"order_e", "statement_e"}
+    assert not (dev_items | test_items) & new
+    assert test2_items & new
+
+
+def notations(item: Item) -> set[Notation]:
+    return {
+        item.notation,
+        *item.aliases,
+        *item.eval_aliases,
+        *NEW_ALIASES.get(item.notation, ()),
+    }
+
 
 def test_one_notation_means_one_item() -> None:
-    """같은 표기가 두 품목을 가리키면 연결 정답을 정할 수 없다."""
-    texts = [
-        re.sub(r"\s", "", f"{name}{spec or ''}")
-        for group in CATALOG.values()
-        for item in group
-        for name, spec in {item.notation, *item.aliases, *item.eval_aliases}
-    ]
-    repeated = [text for text, count in Counter(texts).items() if count > 1]
-    # 띄어쓰기만 다른 표기는 같은 품목 안에서만 겹칠 수 있다
-    for text in repeated:
-        owners = {
-            item
-            for group in CATALOG.values()
-            for item in group
-            for name, spec in (item.notation, *item.aliases, *item.eval_aliases)
-            if re.sub(r"\s", "", f"{name}{spec or ''}") == text
-        }
-        assert len(owners) == 1, text
+    """같은 표기가 두 품목을 가리키면 연결 정답을 정할 수 없다. 띄어쓰기는 무시한다."""
+    items = [item for group in (CATALOG, NEW_ITEMS) for part in group.values() for item in part]
+    owners: dict[str, set[Notation]] = {}
+    for item in items:
+        for name, spec in notations(item):
+            text = re.sub(r"\s", "", f"{name}{spec or ''}")
+            owners.setdefault(text, set()).add(item.notation)
+    assert {text: found for text, found in owners.items() if len(found) > 1} == {}
+    # 새 표기를 붙인 품목이 실제로 있어야 한다
+    assert NEW_ALIASES.keys() <= {item.notation for item in items}
 
 
 def test_row_counts() -> None:
     assert {plan.rows for plan in PLANS} <= set(range(3, 13))
-    assert sum(plan.two_pages for plan in PLANS) == 2
+    assert sum(plan.two_pages for plan in PLANS) == 3

@@ -1,0 +1,286 @@
+{
+  "type": "price_diff",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0149",
+      "order_no": "PO-2026-0149",
+      "date": "2026-12-10",
+      "supplier": "샘플포장 C",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1692500",
+      "tax_amount": "169250",
+      "total_amount": "1861750",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "진공봉투",
+          "spec": "20×30cm",
+          "quantity": "20",
+          "unit": "봉",
+          "unit_price": "6120",
+          "amount": "122400"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "골판지박스",
+          "spec": "400×300×250mm",
+          "quantity": "1000",
+          "unit": "EA",
+          "unit_price": "850",
+          "amount": "850000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "크라프트지",
+          "spec": "90cm×100m",
+          "quantity": "12",
+          "unit": "롤",
+          "unit_price": "21600",
+          "amount": "259200"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "택배박스",
+          "spec": "3호",
+          "quantity": "200",
+          "unit": "EA",
+          "unit_price": "430",
+          "amount": "86000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "OPP봉투",
+          "spec": "20×30cm",
+          "quantity": "30",
+          "unit": "봉",
+          "unit_price": "4680",
+          "amount": "140400"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "노끈",
+          "spec": "500g",
+          "quantity": "20",
+          "unit": "롤",
+          "unit_price": "4200",
+          "amount": "84000"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "파렛트커버",
+          "spec": "110×110cm",
+          "quantity": "30",
+          "unit": "EA",
+          "unit_price": "1530",
+          "amount": "45900"
+        },
+        {
+          "page": 1,
+          "line_no": 8,
+          "item_name": "종이테이프",
+          "spec": "24mm×40m",
+          "quantity": "10",
+          "unit": "롤",
+          "unit_price": "1500",
+          "amount": "15000"
+        },
+        {
+          "page": 1,
+          "line_no": 9,
+          "item_name": "완충종이",
+          "spec": "38cm×100m",
+          "quantity": "8",
+          "unit": "롤",
+          "unit_price": "11200",
+          "amount": "89600"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0149",
+      "order_no": "PO-2026-0149",
+      "date": "2026-12-17",
+      "supplier": "샘플포장 C",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1696980",
+      "tax_amount": "169698",
+      "total_amount": "1866678",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "진공 봉투",
+          "spec": "20*30cm",
+          "quantity": "20",
+          "unit": "봉",
+          "unit_price": "6120",
+          "amount": "122400"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "종이상자(골판지)",
+          "spec": "40×30×25cm",
+          "quantity": "1000",
+          "unit": "EA",
+          "unit_price": "850",
+          "amount": "850000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "크라프트 지",
+          "spec": "90cm*100m",
+          "quantity": "12",
+          "unit": "롤",
+          "unit_price": "21600",
+          "amount": "259200"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "택배박스",
+          "spec": "3호",
+          "quantity": "200",
+          "unit": "EA",
+          "unit_price": "430",
+          "amount": "86000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "OPP봉투",
+          "spec": "20×30cm",
+          "quantity": "30",
+          "unit": "봉",
+          "unit_price": "4680",
+          "amount": "140400"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "포장끈(노끈)",
+          "spec": "0.5kg",
+          "quantity": "20",
+          "unit": "롤",
+          "unit_price": "4200",
+          "amount": "84000"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "파렛트 커버",
+          "spec": "110*110cm",
+          "quantity": "30",
+          "unit": "EA",
+          "unit_price": "1530",
+          "amount": "45900"
+        },
+        {
+          "page": 1,
+          "line_no": 8,
+          "item_name": "종이 테이프",
+          "spec": "24mm*40m",
+          "quantity": "10",
+          "unit": "롤",
+          "unit_price": "1500",
+          "amount": "15000"
+        },
+        {
+          "page": 1,
+          "line_no": 9,
+          "item_name": "종이완충지",
+          "spec": "38cm×100m",
+          "quantity": "8",
+          "unit": "롤",
+          "unit_price": "11760",
+          "amount": "94080"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": 6,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 7,
+      "statement_line": 7,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 8,
+      "statement_line": 8,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 9,
+      "statement_line": 9,
+      "codes": [
+        "PRICE_DIFF"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "PRICE_DIFF"
+      ],
+      "order_line": 9,
+      "statement_line": 9,
+      "check": null
+    }
+  ]
+}

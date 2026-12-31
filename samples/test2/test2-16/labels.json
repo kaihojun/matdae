@@ -1,0 +1,249 @@
+{
+  "type": "missing",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0146",
+      "order_no": "PO-2026-0146",
+      "date": "2026-12-07",
+      "supplier": "샘플볼트 B",
+      "buyer": "샘플상사 A",
+      "supply_amount": "720000",
+      "tax_amount": "72000",
+      "total_amount": "792000",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "육각볼트 M10×50",
+          "spec": null,
+          "quantity": "500",
+          "unit": "EA",
+          "unit_price": "190",
+          "amount": "95000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "육각볼트 M8×30",
+          "spec": null,
+          "quantity": "1000",
+          "unit": "EA",
+          "unit_price": "160",
+          "amount": "160000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "육각너트 M8",
+          "spec": null,
+          "quantity": "300",
+          "unit": "EA",
+          "unit_price": "80",
+          "amount": "24000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "사포 #400",
+          "spec": null,
+          "quantity": "100",
+          "unit": "EA",
+          "unit_price": "310",
+          "amount": "31000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "실리콘 실란트 300ml",
+          "spec": null,
+          "quantity": "30",
+          "unit": "EA",
+          "unit_price": "3500",
+          "amount": "105000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "고무패킹 50A",
+          "spec": null,
+          "quantity": "300",
+          "unit": "EA",
+          "unit_price": "600",
+          "amount": "180000"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "평와셔 M8",
+          "spec": null,
+          "quantity": "500",
+          "unit": "EA",
+          "unit_price": "20",
+          "amount": "10000"
+        },
+        {
+          "page": 1,
+          "line_no": 8,
+          "item_name": "전산볼트 M10×1000",
+          "spec": null,
+          "quantity": "50",
+          "unit": "EA",
+          "unit_price": "2300",
+          "amount": "115000"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0146",
+      "order_no": "PO-2026-0146",
+      "date": "2026-12-14",
+      "supplier": "샘플볼트 B",
+      "buyer": "샘플상사 A",
+      "supply_amount": "615000",
+      "tax_amount": "61500",
+      "total_amount": "676500",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "육각볼트 M10×50",
+          "spec": null,
+          "quantity": "500",
+          "unit": "EA",
+          "unit_price": "190",
+          "amount": "95000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "육각머리볼트 M8-30",
+          "spec": null,
+          "quantity": "1000",
+          "unit": "EA",
+          "unit_price": "160",
+          "amount": "160000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "육각너트 M8",
+          "spec": null,
+          "quantity": "300",
+          "unit": "EA",
+          "unit_price": "80",
+          "amount": "24000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "사 포 #400",
+          "spec": null,
+          "quantity": "100",
+          "unit": "EA",
+          "unit_price": "310",
+          "amount": "31000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "고무 패킹 50A",
+          "spec": null,
+          "quantity": "300",
+          "unit": "EA",
+          "unit_price": "600",
+          "amount": "180000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "플랫와샤 M8",
+          "spec": null,
+          "quantity": "500",
+          "unit": "EA",
+          "unit_price": "20",
+          "amount": "10000"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "전산봉 M10×1m",
+          "spec": null,
+          "quantity": "50",
+          "unit": "EA",
+          "unit_price": "2300",
+          "amount": "115000"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": null,
+      "codes": [
+        "MISSING"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 7,
+      "statement_line": 6,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 8,
+      "statement_line": 7,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "MISSING"
+      ],
+      "order_line": 5,
+      "statement_line": null,
+      "check": null
+    }
+  ]
+}

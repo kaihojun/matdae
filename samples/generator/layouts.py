@@ -1,6 +1,6 @@
 """서류 양식. 거래 데이터를 HTML로 바꾼다.
 
-이름이 _d로 끝나는 양식은 평가용 세트에만 쓴다.
+이름이 _d로 끝나는 양식은 첫 평가용(test), _e로 끝나는 양식은 두 번째 평가용(test2)에만 쓴다.
 """
 
 from collections.abc import Callable
@@ -81,6 +81,12 @@ def _items(doc: Document, layout: Layout, footer: str = "") -> str:
     )
 
 
+def _blank_rows(doc: Document, layout: Layout, rows: int) -> str:
+    """양식지처럼 표를 rows줄까지 빈 줄로 채운다."""
+    used = len(doc.lines) - (doc.first_page_rows or 0)
+    return f"<tr>{'<td>&nbsp;</td>' * len(layout.columns)}</tr>" * max(0, rows - used)
+
+
 def _note(doc: Document) -> str:
     return f'<div class="note">비고: {escape(doc.note)}</div>' if doc.note else ""
 
@@ -119,6 +125,10 @@ def _quantity(number: int, line: Line) -> str:
 
 def _unit(number: int, line: Line) -> str:
     return line.unit or ""
+
+
+def _quantity_with_unit(number: int, line: Line) -> str:
+    return f"{money(line.quantity)} {line.unit or ''}".strip()
 
 
 def _price(number: int, line: Line) -> str:
@@ -218,6 +228,24 @@ def _order_d(doc: Document, layout: Layout) -> str:
 <td><b>₩{money(doc.total_amount)}</b></td></tr></table>"""
 
 
+def _order_e(doc: Document, layout: Layout) -> str:
+    return f"""
+<div class="bar">물품 발주 내역서</div>
+<div class="cols"><table class="info">
+<tr><th>주문번호</th><td>{escape(doc.order_no)}</td></tr>
+<tr><th>주문일</th><td>{escape(doc.date)}</td></tr>
+<tr><th>주문자</th><td>{escape(doc.buyer)} / {BUSINESS_NO}</td></tr>
+<tr><th>납품업체</th><td>{escape(doc.supplier)} / {BUSINESS_NO}</td></tr>
+<tr><th>납품장소</th><td>{_ADDRESS}</td></tr></table>
+<table class="totals">
+<tr><th>공급가</th><td>{money(doc.supply_amount)}</td></tr>
+<tr><th>부가세</th><td>{money(doc.tax_amount)}</td></tr>
+<tr class="big"><th>주문총액</th><td>{money(doc.total_amount)}</td></tr></table></div>
+{_items(doc, layout)}
+<p class="end">- 이하 여백 -</p>
+<p class="contact">담당 {_OWNER} | 전화 000-0000-0000 | 대금 지급: 월말 마감 후 익월 10일</p>"""
+
+
 # 거래명세서
 
 
@@ -284,6 +312,32 @@ def _statement_d(doc: Document, layout: Layout) -> str:
 (공급가액 {money(doc.supply_amount)} + 부가세 {money(doc.tax_amount)})</td></tr></table>
 {_items(doc, layout)}
 <p class="mid">위와 같이 계산합니다.</p>"""
+
+
+_PREVIOUS_BALANCE = Decimal(350000)
+"""이전 거래에서 남은 미수금. 이번 거래의 합계와 구분해서 읽는지 보려고 넣는다."""
+
+
+def _statement_e(doc: Document, layout: Layout) -> str:
+    span = len(layout.columns) - 2
+    total = f"""<tr class="sum"><td colspan="{span}">계</td>
+<td class="num">{money(doc.supply_amount)}</td><td class="num">{money(doc.tax_amount)}</td></tr>"""
+    return f"""
+<table class="head"><tr><td class="title" rowspan="2">거래명세서</td>
+<th>전표번호</th><td>{escape(doc.document_no)}</td>
+<th>작성일자</th><td>{escape(doc.date)}</td></tr>
+<tr><th>주문번호</th><td>{escape(doc.order_no)}</td><th>쪽</th><td>1</td></tr></table>
+<table class="party"><tr><th>공급받는자</th><td>{escape(doc.buyer)}</td><td>{BUSINESS_NO}</td>
+<td>{_ADDRESS}</td></tr>
+<tr><th>공급자</th><td>{escape(doc.supplier)}</td><td>{BUSINESS_NO}</td>
+<td>{_ADDRESS}</td></tr></table>
+{_items(doc, layout, _blank_rows(doc, layout, 14) + total)}
+<table class="balance"><tr><th>이전 미수금</th><th>금일 합계</th><th>입금액</th>
+<th>총 미수금</th></tr>
+<tr><td>{money(_PREVIOUS_BALANCE)}</td><td>{money(doc.total_amount)}</td><td>0</td>
+<td>{money(_PREVIOUS_BALANCE + doc.total_amount)}</td></tr></table>
+<p>입금계좌: 샘플은행 000-000-000000 ({escape(doc.supplier)})
+<span class="sign">인수자: ____________ (서명)</span></p>"""
 
 
 LAYOUTS = {
@@ -386,6 +440,35 @@ h1 { font-size: 22pt; margin: 0; } .head { display: flex; justify-content: space
         has_spec=True,
         has_unit=True,
     ),
+    "order_e": Layout(
+        title="물품 발주 내역서",
+        body=_order_e,
+        css="""
+body { font-size: 9.5pt; }
+.bar { background: #5b3a8c; color: white; font-size: 17pt; font-weight: bold; padding: 10px 14px; }
+.cols { display: flex; gap: 14px; margin: 12px 0 16px; align-items: flex-start; }
+.info { flex: 3; } .totals { flex: 2; }
+.info th { text-align: left; width: 80px; color: #5b3a8c; }
+.info th, .info td { padding: 4px 6px; border-bottom: 1px solid #ddd6ea; }
+.totals { background: #f3effa; } .totals th { text-align: left; }
+.totals th, .totals td { padding: 7px 10px; } .totals td { text-align: right; }
+.big { font-size: 13pt; border-top: 2px solid #5b3a8c; }
+.items th { border-bottom: 2px solid #5b3a8c; padding: 6px; }
+.items td { padding: 7px 6px; } .items tbody tr:nth-child(even) { background: #f7f5fb; }
+.end { text-align: center; color: #777; }
+.contact { border-top: 1px solid #ddd6ea; padding-top: 8px; color: #555; }
+""",
+        columns=(
+            Column("#", _no, "mid"),
+            Column("규격", _spec),
+            Column("상품명", _name),
+            Column("주문수량", _quantity_with_unit, "num"),
+            Column("단가", _price, "num"),
+            Column("금액", _amount, "num"),
+        ),
+        has_spec=True,
+        has_unit=True,
+    ),
     "statement_a": Layout(
         title="거래명세서",
         body=_statement_a,
@@ -478,6 +561,32 @@ body { font-family: "Gulim", "Noto Sans KR", sans-serif; font-size: 9pt; }
             Column("품명", _name),
         ),
         has_spec=True,
+        has_unit=True,
+    ),
+    "statement_e": Layout(
+        title="거래명세서",
+        body=_statement_e,
+        css="""
+@page { size: A4; margin: 12mm; }
+body { font-family: "Dotum", "Noto Sans KR", sans-serif; font-size: 8.5pt; }
+table { width: calc(100% - 2px); }
+th { font-weight: normal; background: #f0f0f0; }
+th, td { border: 1px solid #8a1c1c; padding: 4px 5px; }
+.title { font-size: 17pt; text-align: center; color: #8a1c1c; width: 34%; }
+.party { margin: 6px 0; } .party th { width: 80px; }
+.items th { color: #8a1c1c; } .sum td { background: #f0f0f0; text-align: right; }
+.balance { margin-top: 6px; } .balance td { text-align: right; }
+.sign { float: right; }
+""",
+        columns=(
+            Column("품목(규격)", _name_with_spec),
+            Column("단위", _unit, "mid"),
+            Column("수량", _quantity, "num"),
+            Column("단가", _price, "num"),
+            Column("공급가액", _amount, "num"),
+            Column("부가세", _line_tax, "num"),
+        ),
+        has_spec=False,
         has_unit=True,
     ),
 }

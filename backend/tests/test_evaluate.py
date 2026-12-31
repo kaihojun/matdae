@@ -71,7 +71,7 @@ def test_labels_need_no_ai(capsys: pytest.CaptureFixture[str]) -> None:
 
 def test_test_split_needs_final(capsys: pytest.CaptureFixture[str]) -> None:
     for option in ("--labels", "--call"):
-        assert run.main(["test", option], forbidden) == 1
+        assert run.main(["test2", option], forbidden) == 1
         assert "--final" in capsys.readouterr().err
 
 

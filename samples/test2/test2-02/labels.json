@@ -1,0 +1,277 @@
+{
+  "type": "normal",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0132",
+      "order_no": "PO-2026-0132",
+      "date": "2026-12-13",
+      "supplier": "샘플문구 D",
+      "buyer": "샘플상사 A",
+      "supply_amount": "2033400",
+      "tax_amount": "203340",
+      "total_amount": "2236740",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "가위 대",
+          "spec": null,
+          "quantity": "80",
+          "unit": "EA",
+          "unit_price": "2600",
+          "amount": "208000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "수정테이프 5mm×8m",
+          "spec": null,
+          "quantity": "50",
+          "unit": "EA",
+          "unit_price": "1980",
+          "amount": "99000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "딱풀 35g",
+          "spec": null,
+          "quantity": "50",
+          "unit": "EA",
+          "unit_price": "1400",
+          "amount": "70000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "A3 복사용지 80g",
+          "spec": null,
+          "quantity": "8",
+          "unit": "박스",
+          "unit_price": "31900",
+          "amount": "255200"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "코팅필름 A4 100매",
+          "spec": null,
+          "quantity": "8",
+          "unit": "박스",
+          "unit_price": "14300",
+          "amount": "114400"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "집게 50mm",
+          "spec": null,
+          "quantity": "50",
+          "unit": "봉",
+          "unit_price": "2400",
+          "amount": "120000"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "A4 복사용지 80g",
+          "spec": null,
+          "quantity": "30",
+          "unit": "박스",
+          "unit_price": "23500",
+          "amount": "705000"
+        },
+        {
+          "page": 1,
+          "line_no": 8,
+          "item_name": "화이트보드 90×60cm",
+          "spec": null,
+          "quantity": "8",
+          "unit": "EA",
+          "unit_price": "34100",
+          "amount": "272800"
+        },
+        {
+          "page": 1,
+          "line_no": 9,
+          "item_name": "A4 복사용지 75g",
+          "spec": null,
+          "quantity": "10",
+          "unit": "박스",
+          "unit_price": "18900",
+          "amount": "189000"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0132",
+      "order_no": "PO-2026-0132",
+      "date": "2026-12-14",
+      "supplier": "샘플문구 D",
+      "buyer": "샘플상사 A",
+      "supply_amount": "2033400",
+      "tax_amount": "203340",
+      "total_amount": "2236740",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "화이트 보드 900×600mm",
+          "spec": null,
+          "quantity": "8",
+          "unit": "EA",
+          "unit_price": "34100",
+          "amount": "272800"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "더블클립(집게) 50mm",
+          "spec": null,
+          "quantity": "50",
+          "unit": "봉",
+          "unit_price": "2400",
+          "amount": "120000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "수정테이프 5mm×8m",
+          "spec": null,
+          "quantity": "50",
+          "unit": "EA",
+          "unit_price": "1980",
+          "amount": "99000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "복사지(A4) 75g/㎡",
+          "spec": null,
+          "quantity": "10",
+          "unit": "박스",
+          "unit_price": "18900",
+          "amount": "189000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "사무용가위 大",
+          "spec": null,
+          "quantity": "80",
+          "unit": "EA",
+          "unit_price": "2600",
+          "amount": "208000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "코팅 필름 A4 100매",
+          "spec": null,
+          "quantity": "8",
+          "unit": "박스",
+          "unit_price": "14300",
+          "amount": "114400"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "복사용지 A4 80g",
+          "spec": null,
+          "quantity": "30",
+          "unit": "박스",
+          "unit_price": "23500",
+          "amount": "705000"
+        },
+        {
+          "page": 1,
+          "line_no": 8,
+          "item_name": "딱풀 35g",
+          "spec": null,
+          "quantity": "50",
+          "unit": "EA",
+          "unit_price": "1400",
+          "amount": "70000"
+        },
+        {
+          "page": 1,
+          "line_no": 9,
+          "item_name": "A3용지 80g",
+          "spec": null,
+          "quantity": "8",
+          "unit": "박스",
+          "unit_price": "31900",
+          "amount": "255200"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 5,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 8,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 9,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 6,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 7,
+      "statement_line": 7,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 8,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 9,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": []
+}

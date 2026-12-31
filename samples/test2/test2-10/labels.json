@@ -1,0 +1,340 @@
+{
+  "type": "qty_diff",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0140",
+      "order_no": "PO-2026-0140",
+      "date": "2026-12-01",
+      "supplier": "샘플볼트 B",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1127900",
+      "tax_amount": "112790",
+      "total_amount": "1240690",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "사포 #400",
+          "spec": null,
+          "quantity": "300",
+          "unit": null,
+          "unit_price": "380",
+          "amount": "114000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "고장력볼트 M16×70",
+          "spec": null,
+          "quantity": "500",
+          "unit": null,
+          "unit_price": "640",
+          "amount": "320000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "육각볼트 M8×35",
+          "spec": null,
+          "quantity": "1000",
+          "unit": null,
+          "unit_price": "160",
+          "amount": "160000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "나일론너트 M8",
+          "spec": null,
+          "quantity": "100",
+          "unit": null,
+          "unit_price": "140",
+          "amount": "14000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "평와셔 M8",
+          "spec": null,
+          "quantity": "300",
+          "unit": null,
+          "unit_price": "30",
+          "amount": "9000"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "육각볼트 M8×30",
+          "spec": null,
+          "quantity": "500",
+          "unit": null,
+          "unit_price": "160",
+          "amount": "80000"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "앵커볼트 M12×100",
+          "spec": null,
+          "quantity": "30",
+          "unit": null,
+          "unit_price": "580",
+          "amount": "17400"
+        },
+        {
+          "page": 1,
+          "line_no": 8,
+          "item_name": "볼베어링 6204",
+          "spec": null,
+          "quantity": "10",
+          "unit": null,
+          "unit_price": "3800",
+          "amount": "38000"
+        },
+        {
+          "page": 1,
+          "line_no": 9,
+          "item_name": "고무패킹 50A",
+          "spec": null,
+          "quantity": "500",
+          "unit": null,
+          "unit_price": "660",
+          "amount": "330000"
+        },
+        {
+          "page": 1,
+          "line_no": 10,
+          "item_name": "드릴비트 6mm",
+          "spec": null,
+          "quantity": "5",
+          "unit": null,
+          "unit_price": "1900",
+          "amount": "9500"
+        },
+        {
+          "page": 1,
+          "line_no": 11,
+          "item_name": "호스밴드 25mm",
+          "spec": null,
+          "quantity": "80",
+          "unit": null,
+          "unit_price": "450",
+          "amount": "36000"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0140",
+      "order_no": "PO-2026-0140",
+      "date": "2026-12-03",
+      "supplier": "샘플볼트 B",
+      "buyer": "샘플상사 A",
+      "supply_amount": "1127000",
+      "tax_amount": "112700",
+      "total_amount": "1239700",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "샌드페이퍼 400방",
+          "spec": null,
+          "quantity": "300",
+          "unit": "PCS",
+          "unit_price": "380",
+          "amount": "114000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "고장력 볼트 M16*70",
+          "spec": null,
+          "quantity": "500",
+          "unit": "PCS",
+          "unit_price": "640",
+          "amount": "320000"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "볼트(육각) M8x35mm",
+          "spec": null,
+          "quantity": "1000",
+          "unit": "PCS",
+          "unit_price": "160",
+          "amount": "160000"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "나일론 너트 M8",
+          "spec": null,
+          "quantity": "100",
+          "unit": "PCS",
+          "unit_price": "140",
+          "amount": "14000"
+        },
+        {
+          "page": 1,
+          "line_no": 5,
+          "item_name": "와셔(평) M8",
+          "spec": null,
+          "quantity": "270",
+          "unit": "PCS",
+          "unit_price": "30",
+          "amount": "8100"
+        },
+        {
+          "page": 1,
+          "line_no": 6,
+          "item_name": "육각볼트 M8×30",
+          "spec": null,
+          "quantity": "500",
+          "unit": "PCS",
+          "unit_price": "160",
+          "amount": "80000"
+        },
+        {
+          "page": 1,
+          "line_no": 7,
+          "item_name": "앵커볼트 M12×100",
+          "spec": null,
+          "quantity": "30",
+          "unit": "PCS",
+          "unit_price": "580",
+          "amount": "17400"
+        },
+        {
+          "page": 1,
+          "line_no": 8,
+          "item_name": "볼베어링 6204",
+          "spec": null,
+          "quantity": "10",
+          "unit": "PCS",
+          "unit_price": "3800",
+          "amount": "38000"
+        },
+        {
+          "page": 1,
+          "line_no": 9,
+          "item_name": "가스켓(고무) 50A",
+          "spec": null,
+          "quantity": "500",
+          "unit": "PCS",
+          "unit_price": "660",
+          "amount": "330000"
+        },
+        {
+          "page": 1,
+          "line_no": 10,
+          "item_name": "드릴비트 6mm",
+          "spec": null,
+          "quantity": "5",
+          "unit": "PCS",
+          "unit_price": "1900",
+          "amount": "9500"
+        },
+        {
+          "page": 1,
+          "line_no": 11,
+          "item_name": "호스밴드 25mm",
+          "spec": null,
+          "quantity": "80",
+          "unit": "PCS",
+          "unit_price": "450",
+          "amount": "36000"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 5,
+      "statement_line": 5,
+      "codes": [
+        "QTY_DIFF"
+      ]
+    },
+    {
+      "order_line": 6,
+      "statement_line": 6,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 7,
+      "statement_line": 7,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 8,
+      "statement_line": 8,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 9,
+      "statement_line": 9,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 10,
+      "statement_line": 10,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 11,
+      "statement_line": 11,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "QTY_DIFF"
+      ],
+      "order_line": 5,
+      "statement_line": 5,
+      "check": null
+    }
+  ]
+}

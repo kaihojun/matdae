@@ -1,0 +1,151 @@
+{
+  "type": "price_diff",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0141",
+      "order_no": "PO-2026-0141",
+      "date": "2026-12-02",
+      "supplier": "샘플문구 D",
+      "buyer": "샘플상사 A",
+      "supply_amount": "421700",
+      "tax_amount": "42170",
+      "total_amount": "463870",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "레이저토너 검정",
+          "spec": null,
+          "quantity": "2",
+          "unit": "EA",
+          "unit_price": "61200",
+          "amount": "122400"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "A3 복사용지 80g",
+          "spec": null,
+          "quantity": "2",
+          "unit": "박스",
+          "unit_price": "31900",
+          "amount": "63800"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "화이트보드 90×60cm",
+          "spec": null,
+          "quantity": "5",
+          "unit": "EA",
+          "unit_price": "34100",
+          "amount": "170500"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "코팅필름 A4 100매",
+          "spec": null,
+          "quantity": "5",
+          "unit": "박스",
+          "unit_price": "13000",
+          "amount": "65000"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0141",
+      "order_no": "PO-2026-0141",
+      "date": "2026-12-09",
+      "supplier": "샘플문구 D",
+      "buyer": "샘플상사 A",
+      "supply_amount": "438750",
+      "tax_amount": "43875",
+      "total_amount": "482625",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "토너카트리지(레이저) BK",
+          "spec": null,
+          "quantity": "2",
+          "unit": "PCS",
+          "unit_price": "61200",
+          "amount": "122400"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "A3 복사용지 80g",
+          "spec": null,
+          "quantity": "2",
+          "unit": "상자",
+          "unit_price": "31900",
+          "amount": "63800"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "백칠판 90×60cm",
+          "spec": null,
+          "quantity": "5",
+          "unit": "PCS",
+          "unit_price": "37510",
+          "amount": "187550"
+        },
+        {
+          "page": 1,
+          "line_no": 4,
+          "item_name": "코팅 필름 A4 100매",
+          "spec": null,
+          "quantity": "5",
+          "unit": "상자",
+          "unit_price": "13000",
+          "amount": "65000"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 2,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 3,
+      "codes": [
+        "PRICE_DIFF"
+      ]
+    },
+    {
+      "order_line": 4,
+      "statement_line": 4,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "PRICE_DIFF"
+      ],
+      "order_line": 3,
+      "statement_line": 3,
+      "check": null
+    }
+  ]
+}

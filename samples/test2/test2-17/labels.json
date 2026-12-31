@@ -1,0 +1,124 @@
+{
+  "type": "qty_diff",
+  "documents": {
+    "purchase_order.pdf": {
+      "doc_type": "purchase_order",
+      "document_no": "PO-2026-0147",
+      "order_no": "PO-2026-0147",
+      "date": "2026-12-08",
+      "supplier": "샘플문구 D",
+      "buyer": "샘플상사 A",
+      "supply_amount": "577500",
+      "tax_amount": "57750",
+      "total_amount": "635250",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "클리어파일",
+          "spec": "A4 40매",
+          "quantity": "50",
+          "unit": "EA",
+          "unit_price": "2700",
+          "amount": "135000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "서류봉투",
+          "spec": "A4",
+          "quantity": "5",
+          "unit": "봉",
+          "unit_price": "6660",
+          "amount": "33300"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "화이트보드",
+          "spec": "90×60cm",
+          "quantity": "12",
+          "unit": "EA",
+          "unit_price": "34100",
+          "amount": "409200"
+        }
+      ]
+    },
+    "delivery_statement.pdf": {
+      "doc_type": "delivery_statement",
+      "document_no": "TS-2026-0147",
+      "order_no": "PO-2026-0147",
+      "date": "2026-12-15",
+      "supplier": "샘플문구 D",
+      "buyer": "샘플상사 A",
+      "supply_amount": "570840",
+      "tax_amount": "57084",
+      "total_amount": "627924",
+      "lines": [
+        {
+          "page": 1,
+          "line_no": 1,
+          "item_name": "클리어 파일 A4/40매",
+          "spec": null,
+          "quantity": "50",
+          "unit": "개",
+          "unit_price": "2700",
+          "amount": "135000"
+        },
+        {
+          "page": 1,
+          "line_no": 2,
+          "item_name": "서류 봉투 A4",
+          "spec": null,
+          "quantity": "4",
+          "unit": "봉지",
+          "unit_price": "6660",
+          "amount": "26640"
+        },
+        {
+          "page": 1,
+          "line_no": 3,
+          "item_name": "화이트 보드 900×600mm",
+          "spec": null,
+          "quantity": "12",
+          "unit": "개",
+          "unit_price": "34100",
+          "amount": "409200"
+        }
+      ]
+    }
+  },
+  "matches": [
+    {
+      "order_line": 1,
+      "statement_line": 1,
+      "codes": [
+        "MATCH"
+      ]
+    },
+    {
+      "order_line": 2,
+      "statement_line": 2,
+      "codes": [
+        "QTY_DIFF"
+      ]
+    },
+    {
+      "order_line": 3,
+      "statement_line": 3,
+      "codes": [
+        "MATCH"
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "codes": [
+        "QTY_DIFF"
+      ],
+      "order_line": 2,
+      "statement_line": 2,
+      "check": null
+    }
+  ]
+}

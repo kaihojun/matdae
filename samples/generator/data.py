@@ -85,7 +85,7 @@ class SampleSet:
     documents: tuple[Document, ...]
     matches: tuple[Match, ...]
     kind: str | None = None
-    """유형. 30세트에만 있다."""
+    """유형. 점검용(check)에는 없다."""
     errors: tuple[InjectedError, ...] = ()
 
 
