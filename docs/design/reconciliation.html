@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matdae 대조 결과 시안</title>
+<!-- 배치와 동작을 정하기 위한 시안이다. 서버에 연결하지 않으며, 계산은 보여주기 위한 흉내다. -->
+<style>
+:root {
+  --ink: #1c2430; --sub: #5a6675; --line: #d9dfe6; --soft: #f1f4f7; --paper: #fff;
+  --brand: #1f5f5b; --brand-dark: #174a47; --brand-soft: #e3efed;
+  --warn: #8a4b00; --warn-soft: #fdf0d9; --warn-line: #e5b566;
+  --ok: #2c6a3f; --mark: #ffd86b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--soft);
+  font: 15px/1.5 "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #2f7fd0; outline-offset: 2px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.app { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 100vh; }
+
+/* 시안에서만 쓰는 줄 */
+.demo { display: flex; gap: 8px; align-items: center; padding: 6px 20px; background: #2b3440;
+  color: #dbe2ea; font-size: 13px; }
+.demo button { border: 1px solid #6b7887; background: none; color: inherit; border-radius: 4px;
+  padding: 2px 10px; }
+.demo button[aria-pressed="true"] { background: #fff; color: #2b3440; }
+
+header { display: flex; align-items: center; gap: 20px; padding: 12px 20px; background: var(--paper);
+  border-bottom: 1px solid var(--line); }
+header a { color: var(--brand); text-decoration: none; white-space: nowrap; }
+header a:hover { text-decoration: underline; }
+.who { flex: 1; min-width: 0; }
+h1 { margin: 0; font-size: 19px; line-height: 1.3; }
+.who p { margin: 0; color: var(--sub); font-size: 13px; }
+.left { text-align: right; font-size: 14px; }
+.left b { display: block; font-size: 17px; }
+.btn { border: 1px solid #b8c2cc; background: var(--paper); border-radius: 6px; padding: 7px 14px;
+  white-space: nowrap; }
+.btn:hover { background: var(--soft); }
+.btn.main { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn.main:hover { background: var(--brand-dark); }
+.btn[aria-disabled="true"] { background: #e6eaee; border-color: #d3dae1; color: #5f6b78; }
+
+main { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); min-height: 0; }
+
+/* 왼쪽: 원본 */
+.source { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line);
+  background: #dfe4e9; }
+.tabs { display: flex; gap: 4px; padding: 10px 16px; }
+.tabs button { border: 0; background: none; border-radius: 5px; padding: 4px 12px; color: #3d4855; }
+.tabs button[aria-pressed="true"] { background: var(--paper); font-weight: 700; color: var(--ink); }
+.sheets { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px;
+  padding: 0 16px 16px; }
+.sheet { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--paper);
+  border: 1px solid #c3ccd5; }
+.sheet h2 { margin: 0; padding: 6px 12px; font-size: 13px; display: flex; justify-content: space-between;
+  border-bottom: 1px solid var(--line); }
+.sheet h2 span { font-weight: 400; color: var(--sub); }
+.scroll { flex: 1; min-height: 0; overflow: auto; }
+.page { position: relative; }
+.page img { display: block; width: 100%; }
+.mark { position: absolute; background: var(--mark); opacity: .42; mix-blend-mode: multiply;
+  outline: 2px solid #b97900; pointer-events: none; }
+
+/* 오른쪽: 결과 */
+.result { overflow: auto; background: var(--paper); padding: 0 20px 32px; }
+.group { display: flex; align-items: baseline; gap: 8px; margin: 18px 0 6px; }
+.group h2 { margin: 0; font-size: 15px; }
+.group span { color: var(--sub); font-size: 13px; }
+.item { border-top: 1px solid var(--line); }
+.item:last-child { border-bottom: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 150px 132px; gap: 12px; align-items: center;
+  width: 100%; text-align: left; border: 0; background: none; padding: 10px 8px; }
+.row:hover { background: var(--soft); }
+.names b { display: block; font-weight: 600; }
+.names small { color: var(--sub); font-size: 13px; }
+.gap { font-size: 14px; }
+.gap b { color: var(--warn); }
+.tag { justify-self: end; font-size: 13px; padding: 2px 9px; border-radius: 4px; white-space: nowrap; }
+.tag.todo { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-line); }
+.tag.done { background: var(--soft); color: var(--sub); border: 1px solid var(--line); }
+.tag.match { color: var(--ok); }
+.item.open { background: #fafbfc; }
+.item.open > .row { background: var(--brand-soft); }
+.detail { padding: 4px 8px 16px; }
+.detail p { margin: 8px 0; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 14px; }
+th { font-weight: 400; color: var(--sub); text-align: left; font-size: 13px; padding: 4px 8px; }
+th.num { text-align: right; }
+td { padding: 7px 8px; border-top: 1px solid var(--line); background: var(--paper); }
+td.who-cell { color: var(--sub); white-space: nowrap; background: none; }
+td.diff { background: var(--warn-soft); font-weight: 700; }
+td small { display: block; font-weight: 400; color: var(--sub); }
+td input { width: 100%; min-width: 64px; padding: 4px 6px; border: 1px solid #93a1af; border-radius: 4px;
+  text-align: right; }
+.reason { display: flex; flex-direction: column; gap: 3px; margin-bottom: 10px; font-size: 13px;
+  color: var(--sub); }
+.reason input { border: 1px solid #b8c2cc; border-radius: 5px; padding: 7px 10px; font-size: 15px;
+  color: var(--ink); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.acts .far { margin-left: auto; }
+kbd { font: 12px/1 inherit; border: 1px solid currentColor; border-radius: 3px; padding: 1px 5px;
+  margin-left: 5px; opacity: .65; }
+.sums td:not(.diff) { background: none; }
+.gap:empty { display: none; }
+.tag { grid-column: -2; }
+.keys { color: var(--sub); font-size: 13px; margin-top: 18px; }
+.said { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink);
+  color: #fff; padding: 10px 18px; border-radius: 6px; }
+.said:empty { display: none; }
+
+@media (max-width: 1000px) {
+  .app { height: auto; }
+  header { flex-wrap: wrap; }
+  .who { flex-basis: 60%; }
+  main { grid-template-columns: 1fr; }
+  .source { height: 60vh; border-right: 0; }
+  .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .gap { grid-row: 2; }
+  .detail { overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="demo">시안에서만 보이는 줄
+    <button data-set="baseline">기준 예시</button>
+    <button data-set="test-02">후보와 빠진 품목이 있는 예</button>
+  </div>
+  <header id="head"></header>
+  <main>
+    <section class="source" aria-label="원본 서류">
+      <div class="tabs" id="tabs"></div>
+      <div class="sheets" id="sheets"></div>
+    </section>
+    <section class="result" id="result" aria-label="품목별 결과"></section>
+  </main>
+</div>
+<div class="said" id="said" role="status"></div>
+
+<script>
+const item = (name, spec, qty, unit, price) => ({ name, spec, qty, unit, price, amount: qty * price });
+const line = (h, x, w, y0, n) => Array.from({ length: n }, (_, i) => [x, y0 + h * i, w, h]);
+const SETS = {
+  baseline: {
+    supplier: "샘플볼트 B", orderNo: "PO-2026-0001", dates: ["2026-12-01", "2026-12-05"],
+    order: [item("볼트 M8×30", null, 100, "EA", 150), item("너트 M8", null, 100, "EA", 80),
+      item("평와셔 M8", null, 200, "EA", 30), item("육각렌치 5mm", null, 10, "EA", 2500)],
+    statement: [item("M8볼트 30mm", null, 90, null, 150), item("너트(M8)", null, 100, null, 80),
+      item("와셔 평 M8", null, 200, null, 35), item("육각렌치 5mm", null, 10, null, 2500)],
+    links: [[0, 0], [1, 1], [2, 2], [3, 3]], candidates: [],
+    totals: [[54000, 5400, 59400], [53500, 5350, 58850]],
+    boxes: [line(2.936, 7.68, 84.64, 22.43, 4), line(2.936, 7.62, 84.77, 26.42, 4)],
+  },
+  "test-02": {
+    supplier: "샘플포장 C", orderNo: "PO-2026-0112", dates: ["발주서", "거래명세서"],
+    order: [item("실리카겔 5g", null, 3, "봉", 7380), item("파렛트커버 110×110cm", null, 10, "EA", 1870),
+      item("스트레치필름 500mm×300m", null, 20, "롤", 8820), item("모서리보호대 50×50mm", null, 300, "EA", 230),
+      item("안전봉투 2호", null, 1000, "EA", 180), item("지퍼백 15×20cm", null, 50, "봉", 4730)],
+    statement: [item("실리카 겔", "5g", 3, null, 7380), item("팔레트커버", "1100×1100", 10, null, 1870),
+      item("스트레치필름", "500mm×300m", 20, null, 8820), item("지퍼팩", "15×20cm", 50, null, 4730),
+      item("에어캡봉투", "2호", 1000, null, 180), item("코너가드", "50×50mm", 300, null, 230)],
+    links: [[0, 0], [2, 2]], candidates: [[1, 1], [5, 3]],
+    totals: [[702740, 70274, 773014], [702740, 70274, 773014]],
+    boxes: [line(2.937, 7.68, 84.64, 22.43, 6), line(2.493, 7.68, 84.64, 21.46, 6)],
+  },
+};
+const won = (n) => n.toLocaleString("ko-KR");
+const $ = (id) => document.getElementById(id);
+const full = (x) => [x.name, x.spec].filter(Boolean).join(" ");
+let set, key, done, open, view, editing, picking, completed;
+
+function load(name) {
+  key = name; set = structuredClone(SETS[name]);
+  done = {}; view = "both"; editing = picking = null; completed = false; $("said").textContent = "";
+  open = rows().find((r) => r.todo)?.id ?? null;
+  draw();
+}
+
+function rows() {
+  const out = [];
+  const usedO = new Set(), usedS = new Set();
+  const add = (kind, o, s) => {
+    if (o !== null) usedO.add(o);
+    if (s !== null) usedS.add(s);
+    const a = set.order[o], b = set.statement[s], notes = [];
+    if (kind === "candidate") notes.push("같은 품목인가요?");
+    else if (!b) notes.push("명세서에 없음");
+    else if (!a) notes.push("발주하지 않은 품목");
+    else {
+      if (a.qty !== b.qty) notes.push("수량 다름");
+      if (a.price !== b.price) notes.push("단가 다름");
+      if (b.qty * b.price !== b.amount) notes.push("금액 계산 확인");
+    }
+    const id = `${kind}-${o}-${s}`;
+    out.push({ id, kind, o, s, a, b, notes, todo: notes.length > 0 && !done[id] });
+  };
+  set.links.forEach(([o, s]) => add("item", o, s));
+  set.candidates.forEach(([o, s]) => add("candidate", o, s));
+  set.order.forEach((_, i) => usedO.has(i) || add("item", i, null));
+  set.statement.forEach((_, i) => usedS.has(i) || add("item", null, i));
+  const first = (r) => (r.kind === "candidate" ? 0 : r.a && r.b ? 1 : r.a ? 2 : 3);
+  return out.sort((x, y) => first(x) - first(y));
+}
+
+const sumOff = () => {
+  const sum = set.statement.reduce((t, x) => t + x.amount, 0);
+  return sum === set.totals[1][0] ? null : sum;
+};
+
+function draw() {
+  const all = rows(), todo = all.filter((r) => r.todo), handled = all.filter((r) => r.notes.length && !r.todo),
+    same = all.filter((r) => !r.notes.length);
+  const left = todo.length + (sumOff() !== null && !done.sum ? 1 : 0);
+  document.querySelectorAll(".demo button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.set === key));
+  $("head").innerHTML = `<a href="#">← 목록</a>
+    <div class="who"><h1>${set.supplier}</h1><p>발주번호 ${set.orderNo}</p></div>
+    <div class="left">${completed ? "<b>확인 완료</b>기록이 남았습니다" : left
+      ? `<b>확인할 항목 ${left}개</b>전체 ${all.length}개 중` : "<b>모두 확인했습니다</b>완료할 수 있습니다"}</div>
+    <button class="btn" data-do="excel">Excel 받기</button>
+    <button class="btn main" data-do="complete" aria-disabled="${left > 0 || completed}">확인 완료</button>`;
+  drawSource(all.find((r) => r.id === open));
+  $("result").innerHTML = group("확인할 항목", todo, "원본과 견줘 보고 하나씩 정해 주세요", left)
+    + (left > todo.length ? sums() : "") + group("처리한 항목", handled, "")
+    + group("일치", same, "확인하지 않아도 됩니다") + (left > todo.length ? "" : sums())
+    + `<p class="keys">키보드: <kbd>↑</kbd><kbd>↓</kbd> 항목 이동, <kbd>Enter</kbd> 펼치기,
+       <kbd>A</kbd> 승인, <kbd>Q</kbd> 문의, <kbd>E</kbd> 값 고치기</p>`;
+}
+
+function group(title, list, help, count = list.length) {
+  if (!count) return "";
+  return `<div class="group"><h2>${title} ${count}</h2><span>${help}</span></div>
+    <div>${list.map(row).join("")}</div>`;
+}
+
+function row(r) {
+  const isOpen = r.id === open;
+  const gap = !r.a || !r.b || r.kind === "candidate" ? "" : [
+    r.a.qty !== r.b.qty && `수량 ${won(r.a.qty)} → <b>${won(r.b.qty)}</b>`,
+    r.a.price !== r.b.price && `단가 ${won(r.a.price)} → <b>${won(r.b.price)}</b>`,
+  ].filter(Boolean).join("<br>");
+  const tag = r.todo ? `<span class="tag todo">${r.notes[0]}</span>`
+    : r.notes.length ? `<span class="tag done">${done[r.id].how}</span>` : `<span class="tag match">일치</span>`;
+  const [top, bottom] = r.a && r.b ? [full(r.a), `명세서: ${full(r.b)}`]
+    : r.a ? [full(r.a), "명세서에서 찾지 못했습니다"] : [full(r.b), "발주서에서 찾지 못했습니다"];
+  return `<div class="item ${isOpen ? "open" : ""}">
+    <button class="row" data-row="${r.id}" aria-expanded="${isOpen}">
+      <span class="names"><b>${top}</b><small>${bottom}</small></span><span class="gap num">${gap}</span>${tag}
+    </button>${isOpen ? detail(r) : ""}</div>`;
+}
+
+function detail(r) {
+  const pair = r.a && r.b && r.kind !== "candidate";
+  const cells = (x, who, other) => {
+    if (!x) return "";
+    const edit = editing === r.id && who === "명세서";
+    const n = (k) => {
+      const off = pair && other && k !== "amount" && x[k] !== other[k];
+      const was = x.was?.[k];
+      return `<td class="num ${off ? "diff" : ""}">${edit ? `<input name="${k}" value="${won(x[k])}" aria-label="${k}">`
+        : won(x[k])}${was !== undefined ? `<small>AI가 읽은 값 ${won(was)}</small>` : ""}</td>`;
+    };
+    return `<tr><td class="who-cell">${who}</td><td>${full(x)}</td>${n("qty")}<td>${x.unit ?? "-"}</td>${n("price")}${n("amount")}</tr>`;
+  };
+  const table = `<table><tr><th></th><th>품목</th><th class="num">수량</th><th>단위</th><th class="num">단가</th>
+    <th class="num">금액</th></tr>${cells(r.a, "발주서", r.b)}${cells(r.b, "명세서", r.a)}</table>`;
+  if (completed) return `<div class="detail">${table}</div>`;
+  let acts;
+  if (editing === r.id) {
+    acts = `<button class="btn main" data-do="save">고치고 다시 비교</button><button class="btn" data-do="cancel">취소</button>`;
+  } else if (picking === r.id) {
+    const list = set[r.a ? "statement" : "order"].map((x, i) => [x, i]).filter(([, i]) =>
+      rows().some((q) => !(q.a && q.b) && q[r.a ? "s" : "o"] === i));
+    return `<div class="detail">${table}<p>${r.a ? "명세서" : "발주서"}에서 남은 품목 중 같은 것을 고르세요.</p>
+      <div class="acts">${list.map(([x, i]) => `<button class="btn" data-pick="${i}">${full(x)}</button>`).join("")}
+      <button class="btn far" data-do="cancel">취소</button></div></div>`;
+  } else if (r.kind === "candidate") {
+    acts = `<button class="btn main" data-do="link">같은 품목</button><button class="btn" data-do="reject">다른 품목</button>`;
+  } else {
+    acts = (r.notes.length ? `<button class="btn main" data-do="approve">이대로 승인<kbd>A</kbd></button>
+      <button class="btn" data-do="ask">거래처에 문의<kbd>Q</kbd></button>` : "")
+      + (r.b ? `<button class="btn" data-do="edit">값 고치기<kbd>E</kbd></button>` : "")
+      + (pair ? `<button class="btn far" data-do="reject">다른 품목임</button>`
+        : `<button class="btn far" data-do="pick">직접 연결</button>`);
+  }
+  const reason = r.notes.length && r.kind === "item" ? `<label class="reason">이유 (선택)<input id="why" value="${done[r.id]?.why ?? ""}"
+    placeholder="예: 단가 인상 합의함"></label>` : "";
+  return `<div class="detail">${table}${reason}<div class="acts">${acts}</div></div>`;
+}
+
+function sums() {
+  const off = sumOff(), names = ["공급가액", "세액", "합계"];
+  const need = off !== null && !done.sum;
+  return `<div class="group"><h2>서류 합계</h2><span>${off === null ? "품목 금액의 합과 맞습니다" : ""}</span></div>
+    <table class="sums"><tr><th></th>${names.map((n) => `<th class="num">${n}</th>`).join("")}</tr>
+    ${["발주서", "명세서"].map((who, d) => `<tr><td class="who-cell">${who}</td>${set.totals[d].map((v, i) =>
+      `<td class="num ${d && !i && off !== null ? "diff" : ""}">${won(v)}</td>`).join("")}</tr>`).join("")}</table>
+    ${off === null ? "" : `<p>명세서의 품목 금액을 더하면 <b>${won(off)}</b>인데 공급가액은 <b>${won(set.totals[1][0])}</b>입니다.
+      원본을 확인해 주세요.</p>${need && !completed ? `<div class="acts"><button class="btn main" data-do="sum">이대로 승인</button>
+      <button class="btn" data-do="ask-sum">거래처에 문의</button></div>` : `<p>${done.sum?.how ?? ""}</p>`}`}`;
+}
+
+function drawSource(r) {
+  $("tabs").innerHTML = [["both", "함께 보기"], ["0", "발주서"], ["1", "거래명세서"]]
+    .map(([v, t]) => `<button data-view="${v}" aria-pressed="${v === view}">${t}</button>`).join("");
+  const kinds = ["purchase_order", "delivery_statement"];
+  $("sheets").innerHTML = kinds.map((kind, d) => {
+    if (view !== "both" && view !== String(d)) return "";
+    const at = r ? (d ? r.s : r.o) : null, box = at === null || at === undefined ? null : set.boxes[d][at];
+    return `<div class="sheet"><h2>${d ? "거래명세서" : "발주서"}<span>${box ? `1쪽 ${at + 1}번째 품목` : r ? "해당 품목 없음" : ""}</span></h2>
+      <div class="scroll" tabindex="0" aria-label="${d ? "거래명세서" : "발주서"} 원본"><div class="page">
+      <img src="originals/${key}_${kind}.png" alt="">${box ? `<div class="mark" style="left:${box[0]}%;top:${box[1]}%;width:${box[2]}%;height:${box[3]}%"></div>` : ""}
+      </div></div></div>`;
+  }).join("");
+  document.querySelectorAll(".scroll").forEach((s) => {
+    const m = s.querySelector(".mark"), img = s.querySelector("img");
+    const go = () => { s.scrollTop = (m ? m.offsetTop : img.clientHeight * .24) - s.clientHeight / 2; };
+    img.complete ? go() : (img.onload = go);
+  });
+}
+
+function say(text) {
+  $("said").textContent = text;
+  clearTimeout(say.t); say.t = setTimeout(() => ($("said").textContent = ""), 2600);
+}
+function next() { open = rows().find((r) => r.todo)?.id ?? null; }
+function focusRow() { document.querySelector(`[data-row="${open}"]`)?.focus(); }
+
+function act(what) {
+  const r = rows().find((x) => x.id === open), why = $("why")?.value ?? "";
+  if (what === "excel") return say("시안에서는 파일을 받지 않습니다");
+  if (what === "complete") {
+    const left = rows().filter((x) => x.todo).length + (sumOff() !== null && !done.sum ? 1 : 0);
+    if (completed) return;
+    if (left) return say(`처리하지 않은 항목이 ${left}개 있습니다`);
+    completed = true; open = null; draw(); return say("확인을 마쳤습니다");
+  }
+  if (what === "sum" || what === "ask-sum") { done.sum = { how: what === "sum" ? "승인함" : "문의함" }; return draw(); }
+  if (!r || completed) return;
+  if (what === "cancel") editing = picking = null;
+  if ((what === "approve" || what === "ask") && r.notes.length && r.kind === "item") {
+    done[r.id] = { how: what === "approve" ? "승인함" : "문의함", why };
+    say(`${full(r.a ?? r.b)}: ${done[r.id].how}`); next();
+  }
+  if (what === "edit" && r.b && r.kind === "item") editing = r.id;
+  if (what === "pick") picking = r.id;
+  if (what === "save") {
+    const before = { ...r.b };
+    document.querySelectorAll("td input").forEach((i) => {
+      const v = Number(i.value.replaceAll(",", ""));
+      if (Number.isFinite(v) && v !== before[i.name]) { r.b.was = { [i.name]: before[i.name], ...r.b.was }; r.b[i.name] = v; }
+    });
+    editing = null; delete done[r.id]; delete done.sum; say("고친 값으로 다시 비교했습니다");
+  }
+  const drop = (list) => set[list] = set[list].filter(([o, s]) => !(o === r.o && s === r.s));
+  if (what === "link") { drop("candidates"); set.links.push([r.o, r.s]); say("같은 품목으로 연결했습니다"); next(); }
+  if (what === "reject") { drop("candidates"); drop("links"); say("다른 품목으로 나눴습니다"); next(); }
+  draw();
+  what === "edit" ? document.querySelector("td input")?.select() : focusRow();
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button, a"); if (!b) return;
+  if (b.tagName === "A") { e.preventDefault(); return say("시안에는 목록 화면이 없습니다"); }
+  const d = b.dataset;
+  if (d.set) load(d.set);
+  else if (d.view) { view = d.view; draw(); document.querySelector(`[data-view="${view}"]`).focus(); }
+  else if (d.row) { open = open === d.row ? null : d.row; editing = picking = null; draw(); document.querySelector(`[data-row="${d.row}"]`)?.focus(); }
+  else if (d.pick) {
+    const r = rows().find((x) => x.id === open);
+    set.links.push(r.a ? [r.o, Number(d.pick)] : [Number(d.pick), r.s]);
+    picking = null; say("두 품목을 연결했습니다"); next(); draw(); focusRow();
+  } else if (d.do) act(d.do);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.target.matches("input")) {
+    if (e.key === "Enter" && editing) { e.preventDefault(); act("save"); }
+    if (e.key === "Escape") act("cancel");
+    return;
+  }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  // 한글 입력 상태에서도 되도록 글자가 아니라 자판의 위치를 본다
+  const act_ = { KeyA: "approve", KeyQ: "ask", KeyE: "edit" }[e.code];
+  if (act_) { e.preventDefault(); return act(act_); }
+  if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !e.target.matches(".scroll")) {
+    e.preventDefault();
+    const list = [...document.querySelectorAll(".row")].map((b) => b.dataset.row);
+    const at = list.indexOf(open), to = at < 0 ? 0 : at + (e.key === "ArrowDown" ? 1 : -1);
+    if (list[to]) { open = list[to]; editing = picking = null; draw(); focusRow(); }
+  }
+});
+load("baseline");
+</script>
+</body>
+</html>

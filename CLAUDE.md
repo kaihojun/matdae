@@ -43,3 +43,13 @@ uv run ruff check --config pyproject.toml . ../samples ../evaluate
 uv run mypy app ../samples/generator ../evaluate
 uv run pytest
 ```
+
+화면은 `frontend/`에서 실행한다. 화면 테스트는 연습 모드로 고정한 별도 서버(3100번)와 별도 DB를 쓴다.
+
+```
+npm run lint
+npm run typecheck
+npm run e2e:up
+npm run e2e
+npm run e2e:down
+```

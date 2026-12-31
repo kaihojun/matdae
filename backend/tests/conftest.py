@@ -81,8 +81,16 @@ def engine() -> Iterator[Engine]:
 
 @pytest.fixture
 def clean_engine(engine: Engine) -> Iterator[Engine]:
-    """여러 세션이 실제로 커밋하는 API 테스트용. 끝나면 표를 비운다."""
+    """여러 세션이 실제로 커밋하는 API 테스트용. 앞뒤로 표를 비운다.
+
+    다른 테스트가 넣은 값을 되돌려도 번호는 되돌아가지 않으므로 시작할 때도 비운다.
+    """
+    _empty(engine)
     yield engine
+    _empty(engine)
+
+
+def _empty(engine: Engine) -> None:
     with engine.begin() as connection:
         connection.execute(text("TRUNCATE documents, reconciliations RESTART IDENTITY CASCADE"))
 

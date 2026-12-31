@@ -195,6 +195,10 @@ class HistoryOut(_Out):
 
 class DocumentSummary(_Out):
     id: int
+    doc_type: DocumentType
+    status: DocumentStatus
+    error: str | None
+    created_at: datetime
     original_name: str
     document_no: str | None
     order_no: str | None

@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* 색은 docs/design/reconciliation.html의 시안을 따른다 */
+@theme {
+  --font-sans: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --color-ink: #1c2430;
+  --color-sub: #5a6675;
+  --color-line: #d9dfe6;
+  --color-soft: #f1f4f7;
+  --color-brand: #1f5f5b;
+  --color-brand-dark: #174a47;
+  --color-brand-soft: #e3efed;
+  --color-warn: #8a4b00;
+  --color-warn-soft: #fdf0d9;
+  --color-warn-line: #e5b566;
+  --color-ok: #2c6a3f;
+}
+
+@layer base {
+  body {
+    @apply bg-soft text-ink text-[15px] leading-normal;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid #2f7fd0;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn,
+  .btn-main {
+    @apply inline-block rounded-md border border-[#b8c2cc] bg-white px-3.5 py-1.5 whitespace-nowrap;
+  }
+  .btn:hover {
+    @apply bg-soft;
+  }
+  .btn-main {
+    @apply border-brand bg-brand text-white;
+  }
+  .btn-main:hover {
+    @apply bg-brand-dark;
+  }
+  .btn:disabled,
+  .btn-main:disabled {
+    @apply border-[#d3dae1] bg-[#e6eaee] text-[#5f6b78];
+  }
+  .num {
+    @apply text-right whitespace-nowrap tabular-nums;
+  }
+  .field {
+    @apply block w-full rounded border border-[#93a1af] bg-white px-2 py-1 text-[15px] text-ink;
+  }
+  .page {
+    @apply mx-auto w-full max-w-[1280px] px-5 py-6;
+  }
+  .notice {
+    @apply rounded-md border border-warn-line bg-warn-soft px-4 py-3 text-warn;
+  }
+}

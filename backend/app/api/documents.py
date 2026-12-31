@@ -3,15 +3,18 @@
 import unicodedata
 from typing import Annotated
 
-from fastapi import APIRouter, BackgroundTasks, Form, HTTPException, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Form, HTTPException, Query, UploadFile
+from fastapi.responses import FileResponse
+from sqlalchemy import or_, select
 
 from app.api.deps import ExtractorDep, ReconcilerDep, SessionDep
-from app.api.schemas import DocumentCorrection, DocumentOut, LineCorrection
+from app.api.schemas import DocumentCorrection, DocumentOut, DocumentSummary, LineCorrection
 from app.core.schema import DocumentType
-from app.db.models import Document, DocumentStatus
+from app.db.models import Document, DocumentStatus, Reconciliation
 from app.services.extraction import restart
 from app.services.files import (
     MAX_FILE_BYTES,
+    STORED_EXTENSIONS,
     FileError,
     FileTooLarge,
     FileTypeError,
@@ -69,12 +72,52 @@ def upload(
     return DocumentOut.model_validate(document)
 
 
+@router.get("", summary="서류 목록")
+def read_all(
+    session: SessionDep,
+    unused: Annotated[bool, Query(description="아직 대조에 쓰지 않은 서류만")] = False,
+    limit: Annotated[int, Query(ge=1, le=200)] = 50,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -> list[DocumentSummary]:
+    """새로 올린 것부터 보여준다. 읽기에 실패한 서류도 나온다."""
+    query = select(Document).order_by(Document.id.desc()).limit(limit).offset(offset)
+    if unused:
+        used = select(Reconciliation.id).where(
+            or_(Reconciliation.order_id == Document.id, Reconciliation.statement_id == Document.id)
+        )
+        query = query.where(~used.exists())
+    return [DocumentSummary.model_validate(document) for document in session.scalars(query)]
+
+
 @router.get("/{document_id}", summary="서류 보기")
 def read(document_id: int, session: SessionDep) -> DocumentOut:
     document = session.get(Document, document_id)
     if document is None:
         raise HTTPException(404, "서류가 없습니다")
     return DocumentOut.model_validate(document)
+
+
+@router.get(
+    "/{document_id}/file",
+    summary="원본 파일 보기",
+    response_class=FileResponse,
+    responses={200: {"content": {kind: {} for kind in STORED_EXTENSIONS}}},
+)
+def read_file(document_id: int, extractor: ExtractorDep, session: SessionDep) -> FileResponse:
+    document = session.get(Document, document_id)
+    if document is None:
+        raise HTTPException(404, "서류가 없습니다")
+    path = extractor.upload_dir / document.stored_name
+    if not path.is_file():
+        raise HTTPException(404, "원본 파일이 없습니다")
+    return FileResponse(
+        path,
+        media_type=document.content_type,
+        filename=document.original_name,
+        content_disposition_type="inline",
+        # 브라우저가 내용을 보고 다른 형식으로 바꿔 열지 않게 한다
+        headers={"X-Content-Type-Options": "nosniff", "Cache-Control": "private, no-cache"},
+    )
 
 
 @router.post("/{document_id}/retry", status_code=202, summary="실패한 서류 다시 읽기")

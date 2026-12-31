@@ -45,6 +45,7 @@ AI 기반 발주서·거래명세서 자동 대조 시스템 (Matdae는 가칭)
 |---|---|---|
 | DB | PostgreSQL, SQLAlchemy 2, Alembic, psycopg | 서류, 대조 결과, 처리 기록을 남겨야 함 |
 | 파일 처리 | python-multipart, pypdf, openpyxl | 업로드, PDF 쪽수 확인, Excel 내보내기 |
+| 원본 보기 | pdfjs-dist | 화면에 PDF 원본을 그리고 품목 행의 위치를 찾음 |
 | 서버 실행과 API 테스트 | uvicorn, httpx | FastAPI를 실행하고 테스트하는 데 필요함 |
 | 문서 추출 | Claude API (`anthropic`), Gemini API (`google-genai`) | PDF의 표를 직접 읽고 구조화된 결과 반환 |
 | 테스트 | pytest, Playwright | 많은 입력 사례를 표로 관리, 전체 흐름 확인 |
@@ -222,7 +223,9 @@ AI가 읽은 원래 값은 덮어쓰지 않는다. 담당자가 고친 값은 �
 | 메서드 | 경로 | 기능 |
 |---|---|---|
 | POST | `/api/documents` | 서류 업로드 및 추출 시작 |
+| GET | `/api/documents` | 서류 목록 (읽기에 실패한 서류 포함) |
 | GET | `/api/documents/{id}` | 추출 결과와 상태 |
+| GET | `/api/documents/{id}/file` | 원본 파일 보기 |
 | POST | `/api/documents/{id}/retry` | 실패한 서류 다시 읽기 |
 | PATCH | `/api/documents/{id}` | 공급가액·세액·합계 수정 |
 | PATCH | `/api/document-lines/{id}` | 잘못 읽은 값 수정. 처리 기록도 남긴다 |
@@ -330,10 +333,10 @@ matdae/
 
 ### 6단계. 화면
 
-- [ ] 목록, 업로드, 대조 결과 화면
-- [ ] 승인, 수정 후 재대조, 문의 메일 초안
-- [ ] 불러오는 중, 비어 있음, 실패 상태
-- [ ] 업로드부터 완료까지 Playwright 테스트
+- [x] 목록, 업로드, 대조 결과 화면
+- [x] 승인, 수정 후 재대조, 문의 메일 초안
+- [x] 불러오는 중, 비어 있음, 실패 상태
+- [x] 업로드부터 완료까지 Playwright 테스트
 
 **완료 기준:** 기준 예시를 화면만으로 처음부터 끝까지 처리할 수 있다. 키보드만으로도 조작할 수 있다.
 

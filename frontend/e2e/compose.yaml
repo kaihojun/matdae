@@ -1,0 +1,13 @@
+# 화면 테스트용. ../../compose.yaml 위에 겹쳐 쓴다. 개발용과 다른 DB를 쓰고 실제 AI를 호출하지 않는다
+services:
+  db:
+    ports: !reset []
+  api:
+    ports: !reset []
+    environment:
+      AI_MODE: practice
+      ANTHROPIC_API_KEY: ""
+      GEMINI_API_KEY: ""
+  web:
+    ports: !override
+      - "127.0.0.1:3100:3000"

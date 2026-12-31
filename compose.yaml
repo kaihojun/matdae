@@ -1,4 +1,4 @@
-# 개발용 실행 환경. DB와 API 켜기: docker compose up -d --build --wait
+# 개발용 실행 환경. DB, API, 화면 켜기: docker compose up -d --build --wait
 name: matdae
 
 services:
@@ -45,6 +45,24 @@ services:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/api/health', timeout=2)"]
+      interval: 2s
+      timeout: 4s
+      retries: 30
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        API_URL: http://api:8000
+    environment:
+      TZ: Asia/Seoul
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
       interval: 2s
       timeout: 4s
       retries: 30

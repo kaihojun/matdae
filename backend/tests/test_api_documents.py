@@ -192,3 +192,41 @@ def test_live_mode_needs_claude_and_key(monkeypatch: pytest.MonkeyPatch) -> None
     monkeypatch.setenv("EXTRACTION_MODEL", "gemini-3.8-flash")
     with pytest.raises(ValueError, match="Claude"):
         create_client(AiMode.LIVE)
+
+
+def test_list_shows_unused_and_failed_documents(start: Start) -> None:
+    api = start()
+    assert api.get("/api/documents").json() == []
+    order = upload(api, ORDER.read_bytes()).json()["id"]
+    statement = upload(
+        api, (ORDER.parent / "delivery_statement.pdf").read_bytes(), doc_type="delivery_statement"
+    ).json()["id"]
+    failed = upload(api, pdf(1), "모르는 서류.pdf").json()["id"]
+
+    found = api.get("/api/documents").json()
+    assert [item["id"] for item in found] == [failed, statement, order]
+    assert found[0]["status"] == "FAILED" and found[0]["error"]
+    assert (found[2]["status"], found[2]["doc_type"]) == ("EXTRACTED", "purchase_order")
+    assert "stored_name" not in found[0]
+    assert [item["id"] for item in api.get("/api/documents?limit=1&offset=1").json()] == [statement]
+
+    body = {"order_id": order, "statement_id": statement}
+    assert api.post("/api/reconciliations", json=body).status_code == 202
+    assert [item["id"] for item in api.get("/api/documents?unused=true").json()] == [failed]
+    assert len(api.get("/api/documents").json()) == 3
+
+
+def test_original_file(start: Start, tmp_path: Path) -> None:
+    api = start()
+    created = upload(api, ORDER.read_bytes(), '발주서 "1".pdf').json()["id"]
+    response = api.get(f"/api/documents/{created}/file")
+    assert response.content == ORDER.read_bytes()
+    assert response.headers["content-type"] == PDF
+    assert response.headers["content-disposition"].startswith("inline;")
+    assert response.headers["x-content-type-options"] == "nosniff"
+    assert api.get("/api/documents/999/file").status_code == 404
+
+    for path in (tmp_path / "uploads").iterdir():
+        path.unlink()
+    missing = api.get(f"/api/documents/{created}/file")
+    assert (missing.status_code, missing.json()["detail"]) == (404, "원본 파일이 없습니다")
