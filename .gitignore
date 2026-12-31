@@ -21,5 +21,8 @@ node_modules/
 .DS_Store
 Thumbs.db
 
+# 올린 서류
+uploads/
+
 # 양식 미리보기 (언제든 다시 만들 수 있음)
 samples/preview/

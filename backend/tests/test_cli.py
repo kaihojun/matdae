@@ -9,7 +9,7 @@ from conftest import SAMPLES
 
 from app.cli import DEFAULT_MODEL, create_client, format_comparison, main
 from app.core.reconcile import reconcile
-from app.llm.base import LlmClient, LlmResponse, Usage
+from app.llm.base import PDF, LlmClient, LlmResponse, Usage
 from app.llm.claude import ClaudeClient
 from app.llm.gemini import GeminiClient
 
@@ -26,7 +26,7 @@ class FakeClient:
     def __init__(self, answer: dict[str, Any]) -> None:
         self.answer = answer
 
-    def generate(self, pdf: bytes) -> LlmResponse:
+    def generate(self, data: bytes, media_type: str = PDF) -> LlmResponse:
         return LlmResponse(json.dumps(self.answer), True, Usage(1000, 2000), {"id": "fake"})
 
 

@@ -2,12 +2,15 @@
 
 import base64
 from decimal import Decimal
+from typing import Literal
 
 import anthropic
+from anthropic.types import DocumentBlockParam, ImageBlockParam
 
 from app.core.schema import RawDocument
 from app.llm.base import (
     MAX_OUTPUT_TOKENS,
+    PDF,
     TRANSIENT_STATUS,
     FatalLlmError,
     LlmResponse,
@@ -22,6 +25,28 @@ TIMEOUT_SECONDS = 120.0
 
 # https://platform.claude.com/docs/en/about-claude/pricing (2026-12-30 확인, 입력 10만 토큰 이하)
 PRICES = {DEFAULT_MODEL: Price(input=Decimal("0.10"), output=Decimal("0.50"))}
+
+
+IMAGE_TYPES: dict[str, Literal["image/jpeg", "image/png"]] = {
+    "image/jpeg": "image/jpeg",
+    "image/png": "image/png",
+}
+
+
+def _file_block(data: bytes, media_type: str) -> DocumentBlockParam | ImageBlockParam:
+    encoded = base64.b64encode(data).decode("ascii")
+    if media_type == PDF:
+        return {
+            "type": "document",
+            "source": {"type": "base64", "media_type": "application/pdf", "data": encoded},
+        }
+    image_type = IMAGE_TYPES.get(media_type)
+    if image_type is None:
+        raise FatalLlmError(f"읽을 수 없는 파일 형식입니다: {media_type}")
+    return {
+        "type": "image",
+        "source": {"type": "base64", "media_type": image_type, "data": encoded},
+    }
 
 
 class ClaudeClient:
@@ -42,7 +67,8 @@ class ClaudeClient:
     def model(self) -> str:
         return self._model
 
-    def generate(self, pdf: bytes) -> LlmResponse:
+    def generate(self, data: bytes, media_type: str = PDF) -> LlmResponse:
+        file = _file_block(data, media_type)
         try:
             message = self._client.messages.create(
                 model=self._model,
@@ -52,14 +78,7 @@ class ClaudeClient:
                     {
                         "role": "user",
                         "content": [
-                            {
-                                "type": "document",
-                                "source": {
-                                    "type": "base64",
-                                    "media_type": "application/pdf",
-                                    "data": base64.b64encode(pdf).decode("ascii"),
-                                },
-                            },
+                            file,
                             {"type": "text", "text": USER_PROMPT},
                         ],
                     }

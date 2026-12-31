@@ -1,0 +1,88 @@
+"""서류 업로드, 조회, 다시 읽기."""
+
+import unicodedata
+from typing import Annotated
+
+from fastapi import APIRouter, BackgroundTasks, Form, HTTPException, UploadFile
+
+from app.api.deps import ExtractorDep, SessionDep
+from app.api.schemas import DocumentOut
+from app.core.schema import DocumentType
+from app.db.models import Document, DocumentStatus
+from app.services.extraction import restart
+from app.services.files import (
+    MAX_FILE_BYTES,
+    FileError,
+    FileTooLarge,
+    FileTypeError,
+    check_file,
+    save_file,
+)
+
+router = APIRouter(prefix="/api/documents", tags=["서류"])
+MAX_NAME = 200
+
+
+def _clean_name(name: str) -> str:
+    """보여주기만 할 이름. 경로와 제어 문자를 뺀다."""
+    last = unicodedata.normalize("NFC", name).replace("\\", "/").rsplit("/", 1)[-1]
+    return "".join(letter for letter in last if letter.isprintable())[-MAX_NAME:]
+
+
+@router.post("", status_code=202, summary="서류 올리기")
+def upload(
+    doc_type: Annotated[DocumentType, Form()],
+    file: UploadFile,
+    tasks: BackgroundTasks,
+    extractor: ExtractorDep,
+    session: SessionDep,
+) -> DocumentOut:
+    """파일을 검사해 저장하고 읽기를 시작한다. 결과는 조회로 확인한다."""
+    name = _clean_name(file.filename or "")
+    data = file.file.read(MAX_FILE_BYTES + 1)
+    try:
+        media_type = check_file(name, data)
+    except FileTooLarge as error:
+        raise HTTPException(413, str(error)) from error
+    except FileTypeError as error:
+        raise HTTPException(415, str(error)) from error
+    except FileError as error:
+        raise HTTPException(422, str(error)) from error
+
+    stored = save_file(extractor.upload_dir, data, media_type)
+    try:
+        document = Document(
+            doc_type=doc_type,
+            status=DocumentStatus.PROCESSING,
+            original_name=name,
+            stored_name=stored,
+            content_type=media_type,
+        )
+        session.add(document)
+        session.commit()
+    except Exception:
+        (extractor.upload_dir / stored).unlink(missing_ok=True)
+        raise
+    tasks.add_task(extractor.run, document.id)
+    return DocumentOut.model_validate(document)
+
+
+@router.get("/{document_id}", summary="서류 보기")
+def read(document_id: int, session: SessionDep) -> DocumentOut:
+    document = session.get(Document, document_id)
+    if document is None:
+        raise HTTPException(404, "서류가 없습니다")
+    return DocumentOut.model_validate(document)
+
+
+@router.post("/{document_id}/retry", status_code=202, summary="실패한 서류 다시 읽기")
+def retry(
+    document_id: int, tasks: BackgroundTasks, extractor: ExtractorDep, session: SessionDep
+) -> DocumentOut:
+    if session.get(Document, document_id) is None:
+        raise HTTPException(404, "서류가 없습니다")
+    if not restart(session, document_id):
+        raise HTTPException(409, "실패한 서류만 다시 읽을 수 있습니다")
+    session.commit()
+    tasks.add_task(extractor.run, document_id)
+    return read(document_id, session)

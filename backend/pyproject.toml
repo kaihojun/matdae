@@ -6,10 +6,14 @@ requires-python = ">=3.13,<3.14"
 dependencies = [
     "alembic>=1.20.1",
     "anthropic>=2.25.0",
+    "fastapi>=0.170.8",
     "google-genai>=3.12.0",
     "psycopg[binary]>=3.3.11",
     "pydantic>=2.14.4",
+    "pypdf>=7.4.2",
+    "python-multipart>=0.0.37",
     "sqlalchemy>=2.1.10",
+    "uvicorn>=0.58.0",
 ]
 
 [tool.uv]
@@ -34,6 +38,7 @@ pythonpath = [".", "../samples/generator", "../evaluate"]
 
 [dependency-groups]
 dev = [
+    "httpx>=0.29.0",
     "mypy>=2.5.0",
     "pytest>=9.2.0",
     "ruff>=0.17.8",

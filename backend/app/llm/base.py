@@ -11,6 +11,7 @@ from pydantic import ValidationError
 from app.core.parsing import NumberFormatError
 from app.core.schema import ExtractedDocument, RawDocument, to_extracted
 
+PDF = "application/pdf"
 MAX_ATTEMPTS = 3
 MAX_FORMAT_RETRIES = 1
 RETRY_DELAYS = (2.0, 8.0)
@@ -63,7 +64,7 @@ class LlmClient(Protocol):
     @property
     def model(self) -> str: ...
 
-    def generate(self, pdf: bytes) -> LlmResponse:
+    def generate(self, data: bytes, media_type: str = PDF) -> LlmResponse:
         """한 번만 호출한다. 실패하면 TransientLlmError나 FatalLlmError를 낸다."""
         ...
 
@@ -107,7 +108,10 @@ def _describe(error: ValueError) -> str:
 
 
 def extract(
-    client: LlmClient, pdf: bytes, sleep: Callable[[float], None] = time.sleep
+    client: LlmClient,
+    data: bytes,
+    media_type: str = PDF,
+    sleep: Callable[[float], None] = time.sleep,
 ) -> ExtractionResult:
     """일시적인 오류는 모두 합쳐 3회까지, 형식 오류는 1회만 다시 시도한다."""
     attempts: list[Attempt] = []
@@ -116,7 +120,7 @@ def extract(
         started = time.perf_counter()
         response: LlmResponse | None = None
         try:
-            response = client.generate(pdf)
+            response = client.generate(data, media_type)
             document = parse_response(response)
         except TransientLlmError as error:
             message, retry = str(error), True

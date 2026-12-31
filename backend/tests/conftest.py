@@ -28,6 +28,8 @@ def no_real_api(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
         "GEMINI_API_KEY",
         "GOOGLE_API_KEY",
         "EXTRACTION_MODEL",
+        "AI_MODE",
+        "UPLOAD_DIR",
     ):
         monkeypatch.delenv(name, raising=False)
     yield
@@ -75,6 +77,14 @@ def engine() -> Iterator[Engine]:
         migrate(connection, "head")
     yield test_engine
     test_engine.dispose()
+
+
+@pytest.fixture
+def clean_engine(engine: Engine) -> Iterator[Engine]:
+    """여러 세션이 실제로 커밋하는 API 테스트용. 끝나면 표를 비운다."""
+    yield engine
+    with engine.begin() as connection:
+        connection.execute(text("TRUNCATE documents, reconciliations RESTART IDENTITY CASCADE"))
 
 
 @pytest.fixture

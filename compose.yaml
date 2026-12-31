@@ -1,4 +1,4 @@
-# 개발용 실행 환경. DB 켜기: docker compose up -d --wait
+# 개발용 실행 환경. DB와 API 켜기: docker compose up -d --build --wait
 name: matdae
 
 services:
@@ -21,5 +21,33 @@ services:
       timeout: 3s
       retries: 30
 
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://matdae:matdae@db:5432/matdae
+      UPLOAD_DIR: /data/uploads
+      # .env에서 읽는다. 정하지 않으면 비용이 없는 연습 모드로 켠다
+      AI_MODE: ${AI_MODE:-practice}
+      EXTRACTION_MODEL: ${EXTRACTION_MODEL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      TZ: Asia/Seoul
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - uploads:/data/uploads
+      # 연습 모드가 찾아볼 샘플과 저장된 응답
+      - ./samples:/matdae/samples:ro
+      - ./evaluate/responses:/matdae/evaluate/responses:ro
+      - ./backend/tests/fixtures:/matdae/backend/tests/fixtures:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/api/health', timeout=2)"]
+      interval: 2s
+      timeout: 4s
+      retries: 30
+
 volumes:
   db:
+  uploads:

@@ -12,7 +12,7 @@ import run
 from conftest import SAMPLES
 
 from app.cli import DEFAULT_MODEL
-from app.llm.base import FatalLlmError, LlmClient, LlmResponse, Usage
+from app.llm.base import PDF, FatalLlmError, LlmClient, LlmResponse, Usage
 from app.llm.prompts import PROMPT_VERSION
 
 DEV = SAMPLES.parent / "dev"
@@ -30,7 +30,7 @@ class FakeClient:
     def __init__(self, answers: Sequence[dict[str, Any] | None]) -> None:
         self.answers = list(answers)
 
-    def generate(self, pdf: bytes) -> LlmResponse:
+    def generate(self, data: bytes, media_type: str = PDF) -> LlmResponse:
         answer = self.answers.pop(0)
         if answer is None:
             raise FatalLlmError("가짜 오류")

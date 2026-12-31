@@ -14,6 +14,7 @@ from google.genai.interactions import Interaction
 from app.core.schema import RawDocument
 from app.llm.base import (
     MAX_OUTPUT_TOKENS,
+    PDF,
     TRANSIENT_STATUS,
     FatalLlmError,
     LlmResponse,
@@ -54,7 +55,9 @@ class GeminiClient:
     def model(self) -> str:
         return self._model
 
-    def generate(self, pdf: bytes) -> LlmResponse:
+    def generate(self, data: bytes, media_type: str = PDF) -> LlmResponse:
+        if media_type != PDF:
+            raise FatalLlmError("Gemini로는 PDF만 읽습니다")
         try:
             interaction = self._client.interactions.create(
                 model=self._model,
@@ -62,7 +65,7 @@ class GeminiClient:
                 input=[
                     {
                         "type": "document",
-                        "data": base64.b64encode(pdf).decode("ascii"),
+                        "data": base64.b64encode(data).decode("ascii"),
                         "mime_type": "application/pdf",
                     },
                     {"type": "text", "text": USER_PROMPT},

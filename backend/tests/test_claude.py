@@ -45,6 +45,21 @@ def test_request_and_response(server: FakeServer) -> None:
     assert (response.usage.input_tokens, response.usage.output_tokens) == (10, 12)
 
 
+@pytest.mark.parametrize("media_type", ["image/jpeg", "image/png"])
+def test_photo_is_sent_as_image(server: FakeServer, media_type: str) -> None:
+    client(server).generate(b"photo", media_type)
+    [file, prompt] = server.requests[0]["messages"][0]["content"]
+    assert (file["type"], file["source"]["media_type"]) == ("image", media_type)
+    assert base64.b64decode(file["source"]["data"]) == b"photo"
+    assert prompt["type"] == "text"
+
+
+def test_unknown_file_is_not_sent(server: FakeServer) -> None:
+    with pytest.raises(FatalLlmError, match="형식"):
+        client(server).generate(b"GIF89a", "image/gif")
+    assert server.requests == []
+
+
 @pytest.mark.parametrize("reason", ["max_tokens", "refusal"])
 def test_unfinished_response(server: FakeServer, reason: str) -> None:
     server.reply["stop_reason"] = reason

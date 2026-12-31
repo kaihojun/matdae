@@ -6,6 +6,7 @@ from typing import Any
 import pytest
 
 from app.llm.base import (
+    PDF,
     ExtractionError,
     ExtractionResult,
     FatalLlmError,
@@ -27,7 +28,7 @@ class FakeClient:
         self.outcomes = list(outcomes)
         self.calls = 0
 
-    def generate(self, pdf: bytes) -> LlmResponse:
+    def generate(self, data: bytes, media_type: str = PDF) -> LlmResponse:
         self.calls += 1
         outcome = self.outcomes.pop(0)
         if isinstance(outcome, Exception):
