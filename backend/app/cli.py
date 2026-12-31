@@ -15,9 +15,9 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+from app.core.names import CHECK_NAMES, FIELD_NAMES, RESULT_NAMES
 from app.core.reconcile import LineResult, Reconciliation, ResultCode, reconcile
 from app.core.schema import DocumentType, ExtractedDocument, RawDocument, to_extracted
-from app.core.validation import Check
 from app.llm import claude, gemini
 from app.llm.base import (
     MAX_ATTEMPTS,
@@ -165,24 +165,6 @@ def _save(folder: Path, pdf: Path, model: str, raw: dict[str, Any]) -> None:
     text = json.dumps(content, ensure_ascii=False, indent=2)
     path.write_text(text + "\n", encoding="utf-8", newline="\n")
     print(f"  응답 저장: {path}")
-
-
-RESULT_NAMES = {
-    ResultCode.MATCH: "일치",
-    ResultCode.QTY_DIFF: "수량 다름",
-    ResultCode.PRICE_DIFF: "단가 다름",
-    ResultCode.MISSING: "명세서에 없음",
-    ResultCode.EXTRA: "발주하지 않은 품목",
-    ResultCode.UNIT_CHECK: "단위가 달라 확인 필요",
-    ResultCode.AMOUNT_ERROR: "계산이 맞지 않음, 원본 확인",
-}
-CHECK_NAMES = {
-    Check.LINE_AMOUNT: "수량×단가",
-    Check.SUPPLY_SUM: "품목 금액의 합",
-    Check.TOTAL: "공급가액+세액",
-    Check.TAX: "공급가액의 10%",
-}
-FIELD_NAMES = {"quantity": "수량", "unit_price": "단가", "item_name": "품목명"}
 
 
 def _number(value: Decimal | None) -> str:

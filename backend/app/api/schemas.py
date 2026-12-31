@@ -175,6 +175,24 @@ class ResultOut(_Out):
     reviews: list[ReviewOut]
 
 
+class ChangeOut(_Out):
+    field: str
+    before: str | None
+    after: str | None
+
+
+class HistoryOut(_Out):
+    """담당자가 한 번 처리한 기록. 고친 값은 changes에 있다."""
+
+    created_at: datetime
+    action: ReviewAction
+    reason: str | None
+    order_line: LineOut | None
+    statement_line: LineOut | None
+    document_id: int | None
+    changes: list[ChangeOut]
+
+
 class DocumentSummary(_Out):
     id: int
     original_name: str

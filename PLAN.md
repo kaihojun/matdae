@@ -233,6 +233,7 @@ AI가 읽은 원래 값은 덮어쓰지 않는다. 담당자가 고친 값은 �
 | POST | `/api/reconciliation-lines/{id}/reviews` | 승인·문의 처리, 후보를 연결하거나 다른 품목으로 처리 |
 | POST | `/api/reconciliations/{id}/links` | 자동으로 잇지 못한 두 행을 직접 연결 |
 | POST | `/api/reconciliations/{id}/complete` | 확인 완료 |
+| GET | `/api/reconciliations/{id}/history` | 처리 기록 |
 | GET | `/api/reconciliations/{id}/export` | Excel 다운로드 |
 
 ## 9. 화면
@@ -319,9 +320,9 @@ matdae/
 ### 5단계. 백엔드
 
 - [x] PostgreSQL, 모델, 마이그레이션, Docker Compose
-- [ ] 8장의 API
+- [x] 8장의 API
 - [x] 업로드 검사, 처리 상태, 실패 후 재시도
-- [ ] 처리 기록과 Excel 내보내기
+- [x] 처리 기록과 Excel 내보내기
 
 **완료 기준:** API만으로 업로드부터 확인 완료까지 진행된다. 처리하지 않은 항목이 있으면 완료 요청이 거절된다.
 

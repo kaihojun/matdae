@@ -1,14 +1,17 @@
-"""대조 만들기, 결과 보기, 담당자의 처리, 완료."""
+"""대조 만들기, 결과 보기, 담당자의 처리, 완료, 기록과 내보내기."""
 
 from typing import Annotated
+from urllib.parse import quote
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException, Query
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Response
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from app.api.deps import ReconcilerDep, SessionDep
 from app.api.schemas import (
+    ChangeOut,
     DocumentSummary,
+    HistoryOut,
     LineOut,
     LinkIn,
     ReconciliationIn,
@@ -20,6 +23,9 @@ from app.api.schemas import (
 )
 from app.db.models import LineKind, Reconciliation, ReconciliationLine
 from app.services import reconciliation as service
+from app.services.errors import ConflictError
+from app.services.export import STATUS_NAMES, export, file_name
+from app.services.history import read_history
 
 router = APIRouter(prefix="/api/reconciliations", tags=["대조"])
 lines = APIRouter(prefix="/api/reconciliation-lines", tags=["대조"])
@@ -34,6 +40,7 @@ LOAD = (
     ),
 )
 KINDS = list(LineKind)
+XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
 
 def _summary(found: Reconciliation) -> ReconciliationSummary:
@@ -82,13 +89,18 @@ def _place(line: ReconciliationLine) -> tuple[int, bool, int, int]:
     )
 
 
-def _view(session: Session, reconciliation_id: int) -> ReconciliationOut:
+def _load(session: Session, reconciliation_id: int) -> Reconciliation:
     session.expire_all()
     found = session.scalar(
         select(Reconciliation).where(Reconciliation.id == reconciliation_id).options(*LOAD)
     )
     if found is None:
         raise HTTPException(404, "대조가 없습니다")
+    return found
+
+
+def _view(session: Session, reconciliation_id: int) -> ReconciliationOut:
+    found = _load(session, reconciliation_id)
     return ReconciliationOut(
         **dict(_summary(found)),
         rules_version=found.rules_version,
@@ -128,6 +140,42 @@ def read_all(
 @router.get("/{reconciliation_id}", summary="대조 결과")
 def read(reconciliation_id: int, session: SessionDep) -> ReconciliationOut:
     return _view(session, reconciliation_id)
+
+
+@router.get("/{reconciliation_id}/history", summary="처리 기록")
+def history(reconciliation_id: int, session: SessionDep) -> list[HistoryOut]:
+    """담당자가 무엇을 어떻게 처리했는지 시간순으로 보여준다."""
+    return [
+        HistoryOut(
+            created_at=entry.created_at,
+            action=entry.action,
+            reason=entry.reason,
+            order_line=LineOut.model_validate(entry.order_line) if entry.order_line else None,
+            statement_line=(
+                LineOut.model_validate(entry.statement_line) if entry.statement_line else None
+            ),
+            document_id=entry.document.id if entry.document else None,
+            changes=[ChangeOut.model_validate(change) for change in entry.changes],
+        )
+        for entry in read_history(session, _load(session, reconciliation_id))
+    ]
+
+
+@router.get(
+    "/{reconciliation_id}/export",
+    summary="Excel 내려받기",
+    response_class=Response,
+    responses={200: {"content": {XLSX: {"schema": {"type": "string", "format": "binary"}}}}},
+)
+def download(reconciliation_id: int, session: SessionDep) -> Response:
+    """대조 결과, 읽은 값과 고친 값, 처리 기록을 시트로 나눠 담는다. 완료 전에도 받을 수 있다."""
+    found = _load(session, reconciliation_id)
+    if found.status not in STATUS_NAMES:
+        raise ConflictError(f"비교를 마친 대조만 내려받을 수 있습니다 ({found.status})")
+    content = export(found, sorted(found.lines, key=_place), read_history(session, found))
+    name = quote(file_name(found))
+    disposition = f"attachment; filename=\"matdae_{found.id}.xlsx\"; filename*=UTF-8''{name}"
+    return Response(content, media_type=XLSX, headers={"Content-Disposition": disposition})
 
 
 @router.post("/{reconciliation_id}/retry", status_code=202, summary="다시 비교하기")
