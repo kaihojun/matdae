@@ -3,7 +3,7 @@
 from typing import Annotated
 from urllib.parse import quote
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Response
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Response
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
@@ -21,7 +21,8 @@ from app.api.schemas import (
     ReviewIn,
     ReviewOut,
 )
-from app.db.models import LineKind, Reconciliation, ReconciliationLine
+from app.api.visitors import OwnerDep, check_reconciliation, check_result_line
+from app.db.models import Document, LineKind, Reconciliation, ReconciliationLine
 from app.services import reconciliation as service
 from app.services.errors import ConflictError
 from app.services.export import STATUS_NAMES, export, file_name
@@ -41,6 +42,7 @@ LOAD = (
 )
 KINDS = list(LineKind)
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+MINE = [Depends(check_reconciliation)]
 
 
 def _summary(found: Reconciliation) -> ReconciliationSummary:
@@ -110,10 +112,14 @@ def _view(session: Session, reconciliation_id: int) -> ReconciliationOut:
 
 @router.post("", status_code=202, summary="두 서류 대조하기")
 def create(
-    body: ReconciliationIn, tasks: BackgroundTasks, reconciler: ReconcilerDep, session: SessionDep
+    body: ReconciliationIn,
+    tasks: BackgroundTasks,
+    reconciler: ReconcilerDep,
+    owner: OwnerDep,
+    session: SessionDep,
 ) -> ReconciliationOut:
     """statement_id를 빼면 거래명세서를 기다린다. 나중에 같은 발주서로 다시 보내면 이어진다."""
-    found = service.create(session, body.order_id, body.statement_id)
+    found = service.create(session, owner, body.order_id, body.statement_id)
     session.commit()
     if found.statement_id is not None:
         tasks.add_task(reconciler.run, found.id)
@@ -122,13 +128,16 @@ def create(
 
 @router.get("", summary="대조 목록")
 def read_all(
+    owner: OwnerDep,
     session: SessionDep,
     limit: Annotated[int, Query(ge=1, le=200)] = 50,
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> list[ReconciliationSummary]:
-    """새로 만든 것부터 보여준다."""
+    """내 대조를 새로 만든 것부터 보여준다."""
     found = session.scalars(
         select(Reconciliation)
+        .join(Reconciliation.order)
+        .where(Document.owner == owner)
         .options(*LOAD)
         .order_by(Reconciliation.id.desc())
         .limit(limit)
@@ -137,12 +146,12 @@ def read_all(
     return [_summary(item) for item in found]
 
 
-@router.get("/{reconciliation_id}", summary="대조 결과")
+@router.get("/{reconciliation_id}", dependencies=MINE, summary="대조 결과")
 def read(reconciliation_id: int, session: SessionDep) -> ReconciliationOut:
     return _view(session, reconciliation_id)
 
 
-@router.get("/{reconciliation_id}/history", summary="처리 기록")
+@router.get("/{reconciliation_id}/history", dependencies=MINE, summary="처리 기록")
 def history(reconciliation_id: int, session: SessionDep) -> list[HistoryOut]:
     """담당자가 무엇을 어떻게 처리했는지 시간순으로 보여준다."""
     return [
@@ -163,6 +172,7 @@ def history(reconciliation_id: int, session: SessionDep) -> list[HistoryOut]:
 
 @router.get(
     "/{reconciliation_id}/export",
+    dependencies=MINE,
     summary="Excel 내려받기",
     response_class=Response,
     responses={200: {"content": {XLSX: {"schema": {"type": "string", "format": "binary"}}}}},
@@ -178,7 +188,9 @@ def download(reconciliation_id: int, session: SessionDep) -> Response:
     return Response(content, media_type=XLSX, headers={"Content-Disposition": disposition})
 
 
-@router.post("/{reconciliation_id}/retry", status_code=202, summary="다시 비교하기")
+@router.post(
+    "/{reconciliation_id}/retry", dependencies=MINE, status_code=202, summary="다시 비교하기"
+)
 def retry(
     reconciliation_id: int, tasks: BackgroundTasks, reconciler: ReconcilerDep, session: SessionDep
 ) -> ReconciliationOut:
@@ -189,7 +201,7 @@ def retry(
     return _view(session, reconciliation_id)
 
 
-@router.post("/{reconciliation_id}/links", summary="두 품목 직접 연결하기")
+@router.post("/{reconciliation_id}/links", dependencies=MINE, summary="두 품목 직접 연결하기")
 def link(
     reconciliation_id: int, body: LinkIn, reconciler: ReconcilerDep, session: SessionDep
 ) -> ReconciliationOut:
@@ -206,7 +218,7 @@ def link(
     return _view(session, reconciliation_id)
 
 
-@router.post("/{reconciliation_id}/complete", summary="확인 완료")
+@router.post("/{reconciliation_id}/complete", dependencies=MINE, summary="확인 완료")
 def complete(reconciliation_id: int, session: SessionDep) -> ReconciliationOut:
     """처리하지 않은 항목이 있으면 거절하고 그 항목을 알려준다."""
     service.complete(session, reconciliation_id)
@@ -214,7 +226,9 @@ def complete(reconciliation_id: int, session: SessionDep) -> ReconciliationOut:
     return _view(session, reconciliation_id)
 
 
-@lines.post("/{line_id}/reviews", summary="항목 처리하기")
+@lines.post(
+    "/{line_id}/reviews", dependencies=[Depends(check_result_line)], summary="항목 처리하기"
+)
 def review(
     line_id: int, body: ReviewIn, reconciler: ReconcilerDep, session: SessionDep
 ) -> ReconciliationOut:

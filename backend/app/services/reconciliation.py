@@ -66,10 +66,10 @@ class Reconciler:
 # 만들기와 상태
 
 
-def create(session: Session, order_id: int, statement_id: int | None) -> Reconciliation:
-    """대조를 만든다. 거래명세서를 기다리던 대조가 있으면 거기에 이어 붙인다."""
+def create(session: Session, owner: str, order_id: int, statement_id: int | None) -> Reconciliation:
+    """owner가 올린 서류로 대조를 만든다. 거래명세서를 기다리던 대조가 있으면 거기에 이어 붙인다."""
     # 같은 발주서로 동시에 만들지 않도록 발주서를 잠근다
-    order = _ready_document(session, order_id, DocumentType.PURCHASE_ORDER, lock=True)
+    order = _ready_document(session, owner, order_id, DocumentType.PURCHASE_ORDER, lock=True)
     waiting = session.scalar(
         select(Reconciliation).where(
             Reconciliation.order_id == order.id, Reconciliation.statement_id.is_(None)
@@ -80,7 +80,7 @@ def create(session: Session, order_id: int, statement_id: int | None) -> Reconci
             raise ConflictError(f"이미 거래명세서를 기다리고 있습니다 (대조 {waiting.id})")
         found = Reconciliation(order_id=order.id, status=ReconciliationStatus.WAITING)
     else:
-        statement = _ready_document(session, statement_id, DocumentType.DELIVERY_STATEMENT)
+        statement = _ready_document(session, owner, statement_id, DocumentType.DELIVERY_STATEMENT)
         same = session.scalar(
             select(Reconciliation).where(
                 Reconciliation.order_id == order.id, Reconciliation.statement_id == statement.id
@@ -137,10 +137,10 @@ def needs_action(line: ReconciliationLine) -> bool:
 
 
 def _ready_document(
-    session: Session, document_id: int, doc_type: DocumentType, lock: bool = False
+    session: Session, owner: str, document_id: int, doc_type: DocumentType, lock: bool = False
 ) -> Document:
     document = session.get(Document, document_id, with_for_update=lock)
-    if document is None:
+    if document is None or document.owner != owner:
         raise NotFoundError(f"서류가 없습니다: {document_id}")
     if document.doc_type is not doc_type:
         raise ConflictError(f"서류의 종류가 맞지 않습니다: {document_id}")

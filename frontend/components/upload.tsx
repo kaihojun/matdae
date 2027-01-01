@@ -5,6 +5,7 @@ import { useState } from "react";
 import {
   type DocType,
   type DocumentDetail,
+  enter,
   errorText,
   send,
   sizeProblem,
@@ -63,6 +64,14 @@ export function Upload({
 
   async function read() {
     setBusy(true);
+    setErrors((old) => ({ ...old, all: null }));
+    try {
+      await enter();
+    } catch (error) {
+      setErrors((old) => ({ ...old, all: errorText(error) }));
+      setBusy(false);
+      return;
+    }
     const next = { ...ids };
     await Promise.all(
       chosen.map(async (slot) => {
@@ -114,6 +123,9 @@ export function Upload({
         <a href={SAMPLES} target="_blank" rel="noreferrer" className="underline">
           샘플 서류 받기
         </a>
+        <br />
+        올린 서류는 이 브라우저에서만 보입니다. 쿠키를 지우거나 30일 동안 새로 올리지 않으면 다시 볼 수
+        없습니다.
       </p>
       {health.data?.ai_mode === "practice" && (
         <p className="notice mb-4">

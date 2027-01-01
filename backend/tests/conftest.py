@@ -15,6 +15,8 @@ from app.config import database_url
 
 TEST_DATABASE = "matdae_test"
 
+VISITOR = {"matdae_visitor": "A" * 43}
+"""서버를 다시 켜도 같은 사람이 되도록 정해 둔 방문자 쿠키."""
 SAMPLES = Path(__file__).resolve().parents[2] / "samples" / "check"
 
 
@@ -35,6 +37,7 @@ def no_real_api(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
         "DAILY_AI_USD",
         "DAILY_MEANINGS",
         "VISITOR_HEADER",
+        "COOKIE_SECURE",
     ):
         monkeypatch.delenv(name, raising=False)
     yield

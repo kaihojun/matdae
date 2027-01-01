@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from conftest import VISITOR
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, func, select, update
 from sqlalchemy.orm import Session, sessionmaker
@@ -162,7 +163,7 @@ def start(clean_engine: Engine, tmp_path: Path) -> Iterator[Start]:
         client.model = DEFAULT_MODEL
         url = clean_engine.url.render_as_string(hide_password=False)
         settings = Settings(url, tmp_path / "uploads", AiMode.LIVE, limits, header)
-        api = TestClient(create_app(settings, client, Meaning(None)))
+        api = TestClient(create_app(settings, client, Meaning(None)), cookies=VISITOR)
         api.__enter__()
         opened.append(api)
         return api

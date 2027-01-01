@@ -40,6 +40,8 @@ class Settings:
     """없으면 세지 않는다. 연습 모드는 비용이 없어 세지 않는다."""
     visitor_header: str | None = None
     """방문자의 주소가 적힌 헤더. 바깥의 값을 덮어쓰는 서버 뒤에서만 정한다."""
+    cookie_secure: bool = False
+    """방문자 쿠키를 HTTPS에서만 쓴다. 공개 서버에서는 반드시 켠다."""
 
 
 def database_url() -> str:
@@ -73,6 +75,13 @@ def load_limits() -> Limits:
     )
 
 
+def _flag(name: str) -> bool:
+    value = os.environ.get(name) or "false"
+    if value not in ("true", "false"):
+        raise ValueError(f"{name}는 true나 false여야 합니다: {value}")
+    return value == "true"
+
+
 def load_settings() -> Settings:
     """실수로 비용이 들지 않도록 AI_MODE를 정하지 않으면 연습 모드로 켠다."""
     mode = os.environ.get("AI_MODE") or AiMode.PRACTICE
@@ -84,4 +93,5 @@ def load_settings() -> Settings:
         ai_mode=AiMode(mode),
         limits=load_limits() if mode == AiMode.LIVE else None,
         visitor_header=os.environ.get("VISITOR_HEADER") or None,
+        cookie_secure=_flag("COOKIE_SECURE"),
     )

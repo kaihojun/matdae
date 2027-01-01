@@ -37,6 +37,8 @@ services:
       DAILY_AI_USD: ${DAILY_AI_USD:-}
       DAILY_MEANINGS: ${DAILY_MEANINGS:-}
       VISITOR_HEADER: ${VISITOR_HEADER:-}
+      # 공개 서버(HTTPS)에서는 true로 켠다
+      COOKIE_SECURE: ${COOKIE_SECURE:-}
       TZ: Asia/Seoul
     ports:
       - "127.0.0.1:8000:8000"

@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from conftest import SAMPLES
+from conftest import SAMPLES, VISITOR
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, func, select, text
 from sqlalchemy.orm import Session
@@ -51,7 +51,7 @@ def start(clean_engine: Engine, tmp_path: Path) -> Iterator[Start]:
     def run(client: LlmClient | None = None) -> TestClient:
         url = clean_engine.url.render_as_string(hide_password=False)
         settings = Settings(url, tmp_path / "uploads", AiMode.PRACTICE)
-        api = TestClient(create_app(settings, client))
+        api = TestClient(create_app(settings, client), cookies=VISITOR)
         api.__enter__()
         opened.append(api)
         return api

@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 from builders import ORDER, STATEMENT, document, row
-from conftest import SAMPLES
+from conftest import SAMPLES, VISITOR
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 from test_api_documents import FakeClient, upload
@@ -33,7 +33,7 @@ def start(clean_engine: Engine, tmp_path: Path) -> Iterator[Start]:
     def run(client: LlmClient | None = None, meaning: Meaning | None = None) -> TestClient:
         url = clean_engine.url.render_as_string(hide_password=False)
         settings = Settings(url, tmp_path / "uploads", AiMode.PRACTICE)
-        api = TestClient(create_app(settings, client, meaning))
+        api = TestClient(create_app(settings, client, meaning), cookies=VISITOR)
         api.__enter__()
         opened.append(api)
         return api

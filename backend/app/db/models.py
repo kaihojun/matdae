@@ -113,6 +113,8 @@ class Document(Base):
     __tablename__ = "documents"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    owner: Mapped[str | None] = mapped_column(String(64), index=True)
+    """올린 브라우저의 표시. 나누기 전에 올린 서류는 비어 있어 아무에게도 보이지 않는다."""
     doc_type: Mapped[DocumentType] = mapped_column(_choice(DocumentType, "doc_type"))
     status: Mapped[DocumentStatus] = mapped_column(_choice(DocumentStatus, "status"))
     error: Mapped[str | None]

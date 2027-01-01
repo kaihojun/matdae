@@ -96,7 +96,7 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     throw new Error(NO_SERVER);
   }
   const body: unknown = await response.json().catch(() => null);
-  if (response.ok && body !== null) return body as T;
+  if (response.ok && (body !== null || response.status === 204)) return body as T;
   throw new Error(message(body) ?? NO_SERVER);
 }
 
@@ -124,6 +124,11 @@ export function sizeProblem(file: File): string | null {
     return "사진은 7.5MB까지 올릴 수 있습니다";
   }
   return null;
+}
+
+/** 이 브라우저를 구분할 쿠키를 받는다. 두 장을 함께 올려도 주인이 같도록 올리기 전에 부른다. */
+export function enter(): Promise<null> {
+  return send("POST", "/visitor");
 }
 
 export function uploadDocument(docType: DocType, file: File): Promise<DocumentDetail> {

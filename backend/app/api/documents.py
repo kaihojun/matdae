@@ -3,12 +3,18 @@
 import unicodedata
 from typing import Annotated
 
-from fastapi import APIRouter, BackgroundTasks, Form, HTTPException, Query, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Depends, Form, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse
 from sqlalchemy import or_, select
 
 from app.api.deps import ExtractorDep, ReadGuardDep, ReconcilerDep, SessionDep
 from app.api.schemas import DocumentCorrection, DocumentOut, DocumentSummary, LineCorrection
+from app.api.visitors import (
+    OwnerDep,
+    UploaderDep,
+    check_document,
+    check_document_line,
+)
 from app.core.schema import DocumentType
 from app.db.models import Document, DocumentStatus, Reconciliation
 from app.services.extraction import restart
@@ -27,6 +33,7 @@ from app.services.reconciliation import correct_document, correct_line
 router = APIRouter(prefix="/api/documents", tags=["서류"])
 lines = APIRouter(prefix="/api/document-lines", tags=["서류"])
 MAX_NAME = 200
+MINE = [Depends(check_document)]
 
 
 def _clean_name(name: str) -> str:
@@ -42,6 +49,7 @@ def upload(
     tasks: BackgroundTasks,
     extractor: ExtractorDep,
     guard: ReadGuardDep,
+    owner: UploaderDep,
     session: SessionDep,
 ) -> DocumentOut:
     """파일을 검사해 저장하고 읽기를 시작한다. 결과는 조회로 확인한다.
@@ -64,6 +72,7 @@ def upload(
     stored = save_file(extractor.upload_dir, data, media_type)
     try:
         document = Document(
+            owner=owner,
             doc_type=doc_type,
             status=DocumentStatus.PROCESSING,
             original_name=name,
@@ -81,13 +90,20 @@ def upload(
 
 @router.get("", summary="서류 목록")
 def read_all(
+    owner: OwnerDep,
     session: SessionDep,
     unused: Annotated[bool, Query(description="아직 대조에 쓰지 않은 서류만")] = False,
     limit: Annotated[int, Query(ge=1, le=200)] = 50,
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> list[DocumentSummary]:
-    """새로 올린 것부터 보여준다. 읽기에 실패한 서류도 나온다."""
-    query = select(Document).order_by(Document.id.desc()).limit(limit).offset(offset)
+    """내가 올린 서류를 새로 올린 것부터 보여준다. 읽기에 실패한 서류도 나온다."""
+    query = (
+        select(Document)
+        .where(Document.owner == owner)
+        .order_by(Document.id.desc())
+        .limit(limit)
+        .offset(offset)
+    )
     if unused:
         used = select(Reconciliation.id).where(
             or_(Reconciliation.order_id == Document.id, Reconciliation.statement_id == Document.id)
@@ -96,7 +112,7 @@ def read_all(
     return [DocumentSummary.model_validate(document) for document in session.scalars(query)]
 
 
-@router.get("/{document_id}", summary="서류 보기")
+@router.get("/{document_id}", dependencies=MINE, summary="서류 보기")
 def read(document_id: int, session: SessionDep) -> DocumentOut:
     document = session.get(Document, document_id)
     if document is None:
@@ -106,6 +122,7 @@ def read(document_id: int, session: SessionDep) -> DocumentOut:
 
 @router.get(
     "/{document_id}/file",
+    dependencies=MINE,
     summary="원본 파일 보기",
     response_class=FileResponse,
     responses={200: {"content": {kind: {} for kind in STORED_EXTENSIONS}}},
@@ -127,7 +144,9 @@ def read_file(document_id: int, extractor: ExtractorDep, session: SessionDep) ->
     )
 
 
-@router.post("/{document_id}/retry", status_code=202, summary="실패한 서류 다시 읽기")
+@router.post(
+    "/{document_id}/retry", dependencies=MINE, status_code=202, summary="실패한 서류 다시 읽기"
+)
 def retry(
     document_id: int,
     tasks: BackgroundTasks,
@@ -147,7 +166,7 @@ def retry(
     return read(document_id, session)
 
 
-@router.patch("/{document_id}", summary="공급가액, 세액, 합계 고치기")
+@router.patch("/{document_id}", dependencies=MINE, summary="공급가액, 세액, 합계 고치기")
 def correct(
     document_id: int, body: DocumentCorrection, reconciler: ReconcilerDep, session: SessionDep
 ) -> DocumentOut:
@@ -157,7 +176,7 @@ def correct(
     return read(document_id, session)
 
 
-@lines.patch("/{line_id}", summary="품목의 값 고치기")
+@lines.patch("/{line_id}", dependencies=[Depends(check_document_line)], summary="품목의 값 고치기")
 def correct_item(
     line_id: int, body: LineCorrection, reconciler: ReconcilerDep, session: SessionDep
 ) -> DocumentOut:

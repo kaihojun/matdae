@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.api import documents, reconciliations
+from app.api import documents, reconciliations, visitors
 from app.api.schemas import HealthOut
 from app.config import AiMode, Settings, load_settings
 from app.llm.base import LlmClient
@@ -111,7 +111,9 @@ def create_app(
         description="발주서와 거래명세서를 읽고 비교하는 API",
         lifespan=lifespan,
     )
+    app.state.cookie_secure = config.cookie_secure
     for router in (
+        visitors.router,
         documents.router,
         documents.lines,
         reconciliations.router,

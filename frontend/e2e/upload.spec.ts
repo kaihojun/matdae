@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { sample } from "./helpers";
+import { compare, sample } from "./helpers";
 
 test("거래명세서를 나중에 올린다", async ({ page }) => {
   await page.goto("/upload");
@@ -41,6 +41,31 @@ test("샘플만 올리도록 안내하고 하루 한도를 넘으면 이유를 �
   await expect(page.getByText(reason)).toBeVisible();
   // 고른 파일이 남아 있어 나중에 다시 누를 수 있다
   await expect(page.getByRole("button", { name: "1장 올리고 읽기" })).toBeEnabled();
+});
+
+test("다른 브라우저에서는 내 서류가 보이지 않는다", async ({ page, browser }) => {
+  await compare(page, "check/baseline");
+  const result = page.url();
+  const source = await page.request.get("/api/documents");
+  const [{ id }] = await source.json();
+  const file = `/api/documents/${id}/file`;
+  expect((await page.request.get(file)).status()).toBe(200);
+
+  const other = await (await browser.newContext()).newPage();
+  for (const visited of [false, true]) {
+    if (visited) expect((await other.request.post("/api/visitor")).status()).toBe(204);
+    await other.goto("/");
+    await expect(other.getByText("아직 대조한 서류가 없습니다")).toBeVisible();
+    await other.goto(result);
+    await expect(other.getByText("대조가 없습니다")).toBeVisible();
+    for (const path of [file, `/api${new URL(result).pathname}/export`]) {
+      expect((await other.request.get(path)).status()).toBe(404);
+    }
+  }
+  await other.context().close();
+
+  await page.reload(); // 내 브라우저에서는 이어진다
+  await expect(page.getByText(/^확인할 항목 \d+개$/)).toBeVisible();
 });
 
 test("읽지 못한 서류는 다시 읽을 수 있고 목록에 남는다", async ({ page }) => {
