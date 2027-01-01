@@ -13,7 +13,8 @@ from conftest import SAMPLES
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, func, select, text
 from sqlalchemy.orm import Session
-from test_files import jpeg, pdf
+from test_files import pdf
+from test_photos import GPS, photo
 
 from app.config import AiMode, Settings, load_settings
 from app.db.models import Document, DocumentStatus, ExtractionRun
@@ -98,11 +99,17 @@ def test_practice_mode_refuses_other_files(start: Start) -> None:
     assert document["status"] == "FAILED" and "연습 모드" in document["error"]
 
 
-def test_photo_reaches_ai(start: Start, raw_order: dict[str, Any]) -> None:
+def test_photo_loses_location_before_saving(
+    start: Start, tmp_path: Path, raw_order: dict[str, Any]
+) -> None:
     client = FakeClient(raw_order)
     api = start(client)
-    created = upload(api, jpeg(), "사진.jpg").json()
-    assert client.received == [(jpeg(), "image/jpeg")]
+    created = upload(api, photo(), "사진.jpg").json()
+    [(sent, media_type)] = client.received
+    [stored] = (tmp_path / "uploads").iterdir()
+    shown = api.get(f"/api/documents/{created['id']}/file").content
+    assert GPS in photo() and GPS not in sent
+    assert media_type == "image/jpeg" and sent == stored.read_bytes() == shown
     assert api.get(f"/api/documents/{created['id']}").json()["status"] == "EXTRACTED"
 
 

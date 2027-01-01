@@ -70,6 +70,13 @@ class ReviewAction(StrEnum):
     """후보가 서로 다른 품목이라고 정함."""
 
 
+class UsageKind(StrEnum):
+    READ = "READ"
+    """서류 한 장 읽기."""
+    MEANING = "MEANING"
+    """품목명을 임베딩으로 견주기."""
+
+
 class Base(DeclarativeBase):
     metadata = MetaData(
         naming_convention={
@@ -185,6 +192,18 @@ class ExtractionRun(Base):
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
     document: Mapped[Document] = relationship(back_populates="runs")
+
+
+class UsageEvent(Base):
+    """실제 AI를 쓰기 전에 남기는 기록. 하루 한도를 셀 때 쓴다."""
+
+    __tablename__ = "usage_events"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    kind: Mapped[UsageKind] = mapped_column(_choice(UsageKind, "kind"))
+    visitor: Mapped[str | None] = mapped_column(String(64))
+    """방문자의 주소를 알아볼 수 없게 바꾼 값. 하루가 지나면 지운다."""
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now(), index=True)
 
 
 class Reconciliation(Base):

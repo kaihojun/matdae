@@ -7,7 +7,7 @@ from fastapi import APIRouter, BackgroundTasks, Form, HTTPException, Query, Uplo
 from fastapi.responses import FileResponse
 from sqlalchemy import or_, select
 
-from app.api.deps import ExtractorDep, ReconcilerDep, SessionDep
+from app.api.deps import ExtractorDep, ReadGuardDep, ReconcilerDep, SessionDep
 from app.api.schemas import DocumentCorrection, DocumentOut, DocumentSummary, LineCorrection
 from app.core.schema import DocumentType
 from app.db.models import Document, DocumentStatus, Reconciliation
@@ -21,6 +21,7 @@ from app.services.files import (
     check_file,
     save_file,
 )
+from app.services.photos import remove_metadata
 from app.services.reconciliation import correct_document, correct_line
 
 router = APIRouter(prefix="/api/documents", tags=["서류"])
@@ -40,13 +41,18 @@ def upload(
     file: UploadFile,
     tasks: BackgroundTasks,
     extractor: ExtractorDep,
+    guard: ReadGuardDep,
     session: SessionDep,
 ) -> DocumentOut:
-    """파일을 검사해 저장하고 읽기를 시작한다. 결과는 조회로 확인한다."""
+    """파일을 검사해 저장하고 읽기를 시작한다. 결과는 조회로 확인한다.
+
+    사진은 찍은 위치 같은 부가 정보를 지우고 저장한다.
+    """
     name = _clean_name(file.filename or "")
     data = file.file.read(MAX_FILE_BYTES + 1)
     try:
         media_type = check_file(name, data)
+        data = remove_metadata(data, media_type)
     except FileTooLarge as error:
         raise HTTPException(413, str(error)) from error
     except FileTypeError as error:
@@ -54,6 +60,7 @@ def upload(
     except FileError as error:
         raise HTTPException(422, str(error)) from error
 
+    guard(session)
     stored = save_file(extractor.upload_dir, data, media_type)
     try:
         document = Document(
@@ -122,10 +129,17 @@ def read_file(document_id: int, extractor: ExtractorDep, session: SessionDep) ->
 
 @router.post("/{document_id}/retry", status_code=202, summary="실패한 서류 다시 읽기")
 def retry(
-    document_id: int, tasks: BackgroundTasks, extractor: ExtractorDep, session: SessionDep
+    document_id: int,
+    tasks: BackgroundTasks,
+    extractor: ExtractorDep,
+    guard: ReadGuardDep,
+    session: SessionDep,
 ) -> DocumentOut:
-    if session.get(Document, document_id) is None:
+    document = session.get(Document, document_id)
+    if document is None:
         raise HTTPException(404, "서류가 없습니다")
+    if document.status == DocumentStatus.FAILED:
+        guard(session)
     if not restart(session, document_id):
         raise HTTPException(409, "실패한 서류만 다시 읽을 수 있습니다")
     session.commit()

@@ -30,6 +30,11 @@ def no_real_api(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
         "EXTRACTION_MODEL",
         "AI_MODE",
         "UPLOAD_DIR",
+        "DAILY_READS",
+        "DAILY_VISITOR_READS",
+        "DAILY_AI_USD",
+        "DAILY_MEANINGS",
+        "VISITOR_HEADER",
     ):
         monkeypatch.delenv(name, raising=False)
     yield
@@ -92,7 +97,9 @@ def clean_engine(engine: Engine) -> Iterator[Engine]:
 
 def _empty(engine: Engine) -> None:
     with engine.begin() as connection:
-        connection.execute(text("TRUNCATE documents, reconciliations RESTART IDENTITY CASCADE"))
+        connection.execute(
+            text("TRUNCATE documents, reconciliations, usage_events RESTART IDENTITY CASCADE")
+        )
 
 
 @pytest.fixture

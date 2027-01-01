@@ -1,6 +1,6 @@
 """라우터가 함께 쓰는 것."""
 
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from typing import Annotated
 
 from fastapi import Depends, Request
@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.services.extraction import Extractor
 from app.services.reconciliation import Reconciler
+from app.services.usage import UsageLimiter
 
 
 def get_extractor(request: Request) -> Extractor:
@@ -20,6 +21,21 @@ def get_reconciler(request: Request) -> Reconciler:
     return reconciler
 
 
+def get_read_guard(request: Request) -> Callable[[Session], None]:
+    """서류를 읽기 전에 부르는 함수. 한도를 넘었으면 LimitError를 낸다."""
+    limiter: UsageLimiter | None = request.app.state.limiter
+    header: str | None = request.app.state.visitor_header
+    connected = request.client.host if request.client else ""
+    address = request.headers.get(header, "") if header else connected
+
+    def guard(session: Session) -> None:
+        if limiter is not None:
+            limiter.start_read(session, address)
+
+    return guard
+
+
+ReadGuardDep = Annotated[Callable[[Session], None], Depends(get_read_guard)]
 ExtractorDep = Annotated[Extractor, Depends(get_extractor)]
 ReconcilerDep = Annotated[Reconciler, Depends(get_reconciler)]
 

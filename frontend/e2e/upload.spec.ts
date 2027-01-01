@@ -28,6 +28,21 @@ test("받을 수 없는 파일은 이유를 알려준다", async ({ page }) => {
   await expect(page.getByText("파일의 내용이 확장자와 다릅니다")).toBeVisible();
 });
 
+test("샘플만 올리도록 안내하고 하루 한도를 넘으면 이유를 알려준다", async ({ page }) => {
+  const reason = "오늘 읽을 수 있는 서류를 모두 읽었습니다. 한국 시각 자정이 지나면 다시 쓸 수 있습니다";
+  await page.route("**/api/documents", (route) =>
+    route.fulfill({ status: 429, json: { detail: reason } }),
+  );
+  await page.goto("/upload");
+  await expect(page.getByText("샘플 서류만 올려주세요")).toBeVisible();
+  await expect(page.getByRole("link", { name: "샘플 서류 받기" })).toBeVisible();
+  await page.getByLabel("발주서 파일").setInputFiles(sample("check/baseline", "purchase_order"));
+  await page.getByRole("button", { name: "1장 올리고 읽기" }).click();
+  await expect(page.getByText(reason)).toBeVisible();
+  // 고른 파일이 남아 있어 나중에 다시 누를 수 있다
+  await expect(page.getByRole("button", { name: "1장 올리고 읽기" })).toBeEnabled();
+});
+
 test("읽지 못한 서류는 다시 읽을 수 있고 목록에 남는다", async ({ page }) => {
   await page.goto("/upload");
   // 거래명세서를 발주서 자리에 올린다

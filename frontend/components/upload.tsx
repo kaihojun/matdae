@@ -14,6 +14,7 @@ import {
 import { useApi } from "@/lib/use-api";
 import { DocumentValues } from "./document-values";
 
+const SAMPLES = "https://github.com/kaihojun/matdae/tree/main/samples/check/baseline";
 const never = () => false;
 const reading = (document: DocumentDetail) => document.status === "PROCESSING";
 const path = (id: number | null) => (id === null ? null : `/documents/${id}`);
@@ -107,6 +108,12 @@ export function Upload({
       <h1 className="text-xl font-bold">서류 올리기</h1>
       <p className="mb-4 text-sub">
         PDF, JPG, PNG를 올릴 수 있습니다. PDF는 10MB와 5쪽, 사진은 7.5MB까지입니다.
+      </p>
+      <p className="notice mb-4">
+        샘플 서류만 올려주세요. 실제 거래 서류는 올리지 마세요.{" "}
+        <a href={SAMPLES} target="_blank" rel="noreferrer" className="underline">
+          샘플 서류 받기
+        </a>
       </p>
       {health.data?.ai_mode === "practice" && (
         <p className="notice mb-4">

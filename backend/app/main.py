@@ -2,26 +2,27 @@
 
 import logging
 import os
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Sequence
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.api import documents, reconciliations
 from app.api.schemas import HealthOut
 from app.config import AiMode, Settings, load_settings
 from app.llm.base import LlmClient
-from app.llm.claude import DEFAULT_MODEL, ClaudeClient
-from app.llm.embeddings import GeminiEmbedder
+from app.llm.claude import DEFAULT_MODEL, PRICES, ClaudeClient
+from app.llm.embeddings import GeminiEmbedder, Vector
 from app.llm.practice import PracticeClient
 from app.services import extraction, reconciliation
-from app.services.errors import ConflictError, NotFoundError, UnfinishedError
+from app.services.errors import ConflictError, LimitError, NotFoundError, UnfinishedError
 from app.services.extraction import Extractor
 from app.services.meaning import NO_KEY, PRACTICE, Meaning
 from app.services.reconciliation import Reconciler
+from app.services.usage import MAX_INPUT_TOKENS, UsageLimiter, load_secret
 
 logger = logging.getLogger("uvicorn.error")
 EMBEDDING_TIMEOUT = 20.0
@@ -37,7 +38,7 @@ def create_client(mode: AiMode) -> LlmClient:
     api_key = os.environ.get("ANTHROPIC_API_KEY")
     if not api_key:
         raise ValueError("ANTHROPIC_API_KEY가 없습니다. .env에 넣어 주세요")
-    return ClaudeClient(api_key, model)
+    return ClaudeClient(api_key, model, max_input_tokens=MAX_INPUT_TOKENS)
 
 
 def create_meaning(mode: AiMode) -> Meaning:
@@ -47,6 +48,30 @@ def create_meaning(mode: AiMode) -> Meaning:
     if not api_key:
         return Meaning(None, NO_KEY)
     return Meaning(GeminiEmbedder(api_key, timeout=EMBEDDING_TIMEOUT).embed)
+
+
+def create_limiter(
+    settings: Settings, sessions: sessionmaker[Session], model: str
+) -> UsageLimiter | None:
+    if settings.limits is None:
+        return None
+    price = PRICES.get(model)
+    if price is None:
+        raise ValueError(f"요금을 몰라 하루 한도를 지킬 수 없는 모델입니다: {model}")
+    secret = load_secret(settings.upload_dir)
+    return UsageLimiter(sessions, settings.limits, model, price, secret)
+
+
+def limit_meaning(meaning: Meaning, limiter: UsageLimiter | None) -> Meaning:
+    embed = meaning.embed
+    if embed is None or limiter is None:
+        return meaning
+
+    def limited(names: Sequence[str]) -> list[Vector]:
+        limiter.start_meaning()
+        return embed(names)
+
+    return Meaning(limited)
 
 
 def create_app(
@@ -60,10 +85,14 @@ def create_app(
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         engine = create_engine(config.database_url, pool_pre_ping=True)
         sessions = sessionmaker(engine, expire_on_commit=False)
-        app.state.extractor = Extractor(
-            sessions, client or create_client(config.ai_mode), config.upload_dir
+        reader = client or create_client(config.ai_mode)
+        limiter = create_limiter(config, sessions, reader.model)
+        app.state.limiter = limiter
+        app.state.visitor_header = config.visitor_header
+        app.state.extractor = Extractor(sessions, reader, config.upload_dir)
+        app.state.reconciler = Reconciler(
+            sessions, limit_meaning(meaning or create_meaning(config.ai_mode), limiter)
         )
-        app.state.reconciler = Reconciler(sessions, meaning or create_meaning(config.ai_mode))
         with sessions.begin() as session:
             documents_stopped = extraction.fail_interrupted(session)
             reconciliations_stopped = reconciliation.fail_interrupted(session)
@@ -100,6 +129,10 @@ def create_app(
         if isinstance(error, UnfinishedError):
             content["line_ids"] = error.line_ids
         return JSONResponse(content, 409)
+
+    @app.exception_handler(LimitError)
+    def limited(request: Request, error: LimitError) -> JSONResponse:
+        return JSONResponse({"detail": str(error)}, 429)
 
     @app.get("/api/health", tags=["서버"], summary="서버 상태")
     def health() -> HealthOut:

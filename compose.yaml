@@ -31,6 +31,12 @@ services:
       EXTRACTION_MODEL: ${EXTRACTION_MODEL:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      # 실제 AI를 쓸 때의 하루 한도. 비워 두면 backend/app/config.py의 기본값을 쓴다
+      DAILY_READS: ${DAILY_READS:-}
+      DAILY_VISITOR_READS: ${DAILY_VISITOR_READS:-}
+      DAILY_AI_USD: ${DAILY_AI_USD:-}
+      DAILY_MEANINGS: ${DAILY_MEANINGS:-}
+      VISITOR_HEADER: ${VISITOR_HEADER:-}
       TZ: Asia/Seoul
     ports:
       - "127.0.0.1:8000:8000"

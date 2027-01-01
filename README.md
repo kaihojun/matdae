@@ -85,7 +85,7 @@ http://127.0.0.1:3000 을 열고 `samples/check/baseline`의 PDF 2장을 올려 
 
 처음에는 **연습 모드**로 켜집니다. AI를 호출하지 않고 저장해 둔 응답을 쓰므로 비용이 없고, `samples/`의 PDF만 읽을 수 있습니다.
 
-다른 서류를 읽으려면 `.env.example`을 `.env`로 복사해 `AI_MODE=live`와 `ANTHROPIC_API_KEY`를 넣고 다시 켭니다. 이때부터 비용이 듭니다. `GEMINI_API_KEY`까지 넣으면 품목명 임베딩도 씁니다. 서류의 내용이 AI 회사로 전송되므로 실제 거래 서류는 넣지 마세요.
+다른 서류를 읽으려면 `.env.example`을 `.env`로 복사해 `AI_MODE=live`와 `ANTHROPIC_API_KEY`를 넣고 다시 켭니다. 이때부터 비용이 듭니다. 하루에 읽는 서류 수와 요금의 한도는 `.env.example`에 적힌 값으로 바꿀 수 있습니다. `GEMINI_API_KEY`까지 넣으면 품목명 임베딩도 씁니다. 서류의 내용이 AI 회사로 전송되므로 실제 거래 서류는 넣지 마세요.
 
 ## 테스트
 

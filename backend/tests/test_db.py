@@ -36,6 +36,7 @@ TABLES = {
     "reconciliations",
     "reconciliation_lines",
     "reviews",
+    "usage_events",
 }
 
 

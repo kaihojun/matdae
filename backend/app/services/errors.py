@@ -9,6 +9,10 @@ class ConflictError(Exception):
     """지금 상태에서는 할 수 없다."""
 
 
+class LimitError(Exception):
+    """하루에 쓸 수 있는 양을 넘었다."""
+
+
 class UnfinishedError(ConflictError):
     """처리하지 않은 항목이 있어 완료할 수 없다."""
 

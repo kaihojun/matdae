@@ -5,7 +5,7 @@ from decimal import Decimal
 from typing import Literal
 
 import anthropic
-from anthropic.types import DocumentBlockParam, ImageBlockParam
+from anthropic.types import DocumentBlockParam, ImageBlockParam, MessageParam, OutputConfigParam
 
 from app.core.schema import RawDocument
 from app.llm.base import (
@@ -57,8 +57,11 @@ class ClaudeClient:
         *,
         base_url: str | None = None,
         timeout: float = TIMEOUT_SECONDS,
+        max_input_tokens: int | None = None,
     ) -> None:
+        """max_input_tokens를 정하면 보내기 전에 길이를 세고, 넘으면 읽지 않는다."""
         self._model = model
+        self._max_input_tokens = max_input_tokens
         self._client = anthropic.Anthropic(
             api_key=api_key, base_url=base_url, timeout=timeout, max_retries=0
         )
@@ -69,27 +72,29 @@ class ClaudeClient:
 
     def generate(self, data: bytes, media_type: str = PDF) -> LlmResponse:
         file = _file_block(data, media_type)
+        messages: list[MessageParam] = [
+            {"role": "user", "content": [file, {"type": "text", "text": USER_PROMPT}]}
+        ]
+        output_config: OutputConfigParam = {
+            "effort": "low",
+            "format": {"type": "json_schema", "schema": anthropic.transform_schema(RawDocument)},
+        }
         try:
+            if self._max_input_tokens is not None:
+                counted = self._client.messages.count_tokens(
+                    model=self._model,
+                    system=SYSTEM_PROMPT,
+                    messages=messages,
+                    output_config=output_config,
+                )
+                if counted.input_tokens > self._max_input_tokens:
+                    raise FatalLlmError("서류에 글자가 너무 많아 읽을 수 없습니다")
             message = self._client.messages.create(
                 model=self._model,
                 max_tokens=MAX_OUTPUT_TOKENS,
                 system=SYSTEM_PROMPT,
-                messages=[
-                    {
-                        "role": "user",
-                        "content": [
-                            file,
-                            {"type": "text", "text": USER_PROMPT},
-                        ],
-                    }
-                ],
-                output_config={
-                    "effort": "low",
-                    "format": {
-                        "type": "json_schema",
-                        "schema": anthropic.transform_schema(RawDocument),
-                    },
-                },
+                messages=messages,
+                output_config=output_config,
             )
         except anthropic.APIConnectionError as error:
             raise TransientLlmError("Claude에 연결하지 못했거나 시간이 초과됐습니다") from error

@@ -45,6 +45,21 @@ def test_request_and_response(server: FakeServer) -> None:
     assert (response.usage.input_tokens, response.usage.output_tokens) == (10, 12)
 
 
+def test_too_long_document_is_only_counted(server: FakeServer) -> None:
+    server.reply["input_tokens"] = 101
+    limited = ClaudeClient("fake-key", base_url=server.url, max_input_tokens=100)
+    with pytest.raises(FatalLlmError, match="글자가 너무 많아"):
+        limited.generate(b"%PDF-")
+    [counted] = server.requests
+    assert "max_tokens" not in counted, "길이만 세고 읽기는 요청하지 않는다"
+
+    server.reply["input_tokens"] = 100
+    assert limited.generate(b"%PDF-").text == "{}"
+    read = server.requests[2]
+    # 세는 내용과 보내는 내용이 같아야 한다
+    assert {key: read[key] for key in server.requests[1]} == server.requests[1]
+
+
 @pytest.mark.parametrize("media_type", ["image/jpeg", "image/png"])
 def test_photo_is_sent_as_image(server: FakeServer, media_type: str) -> None:
     client(server).generate(b"photo", media_type)
