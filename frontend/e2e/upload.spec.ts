@@ -65,7 +65,7 @@ test("다른 브라우저에서는 내 서류가 보이지 않는다", async ({ 
   await other.context().close();
 
   await page.reload(); // 내 브라우저에서는 이어진다
-  await expect(page.getByText(/^확인할 항목 \d+개$/)).toBeVisible();
+  await expect(page.getByTestId("remaining")).toHaveText(/^확인할 항목 \d+개$/);
 });
 
 test("읽지 못한 서류는 다시 읽을 수 있고 목록에 남는다", async ({ page }) => {
@@ -97,4 +97,50 @@ test("비어 있을 때와 서버가 끊겼을 때를 알려준다", async ({ pa
 
   await page.goto("/reconciliations/999999");
   await expect(page.getByText("대조가 없습니다")).toBeVisible();
+});
+
+test("대조를 삭제하면 서류가 남고, 서류도 삭제할 수 있다", async ({ page }) => {
+  await compare(page, "check/baseline");
+  const result = page.url();
+  await page.getByRole("link", { name: "목록" }).click();
+  await expect(page.getByRole("row").nth(1)).toContainText("확인 필요");
+  const remove = page.getByRole("button", { name: "샘플볼트 B 대조 삭제" });
+  const confirm = page.getByRole("button", { name: "삭제하기" });
+
+  await remove.click();
+  await page.getByRole("button", { name: "취소" }).click();
+  await expect(remove).toBeVisible(); // 취소하면 그대로다
+
+  await remove.click();
+  await confirm.click();
+  await expect(page.getByText("아직 대조한 서류가 없습니다")).toBeVisible();
+  await expect(page.getByText("아직 대조하지 않은 서류 2개")).toBeVisible();
+
+  await page.getByRole("button", { name: "purchase_order.pdf 삭제" }).click();
+  await confirm.click();
+  await expect(page.getByText("아직 대조하지 않은 서류 1개")).toBeVisible();
+  await page.getByRole("button", { name: "delivery_statement.pdf 삭제" }).click();
+  await confirm.click();
+  await expect(page.getByText(/아직 대조하지 않은 서류/)).toHaveCount(0);
+
+  await page.goto(result);
+  await expect(page.getByText("대조가 없습니다")).toBeVisible();
+});
+
+test("읽은 값을 표에서 고치면 AI가 읽은 값도 함께 보인다", async ({ page }) => {
+  await page.goto("/upload");
+  await page.getByLabel("발주서 파일").setInputFiles(sample("check/baseline", "purchase_order"));
+  await page.getByRole("button", { name: /올리고 읽기/ }).click();
+  await expect(page.getByText("품목 4개")).toBeVisible();
+
+  const edit = page.getByRole("button", { name: "1번째 품목 고치기" });
+  await edit.click();
+  await page.getByLabel("수량").fill("120");
+  await page.getByLabel("수량").press("Enter");
+  await expect(page.getByRole("cell", { name: "120 AI가 읽은 값 100" })).toBeVisible();
+  await expect(edit).toBeFocused();
+
+  await page.getByRole("button", { name: "서류 합계 고치기" }).click();
+  await page.getByLabel("세액").press("Escape");
+  await expect(page.getByRole("button", { name: "서류 합계 고치기" })).toBeFocused();
 });

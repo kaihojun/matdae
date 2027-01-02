@@ -139,8 +139,8 @@ export function Upload({
           const problem = errors[slot] ?? error;
           return (
             <section key={slot} aria-label={name} className="min-w-0 border border-line bg-white p-4">
-              <div className="mb-3 flex items-baseline justify-between gap-3">
-                <h2 className="font-bold">{name}</h2>
+              <div className="mb-4 flex items-baseline justify-between gap-3 border-b-2 border-brand pb-2">
+                <h2 className="text-xl font-bold text-brand-dark">{name}</h2>
                 {ids[slot] !== null && (
                   <button
                     type="button"
@@ -257,6 +257,7 @@ function Status({
   return (
     <>
       <p className="mb-3 break-all">
+        <span className="mr-3 font-semibold text-sub">파일</span>
         {document.original_name}
         <a
           href={`/api/documents/${document.id}/file`}

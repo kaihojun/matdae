@@ -24,6 +24,7 @@ from app.api.schemas import (
 from app.api.visitors import OwnerDep, check_reconciliation, check_result_line
 from app.db.models import Document, LineKind, Reconciliation, ReconciliationLine
 from app.services import reconciliation as service
+from app.services.deletion import delete_reconciliation
 from app.services.errors import ConflictError
 from app.services.export import STATUS_NAMES, export, file_name
 from app.services.history import read_history
@@ -149,6 +150,13 @@ def read_all(
 @router.get("/{reconciliation_id}", dependencies=MINE, summary="대조 결과")
 def read(reconciliation_id: int, session: SessionDep) -> ReconciliationOut:
     return _view(session, reconciliation_id)
+
+
+@router.delete("/{reconciliation_id}", dependencies=MINE, status_code=204, summary="대조 삭제하기")
+def remove(reconciliation_id: int, session: SessionDep) -> None:
+    """대조 결과와 처리 기록을 지운다. 서류는 남아 다시 대조할 수 있다."""
+    delete_reconciliation(session, reconciliation_id)
+    session.commit()
 
 
 @router.get("/{reconciliation_id}/history", dependencies=MINE, summary="처리 기록")

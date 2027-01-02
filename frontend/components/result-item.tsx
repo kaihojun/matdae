@@ -8,7 +8,7 @@ import {
   TYPE_NAMES,
 } from "@/lib/api";
 import { formatNumber } from "@/lib/format";
-import { CHECKS, decision, decisionName, notes, unlinked } from "@/lib/results";
+import { CHECKS, decision, decisionName, lastReason, notes, unlinked } from "@/lib/results";
 import { current, fullName, LINE_FIELDS, show, TOTAL_FIELDS } from "@/lib/values";
 import { EditForm } from "./edit-form";
 
@@ -38,13 +38,13 @@ export function ResultItem(props: Props) {
   const reasons = notes(line);
   const [title, subtitle] = headline(line, props.statement);
   return (
-    <li className={`border-t border-line last:border-b ${open ? "bg-[#fafbfc]" : ""}`}>
+    <li className={`rounded-md border ${open ? "border-brand" : "border-[#b8c2cc]"}`}>
       <button
         type="button"
         data-row
         aria-expanded={open}
         onClick={onToggle}
-        className={`grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-2 py-2.5 text-left sm:grid-cols-[minmax(0,1fr)_9.5rem_9.5rem] ${open ? "bg-brand-soft" : "hover:bg-soft"}`}
+        className={`grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded-[5px] px-3 py-2.5 text-left sm:grid-cols-[minmax(0,1fr)_9.5rem_9.5rem] ${open ? "rounded-b-none border-b border-brand bg-brand-soft" : "hover:bg-soft"}`}
       >
         <span>
           <b className="block font-semibold">{title}</b>
@@ -121,10 +121,10 @@ function Detail(props: Props) {
   const document = line.kind === "DOCUMENT" ? (line.document_id === order?.id ? order : statement) : null;
   const target = editing === "order" ? a : editing === "statement" ? b : null;
   const asks = notes(line).length > 0 && line.kind !== "CANDIDATE";
-  const reviewed = line.reviews.filter((review) => review.reason).at(-1)?.reason;
+  const reviewed = lastReason(line);
 
   return (
-    <div className="px-2 pt-1 pb-4">
+    <div className="px-3 pt-2 pb-4">
       {document ? (
         <Totals document={document} line={line} />
       ) : (
@@ -133,7 +133,7 @@ function Detail(props: Props) {
       {line.linked_by === "MANUAL" && (
         <p className="mb-2 text-[13px] text-sub">담당자가 직접 연결한 품목입니다.</p>
       )}
-      {reviewed && <p className="mb-2 text-[13px] text-sub">남긴 이유: {reviewed}</p>}
+      {reviewed && <p className="mb-3 font-semibold">{reviewed}</p>}
       {locked ? null : target ? (
         <>
           <p className="mb-2 font-semibold">{editing === "order" ? "발주서" : "거래명세서"} 값 고치기</p>
@@ -242,17 +242,17 @@ function Lines({
   const byKey = line.statement_line ? "statement" : "order"; // E를 누르면 고치는 쪽
   return (
     <div className="overflow-x-auto">
-      <table className="my-2 w-full text-[14px]">
-        <thead className="text-[13px] text-sub">
+      <table className="sheet mt-1 mb-3">
+        <thead>
           <tr>
-            <td />
-            <th className="px-2 py-1 text-left font-normal">품목</th>
+            <th />
+            <th className="text-left">품목</th>
             {NUMBER_CELLS.map((field) => (
-              <th key={field.key} className={`px-2 py-1 font-normal ${field.number ? "num" : "text-left"}`}>
+              <th key={field.key} className={field.number ? "num" : "text-left"}>
                 {field.name}
               </th>
             ))}
-            <td />
+            {!locked && <th />}
           </tr>
         </thead>
         <tbody>
@@ -261,16 +261,16 @@ function Lines({
             const was = [item.item_name, item.spec].filter(Boolean).join(" ") || "없음";
             const renamed = item.corrected_item_name !== null || item.corrected_spec !== null;
             return (
-              <tr key={side} className="border-t border-line">
-                <th className="px-2 py-1.5 text-left font-normal whitespace-nowrap text-sub">{paper}</th>
-                <td className="min-w-32 px-2 py-1.5">
+              <tr key={side}>
+                <th className="text-left whitespace-nowrap">{paper}</th>
+                <td className="min-w-32">
                   {fullName(item)}
                   {renamed && <small className="block text-sub">AI가 읽은 값 {was}</small>}
                 </td>
                 {NUMBER_CELLS.map((field) => (
                   <td
                     key={field.key}
-                    className={`px-2 py-1.5 ${field.number ? "num" : ""} ${differs(line, field.key) ? "bg-warn-soft font-bold" : ""}`}
+                    className={`${field.number ? "num" : ""} ${differs(line, field.key) ? "bg-warn-soft font-bold" : ""}`}
                   >
                     {current(item, field) || "-"}
                     {item[`corrected_${field.key}`] !== null && (
@@ -280,8 +280,8 @@ function Lines({
                     )}
                   </td>
                 ))}
-                <td className="py-1.5 pl-2 text-right">
-                  {!locked && (
+                {!locked && (
+                  <td className="text-right">
                     <button
                       type="button"
                       className="btn px-2 py-0.5 text-[13px]"
@@ -291,8 +291,8 @@ function Lines({
                     >
                       고치기 {side === byKey && <Key>E</Key>}
                     </button>
-                  )}
-                </td>
+                  </td>
+                )}
               </tr>
             );
           })}

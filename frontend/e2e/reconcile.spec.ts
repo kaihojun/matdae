@@ -23,6 +23,11 @@ test("기준 예시를 올려 확인 완료까지 처리한다", async ({ page }
   await page.getByRole("button", { name: "거래처에 문의" }).click();
   await expect(page.getByText("모두 확인했습니다")).toBeVisible();
 
+  // 다 처리했지만 완료하지 않은 대조는 목록에서 구분된다
+  await page.getByRole("link", { name: "목록" }).click();
+  await expect(page.getByRole("row").nth(1)).toContainText("완료 누르기 전");
+  await page.getByRole("link", { name: "샘플볼트 B" }).click();
+
   await page.getByRole("button", { name: "문의 메일 초안" }).click();
   const mail = page.getByLabel("메일 내용");
   await expect(mail).toHaveValue(/와셔 평 M8\n\s+단가: 발주서 30, 거래명세서 35/);
@@ -32,7 +37,7 @@ test("기준 예시를 올려 확인 완료까지 처리한다", async ({ page }
   await page.getByRole("button", { name: "확인 완료" }).click();
   await expect(page.getByText("확인을 마쳤습니다")).toBeVisible();
   await row(page, "볼트 M8×30").click();
-  await expect(page.getByText("남긴 이유: 10개는 다음 주에 받기로 함")).toBeVisible();
+  await expect(page.getByText("승인 이유: 10개는 다음 주에 받기로 함")).toBeVisible();
   await expect(page.getByRole("button", { name: "이대로 승인" })).toHaveCount(0);
 
   await page.getByText("처리 기록", { exact: true }).click();

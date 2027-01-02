@@ -12,6 +12,7 @@ import {
 } from "@/lib/api";
 import { formatTime } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
+import { DeleteButton } from "./delete-button";
 
 const PAGE = 50;
 const MAX = 200; // API가 한 번에 주는 최대 개수
@@ -24,6 +25,12 @@ const STATUS: Record<ReconciliationStatus, { text: string; style: string }> = {
   COMPLETED: { text: "확인 완료", style: "text-sub" },
   FAILED: { text: "비교 실패", style: "text-warn font-bold" },
 };
+
+/** 항목은 다 처리했고 확인 완료만 누르면 되는 대조. */
+const READY = { text: "완료 누르기 전", style: "text-brand font-bold" };
+
+const statusOf = (item: Reconciliation) =>
+  item.status === "NEEDS_REVIEW" && item.remaining === 0 ? READY : STATUS[item.status];
 
 const DOCUMENT_STATUS = { PROCESSING: "읽는 중", EXTRACTED: "읽기 완료", FAILED: "읽기 실패" };
 
@@ -69,7 +76,7 @@ export function Overview() {
         </div>
       )}
       {results.data ? (
-        <Results items={results.data} onRetry={compareAgain} />
+        <Results items={results.data} onRetry={compareAgain} onDeleted={reloadAll} />
       ) : (
         !results.error && <p role="status">불러오는 중입니다</p>
       )}
@@ -78,7 +85,7 @@ export function Overview() {
           더 보기
         </button>
       )}
-      {documents.data && documents.data.length > 0 && <Unused items={documents.data} />}
+      {documents.data && documents.data.length > 0 && <Unused items={documents.data} onDeleted={reloadAll} />}
     </>
   );
 }
@@ -90,9 +97,11 @@ function supplierOf(item: Reconciliation): string {
 function Results({
   items,
   onRetry,
+  onDeleted,
 }: {
   items: Reconciliation[];
   onRetry: (id: number) => void;
+  onDeleted: () => void;
 }) {
   if (items.length === 0) {
     return (
@@ -104,7 +113,7 @@ function Results({
   }
   return (
     <div className="overflow-x-auto border border-line bg-white">
-      <table className="w-full min-w-[640px]">
+      <table className="w-full min-w-[720px]">
         <thead className="border-b border-line text-left text-[13px] text-sub">
           <tr>
             <th className="px-4 py-2 font-normal">거래처</th>
@@ -112,6 +121,7 @@ function Results({
             <th className="px-4 py-2 font-normal">상태</th>
             <th className="num px-4 py-2 font-normal">확인할 항목</th>
             <th className="num px-4 py-2 font-normal">만든 때</th>
+            <td />
           </tr>
         </thead>
         <tbody>
@@ -128,7 +138,7 @@ function Results({
               </td>
               <td className="px-4 py-3">{item.order.order_no ?? "번호 없음"}</td>
               <td className="px-4 py-3">
-                <span className={STATUS[item.status].style}>{STATUS[item.status].text}</span>
+                <span className={statusOf(item).style}>{statusOf(item).text}</span>
                 {item.status === "WAITING" && (
                   <Link
                     href={`/upload?order=${item.order.id}`}
@@ -152,6 +162,24 @@ function Results({
                 {item.status === "NEEDS_REVIEW" ? `${item.remaining}개` : "-"}
               </td>
               <td className="num px-4 py-3 text-sub">{formatTime(item.created_at)}</td>
+              <td className="py-3 pr-4 text-right">
+                {item.status !== "PROCESSING" && (
+                  <DeleteButton
+                    path={`/reconciliations/${item.id}`}
+                    name={`${supplierOf(item)} 대조`}
+                    title="이 대조를 삭제할까요?"
+                    onDeleted={onDeleted}
+                  >
+                    <p className="mb-2 font-semibold">
+                      {supplierOf(item)} · {item.order.order_no ?? "번호 없음"}
+                    </p>
+                    <p>
+                      대조 결과와 처리 기록이 지워지고 되돌릴 수 없습니다. 올린 서류는 남아 다시 대조할 수
+                      있습니다.
+                    </p>
+                  </DeleteButton>
+                )}
+              </td>
             </tr>
           ))}
         </tbody>
@@ -160,10 +188,10 @@ function Results({
   );
 }
 
-function Unused({ items }: { items: DocumentSummary[] }) {
+function Unused({ items, onDeleted }: { items: DocumentSummary[]; onDeleted: () => void }) {
   return (
     <section className="mt-8">
-      <h2 className="mb-2 font-bold">아직 대조하지 않은 서류 {items.length}</h2>
+      <h2 className="mb-2 font-bold">아직 대조하지 않은 서류 {items.length}개</h2>
       <ul className="border border-line bg-white">
         {items.map((item) => (
           <li
@@ -180,13 +208,28 @@ function Unused({ items }: { items: DocumentSummary[] }) {
                 {item.error && `: ${item.error}`}
               </p>
             </div>
-            <Link
-              href={`/upload?${item.doc_type === "purchase_order" ? "order" : "statement"}=${item.id}`}
-              className="btn"
-              aria-label={`${item.original_name} 열기`}
-            >
-              열기
-            </Link>
+            <div className="flex shrink-0 gap-2">
+              <Link
+                href={`/upload?${item.doc_type === "purchase_order" ? "order" : "statement"}=${item.id}`}
+                className="btn"
+                aria-label={`${item.original_name} 열기`}
+              >
+                열기
+              </Link>
+              {item.status !== "PROCESSING" && (
+                <DeleteButton
+                  path={`/documents/${item.id}`}
+                  name={item.original_name}
+                  title="이 서류를 삭제할까요?"
+                  onDeleted={onDeleted}
+                >
+                  <p className="mb-2 font-semibold break-all">
+                    {TYPE_NAMES[item.doc_type]} · {item.original_name}
+                  </p>
+                  <p>원본 파일과 읽은 값이 지워지고 되돌릴 수 없습니다.</p>
+                </DeleteButton>
+              )}
+            </div>
           </li>
         ))}
       </ul>

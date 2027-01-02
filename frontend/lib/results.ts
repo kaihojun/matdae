@@ -39,6 +39,18 @@ export function decisionName(line: ResultLine): string {
   return (action && DONE[action]) ?? "";
 }
 
+const REASONS: Partial<Record<ReviewAction, string>> = {
+  APPROVE: "승인 이유",
+  INQUIRE: "문의 이유",
+  CORRECT: "고친 이유",
+};
+
+/** 마지막으로 적은 이유. 어떤 처리를 하며 적었는지 함께 보여준다. */
+export function lastReason(line: ResultLine): string | null {
+  const last = line.reviews.filter((review) => review.reason).at(-1);
+  return last ? `${REASONS[last.action] ?? "남긴 이유"}: ${last.reason}` : null;
+}
+
 /** 다시 비교해 번호가 바뀌어도 같은 항목을 알아보는 이름. */
 export function keyOf(line: ResultLine): string {
   return [

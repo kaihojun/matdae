@@ -35,6 +35,11 @@ const VIEWS: [View, string][] = [
   ["statement", "거래명세서"],
 ];
 
+type Tone = { box: string; head: string };
+const TODO: Tone = { box: "border-warn-line", head: "border-warn-line bg-warn-soft text-warn" };
+const HANDLED: Tone = { box: "border-line", head: "border-[#b8c2cc] bg-soft text-ink" };
+const SAME: Tone = { box: "border-line", head: "border-brand bg-brand-soft text-brand-dark" };
+
 export function ReconciliationView({ id }: { id: number }) {
   const path = `/reconciliations/${id}`;
   const result = useApi<ReconciliationDetail>(path, comparing);
@@ -197,16 +202,18 @@ export function ReconciliationView({ id }: { id: number }) {
       ? [["statement", statement.data ?? found.statement, selected?.statement_line ?? null] as const]
       : []),
   ];
-  const list = (title: string, help: string, lines: ResultLine[]) =>
+  const list = (title: string, help: string, lines: ResultLine[], tone: Tone) =>
     lines.length > 0 && (
-      <section>
-        <div className="mt-5 mb-1.5 flex items-baseline gap-2">
-          <h2 className="font-bold">
-            {title} {lines.length}
+      <section className={`mt-5 border bg-white ${tone.box}`}>
+        <div
+          className={`flex flex-wrap items-baseline gap-x-3 border-b-2 px-4 py-2.5 ${tone.head}`}
+        >
+          <h2 className="text-xl font-bold">
+            {title} {lines.length}개
           </h2>
-          <p className="text-[13px] text-sub">{help}</p>
+          <p className="text-[13px]">{help}</p>
         </div>
-        <ul>
+        <ul className="space-y-3 p-3">
           {lines.map((line) => {
             const key = keyOf(line);
             return (
@@ -246,7 +253,7 @@ export function ReconciliationView({ id }: { id: number }) {
         </div>
         {ready && (
           <>
-            <p className="text-right font-bold">
+            <p data-testid="remaining" className="text-right font-bold">
               {locked
                 ? "확인 완료"
                 : found.remaining
@@ -298,7 +305,7 @@ export function ReconciliationView({ id }: { id: number }) {
               ))}
           </div>
         </div>
-        <div ref={panel} className="min-h-0 overflow-auto bg-white px-5 pb-8">
+        <div ref={panel} className="min-h-0 overflow-auto bg-soft px-5 pb-8">
           {(error ?? result.error ?? order.error ?? statement.error) && (
             <p role="alert" className="notice mt-4">
               {error ?? result.error ?? order.error ?? statement.error}
@@ -337,9 +344,9 @@ export function ReconciliationView({ id }: { id: number }) {
           )}
           {ready && (
             <>
-              {list("확인할 항목", "원본과 견줘 보고 하나씩 정해 주세요", groups.todo)}
-              {list("처리한 항목", "", groups.handled)}
-              {list("일치", "확인하지 않아도 됩니다", groups.same)}
+              {list("확인할 항목", "원본과 견줘 보고 하나씩 정해 주세요", groups.todo, TODO)}
+              {list("처리한 항목", "", groups.handled, HANDLED)}
+              {list("일치", "확인하지 않아도 됩니다", groups.same, SAME)}
               <Sums order={order.data} statement={statement.data} />
               <History id={id} version={version} />
               {!locked && (
@@ -373,14 +380,14 @@ function Sums({
   statement: DocumentDetail | null;
 }) {
   return (
-    <section>
-      <h2 className="mt-6 mb-1 font-bold">서류 합계</h2>
-      <table className="w-full text-[14px]">
-        <thead className="text-[13px] text-sub">
+    <section className="mt-5 border border-line bg-white px-4 pt-3 pb-4">
+      <h2 className="mb-2 text-xl font-bold">서류 합계</h2>
+      <table className="sheet">
+        <thead>
           <tr>
-            <td />
+            <th />
             {TOTAL_FIELDS.map((field) => (
-              <th key={field.key} className="num px-2 py-1 font-normal">
+              <th key={field.key} className="num">
                 {field.name}
               </th>
             ))}
@@ -393,10 +400,10 @@ function Sums({
               ["명세서", statement],
             ] as const
           ).map(([name, document]) => (
-            <tr key={name} className="border-t border-line">
-              <th className="px-2 py-1.5 text-left font-normal text-sub">{name}</th>
+            <tr key={name}>
+              <th className="text-left whitespace-nowrap">{name}</th>
               {TOTAL_FIELDS.map((field) => (
-                <td key={field.key} className="num px-2 py-1.5">
+                <td key={field.key} className="num">
                   {(document && current(document, field)) || "-"}
                 </td>
               ))}

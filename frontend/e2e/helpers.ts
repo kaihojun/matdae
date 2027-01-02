@@ -13,10 +13,10 @@ export async function compare(page: Page, set: string) {
   await page.getByRole("button", { name: "2장 올리고 읽기" }).click();
   await page.getByRole("button", { name: "두 서류 대조하기" }).click();
   await expect(page).toHaveURL(/\/reconciliations\/\d+$/);
-  await expect(page.getByText(/^확인할 항목 \d+개$/)).toBeVisible();
+  await expect(page.getByTestId("remaining")).toHaveText(/^확인할 항목 \d+개$/);
 }
 
 export const row = (page: Page, name: string) =>
   page.locator("button[data-row]").filter({ hasText: name });
 export const remaining = (page: Page, count: number) =>
-  expect(page.getByText(`확인할 항목 ${count}개`, { exact: true })).toBeVisible();
+  expect(page.getByTestId("remaining")).toHaveText(`확인할 항목 ${count}개`);

@@ -102,9 +102,8 @@ def clean_engine(engine: Engine) -> Iterator[Engine]:
 
 def _empty(engine: Engine) -> None:
     with engine.begin() as connection:
-        connection.execute(
-            text("TRUNCATE documents, reconciliations, usage_events RESTART IDENTITY CASCADE")
-        )
+        tables = "documents, reconciliations, usage_events, extraction_runs"
+        connection.execute(text(f"TRUNCATE {tables} RESTART IDENTITY CASCADE"))
 
 
 @pytest.fixture

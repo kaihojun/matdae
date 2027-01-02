@@ -14,6 +14,7 @@
   --color-warn-soft: #fdf0d9;
   --color-warn-line: #e5b566;
   --color-ok: #2c6a3f;
+  --color-danger: #a62b2b;
 }
 
 @layer base {
@@ -31,7 +32,8 @@
 
 @layer components {
   .btn,
-  .btn-main {
+  .btn-main,
+  .btn-danger {
     @apply inline-block rounded-md border border-[#b8c2cc] bg-white px-3.5 py-1.5 whitespace-nowrap;
   }
   .btn:hover {
@@ -43,8 +45,15 @@
   .btn-main:hover {
     @apply bg-brand-dark;
   }
+  .btn-danger {
+    @apply border-danger bg-danger text-white;
+  }
+  .btn-danger:hover {
+    @apply bg-[#862020];
+  }
   .btn:disabled,
-  .btn-main:disabled {
+  .btn-main:disabled,
+  .btn-danger:disabled {
     @apply border-[#d3dae1] bg-[#e6eaee] text-[#5f6b78];
   }
   .num {
@@ -55,6 +64,17 @@
   }
   .page {
     @apply mx-auto w-full max-w-[1280px] px-5 py-6;
+  }
+  /* 칸마다 테두리가 있는 표. 제목 칸은 색을 채운다 */
+  .sheet {
+    @apply w-full border-collapse bg-white text-[15px];
+  }
+  .sheet th,
+  .sheet td {
+    @apply border border-[#c5ced7] px-3 py-2;
+  }
+  .sheet th {
+    @apply bg-brand-soft font-semibold text-brand-dark;
   }
   .notice {
     @apply rounded-md border border-warn-line bg-warn-soft px-4 py-3 text-warn;

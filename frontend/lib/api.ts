@@ -107,7 +107,7 @@ function message(body: unknown): string | null {
   return "입력한 값을 확인해 주세요";
 }
 
-export function send<T>(method: "POST" | "PATCH", path: string, body?: unknown): Promise<T> {
+export function send<T>(method: "POST" | "PATCH" | "DELETE", path: string, body?: unknown): Promise<T> {
   return api<T>(path, {
     method,
     headers: body === undefined ? undefined : { "Content-Type": "application/json" },

@@ -17,6 +17,7 @@ from app.api.visitors import (
 )
 from app.core.schema import DocumentType
 from app.db.models import Document, DocumentStatus, Reconciliation
+from app.services.deletion import delete_document
 from app.services.extraction import restart
 from app.services.files import (
     MAX_FILE_BYTES,
@@ -164,6 +165,14 @@ def retry(
     session.commit()
     tasks.add_task(extractor.run, document_id)
     return read(document_id, session)
+
+
+@router.delete("/{document_id}", dependencies=MINE, status_code=204, summary="서류 삭제하기")
+def remove(document_id: int, extractor: ExtractorDep, session: SessionDep) -> None:
+    """원본 파일과 읽은 값을 지운다. 대조에 쓴 서류는 대조를 먼저 지워야 한다."""
+    stored = delete_document(session, document_id)
+    session.commit()
+    (extractor.upload_dir / stored).unlink(missing_ok=True)
 
 
 @router.patch("/{document_id}", dependencies=MINE, summary="공급가액, 세액, 합계 고치기")

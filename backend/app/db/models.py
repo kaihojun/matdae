@@ -182,7 +182,8 @@ class ExtractionRun(Base):
     __tablename__ = "extraction_runs"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    document_id: Mapped[int] = mapped_column(ForeignKey("documents.id"), index=True)
+    document_id: Mapped[int | None] = mapped_column(ForeignKey("documents.id"), index=True)
+    """지운 서류의 기록이면 비어 있다. 하루 요금을 세는 데 필요해 기록은 남긴다."""
     model: Mapped[str]
     prompt_version: Mapped[str] = mapped_column(String(20))
     response: Mapped[dict[str, Any] | None]
@@ -193,7 +194,7 @@ class ExtractionRun(Base):
     error: Mapped[str | None]
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
-    document: Mapped[Document] = relationship(back_populates="runs")
+    document: Mapped[Document | None] = relationship(back_populates="runs")
 
 
 class UsageEvent(Base):

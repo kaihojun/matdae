@@ -1,12 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import type { DocumentDetail, Values } from "@/lib/api";
 import { current, type Field, LINE_FIELDS, show, TOTAL_FIELDS } from "@/lib/values";
 import { EditForm } from "./edit-form";
-
-const LINE_GRID =
-  "grid-cols-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1.2fr)_minmax(0,1fr)_2.5rem_minmax(0,1fr)_minmax(0,1.2fr)]";
 
 /** AI가 읽은 값을 보여주고 고친다. 고친 값은 AI가 읽은 값과 따로 저장된다. */
 export function DocumentValues({
@@ -36,107 +33,131 @@ export function DocumentValues({
   ];
   return (
     <>
-      <dl className="mb-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+      <dl className="mb-5 grid grid-cols-[auto_1fr] border-t border-l border-line">
         {info.map(([name, value]) => (
           <div key={name} className="contents">
-            <dt className="text-sub">{name}</dt>
-            <dd className={value ? "" : "text-sub"}>{value ?? "읽지 못함"}</dd>
+            <dt className="border-r border-b border-line bg-brand-soft px-3 py-1.5 font-semibold text-brand-dark">
+              {name}
+            </dt>
+            <dd
+              className={`border-r border-b border-line px-3 py-1.5 break-all ${value ? "" : "text-sub"}`}
+            >
+              {value ?? "읽지 못함"}
+            </dd>
           </div>
         ))}
       </dl>
-      <h3 className="mb-1 font-bold">품목 {document.lines.length}</h3>
-      <ul className="border-t border-line">
+      <h3 className="mb-2 font-bold">품목 {document.lines.length}개</h3>
+      <Sheet fields={LINE_FIELDS}>
         {document.lines.map((line) => (
-          <li key={line.id} className="border-b border-line py-2">
-            {editing === line.id ? (
-              <EditForm
-                fields={LINE_FIELDS}
-                from={line}
-                path={`/document-lines/${line.id}`}
-                onDone={done}
-                onCancel={close}
-              />
-            ) : (
-              <Shown
-                fields={LINE_FIELDS}
-                from={line}
-                grid={LINE_GRID}
-                focus={closed === line.id}
-                label={`${line.position}번째 품목 고치기`}
-                onEdit={() => setEditing(line.id)}
-              />
-            )}
-          </li>
+          <Row
+            key={line.id}
+            fields={LINE_FIELDS}
+            from={line}
+            path={`/document-lines/${line.id}`}
+            label={`${line.position}번째 품목 고치기`}
+            editing={editing === line.id}
+            focus={closed === line.id}
+            onEdit={() => setEditing(line.id)}
+            onDone={done}
+            onCancel={close}
+          />
         ))}
-      </ul>
-      <h3 className="mt-4 mb-1 font-bold">서류 합계</h3>
-      {editing === "totals" ? (
-        <EditForm
+      </Sheet>
+      <h3 className="mt-5 mb-2 font-bold">서류 합계</h3>
+      <Sheet fields={TOTAL_FIELDS}>
+        <Row
           fields={TOTAL_FIELDS}
           from={document}
           path={`/documents/${document.id}`}
+          label="서류 합계 고치기"
+          editing={editing === "totals"}
+          focus={closed === "totals"}
+          onEdit={() => setEditing("totals")}
           onDone={done}
           onCancel={close}
         />
-      ) : (
-        <Shown
-          fields={TOTAL_FIELDS}
-          from={document}
-          grid="grid-cols-3"
-          focus={closed === "totals"}
-          label="서류 합계 고치기"
-          onEdit={() => setEditing("totals")}
-        />
-      )}
+      </Sheet>
     </>
   );
 }
 
-function Shown<F extends string>({
+function Sheet<F extends string>({ fields, children }: { fields: Field<F>[]; children: ReactNode }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="sheet [&_td]:px-2 [&_th]:px-2">
+        <thead>
+          <tr>
+            {fields.map((field) => (
+              <th key={field.key} className={field.number ? "num" : "text-left whitespace-nowrap"}>
+                {field.name}
+              </th>
+            ))}
+            <th />
+          </tr>
+        </thead>
+        <tbody>{children}</tbody>
+      </table>
+    </div>
+  );
+}
+
+function Row<F extends string>({
   fields,
   from,
-  grid,
-  focus,
+  path,
   label,
+  editing,
+  focus,
   onEdit,
+  onDone,
+  onCancel,
 }: {
   fields: Field<F>[];
   from: Values<F>;
-  grid: string;
-  focus: boolean;
+  path: string;
   label: string;
+  editing: boolean;
+  focus: boolean;
   onEdit: () => void;
+  onDone: () => void;
+  onCancel: () => void;
 }) {
+  if (editing) {
+    return (
+      <tr>
+        <td colSpan={fields.length + 1} className="bg-soft">
+          <EditForm fields={fields} from={from} path={path} onDone={onDone} onCancel={onCancel} />
+        </td>
+      </tr>
+    );
+  }
   return (
-    <div className="flex items-start justify-between gap-3">
-      <dl className={`grid flex-1 gap-x-3 gap-y-1 ${grid}`}>
-        {fields.map((field) => {
-          const corrected = from[`corrected_${field.key}`] !== null;
-          const value = current(from, field);
-          return (
-            <div key={field.key} className={field.number ? "sm:text-right" : ""}>
-              <dt className="text-[12px] text-sub">{field.name}</dt>
-              <dd className={field.number ? "tabular-nums" : "break-all"}>
-                {value || <span className="text-sub">-</span>}
-                {corrected && (
-                  <small className="block text-warn">
-                    AI가 읽은 값 {show(from[field.key], field.number) || "없음"}
-                  </small>
-                )}
-              </dd>
-            </div>
-          );
-        })}
-      </dl>
-      <button
-        type="button"
-        className="btn text-[13px]"
-        aria-label={label}
-        autoFocus={focus}
-        onClick={onEdit}
-      >
-        고치기
-      </button>
-    </div>
+    <tr>
+      {fields.map((field, index) => (
+        <td
+          key={field.key}
+          className={field.number ? "num" : index === 0 ? "min-w-28 font-semibold" : ""}
+        >
+          {current(from, field) || <span className="text-sub">-</span>}
+          {from[`corrected_${field.key}`] !== null && (
+            <small className="block font-normal text-warn">
+              AI가 읽은 값 {show(from[field.key], field.number) || "없음"}
+            </small>
+          )}
+        </td>
+      ))}
+      <td className="w-px text-right">
+        <button
+          type="button"
+          className="btn px-2 py-0.5 text-[13px]"
+          aria-label={label}
+          autoFocus={focus}
+          onClick={onEdit}
+        >
+          고치기
+        </button>
+      </td>
+    </tr>
   );
 }
