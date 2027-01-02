@@ -22,7 +22,7 @@ SAMPLES = Path(__file__).resolve().parents[2] / "samples" / "check"
 
 @pytest.fixture(autouse=True)
 def no_real_api(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
-    """실수로도 실제 AI를 호출하지 않도록 키를 지운다."""
+    """실수로도 실제 AI나 Slack을 부르지 않도록 키와 주소를 지운다."""
     for name in (
         "ANTHROPIC_API_KEY",
         "ANTHROPIC_AUTH_TOKEN",
@@ -38,6 +38,8 @@ def no_real_api(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
         "DAILY_MEANINGS",
         "VISITOR_HEADER",
         "COOKIE_SECURE",
+        "SLACK_WEBHOOK_URL",
+        "PUBLIC_URL",
     ):
         monkeypatch.delenv(name, raising=False)
     yield

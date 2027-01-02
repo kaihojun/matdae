@@ -22,6 +22,7 @@ from app.services.errors import ConflictError, LimitError, NotFoundError, Unfini
 from app.services.extraction import Extractor
 from app.services.meaning import NO_KEY, PRACTICE, Meaning
 from app.services.reconciliation import Reconciler
+from app.services.slack import Slack
 from app.services.usage import MAX_INPUT_TOKENS, UsageLimiter, load_secret
 
 logger = logging.getLogger("uvicorn.error")
@@ -91,7 +92,11 @@ def create_app(
         app.state.visitor_header = config.visitor_header
         app.state.extractor = Extractor(sessions, reader, config.upload_dir)
         app.state.reconciler = Reconciler(
-            sessions, limit_meaning(meaning or create_meaning(config.ai_mode), limiter)
+            sessions,
+            limit_meaning(meaning or create_meaning(config.ai_mode), limiter),
+            Slack(config.slack_webhook_url, config.public_url)
+            if config.slack_webhook_url
+            else None,
         )
         with sessions.begin() as session:
             documents_stopped = extraction.fail_interrupted(session)
@@ -103,6 +108,7 @@ def create_app(
                 reconciliations_stopped,
             )
         logger.info("서류 읽기: %s", config.ai_mode)
+        logger.info("Slack 알림: %s", "켜짐" if config.slack_webhook_url else "꺼짐")
         yield
         engine.dispose()
 

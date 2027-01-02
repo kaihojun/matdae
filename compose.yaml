@@ -39,6 +39,8 @@ services:
       VISITOR_HEADER: ${VISITOR_HEADER:-}
       # 공개 서버(HTTPS)에서는 true로 켠다
       COOKIE_SECURE: ${COOKIE_SECURE:-}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+      PUBLIC_URL: ${PUBLIC_URL:-}
       TZ: Asia/Seoul
     ports:
       - "127.0.0.1:8000:8000"

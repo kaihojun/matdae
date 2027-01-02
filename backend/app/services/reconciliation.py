@@ -34,6 +34,7 @@ from app.db.models import (
 )
 from app.services.errors import ConflictError, NotFoundError, UnfinishedError
 from app.services.meaning import Meaning
+from app.services.slack import Slack, SlackError
 
 logger = logging.getLogger(__name__)
 
@@ -49,6 +50,8 @@ class Reconciler:
 
     sessions: sessionmaker[Session]
     meaning: Meaning
+    slack: Slack | None = None
+    """없으면 알리지 않는다."""
 
     def run(self, reconciliation_id: int) -> None:
         try:
@@ -61,6 +64,33 @@ class Reconciler:
             with self.sessions.begin() as session:
                 found = _lock(session, reconciliation_id)
                 found.status, found.error = ReconciliationStatus.FAILED, UNEXPECTED
+        else:
+            self._notify(reconciliation_id)
+
+    def _notify(self, reconciliation_id: int) -> None:
+        """결과를 저장한 뒤에 부른다. 실패해도 대조에는 영향을 주지 않는다."""
+        if self.slack is None:
+            return
+        try:
+            with self.sessions() as session:
+                found = session.get_one(Reconciliation, reconciliation_id)
+                if found.status is not ReconciliationStatus.NEEDS_REVIEW or found.notified_at:
+                    return
+                remaining = sum(needs_action(line) for line in _current(session, found))
+            # Slack을 기다리는 동안 DB 연결을 잡고 있지 않는다
+            self.slack.notify(reconciliation_id, remaining)
+            with self.sessions.begin() as session:
+                session.execute(
+                    update(Reconciliation)
+                    .where(Reconciliation.id == reconciliation_id)
+                    .values(notified_at=datetime.now(UTC))
+                )
+        except SlackError as error:
+            logger.warning("대조 %s를 Slack으로 알리지 못했습니다: %s", reconciliation_id, error)
+        except Exception as error:
+            # 오류의 내용에 Webhook 주소가 섞일 수 있어 종류만 남긴다
+            name = type(error).__name__
+            logger.error("대조 %s의 Slack 알림을 처리하지 못했습니다: %s", reconciliation_id, name)
 
 
 # 만들기와 상태

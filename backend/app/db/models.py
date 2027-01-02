@@ -227,6 +227,8 @@ class Reconciliation(Base):
     """임베딩을 쓰지 못해 규칙으로만 연결했다면 그 이유."""
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     completed_at: Mapped[datetime | None]
+    notified_at: Mapped[datetime | None]
+    """Slack으로 알린 시각. 같은 대조를 두 번 알리지 않는다."""
 
     order: Mapped[Document] = relationship(foreign_keys=[order_id])
     statement: Mapped[Document | None] = relationship(foreign_keys=[statement_id])

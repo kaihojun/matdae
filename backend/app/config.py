@@ -1,7 +1,8 @@
 """환경변수로 바꿀 수 있는 설정."""
 
 import os
-from dataclasses import dataclass
+import re
+from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
 from enum import StrEnum
 from pathlib import Path
@@ -42,6 +43,10 @@ class Settings:
     """방문자의 주소가 적힌 헤더. 바깥의 값을 덮어쓰는 서버 뒤에서만 정한다."""
     cookie_secure: bool = False
     """방문자 쿠키를 HTTPS에서만 쓴다. 공개 서버에서는 반드시 켠다."""
+    slack_webhook_url: str | None = field(default=None, repr=False)
+    """확인할 대조를 알릴 곳. 없으면 알리지 않는다."""
+    public_url: str = "http://localhost:3000"
+    """알림의 링크로 열 화면의 주소."""
 
 
 def database_url() -> str:
@@ -82,6 +87,23 @@ def _flag(name: str) -> bool:
     return value == "true"
 
 
+def _slack_webhook_url() -> str | None:
+    value = os.environ.get("SLACK_WEBHOOK_URL")
+    if value and not re.fullmatch(r"https://hooks\.slack\.com/[\w/-]+", value, re.ASCII):
+        # 주소는 비밀번호와 같으므로 오류에 적지 않는다
+        raise ValueError(
+            "SLACK_WEBHOOK_URL은 https://hooks.slack.com/으로 시작하는 주소여야 합니다"
+        )
+    return value or None
+
+
+def _public_url() -> str:
+    value = os.environ.get("PUBLIC_URL") or Settings.public_url
+    if not re.fullmatch(r"https?://[\w.:-]+/?", value, re.ASCII):
+        raise ValueError(f"PUBLIC_URL은 https://example.com 같은 주소여야 합니다: {value}")
+    return value.rstrip("/")
+
+
 def load_settings() -> Settings:
     """실수로 비용이 들지 않도록 AI_MODE를 정하지 않으면 연습 모드로 켠다."""
     mode = os.environ.get("AI_MODE") or AiMode.PRACTICE
@@ -94,4 +116,6 @@ def load_settings() -> Settings:
         limits=load_limits() if mode == AiMode.LIVE else None,
         visitor_header=os.environ.get("VISITOR_HEADER") or None,
         cookie_secure=_flag("COOKIE_SECURE"),
+        slack_webhook_url=_slack_webhook_url(),
+        public_url=_public_url(),
     )
