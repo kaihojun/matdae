@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   api,
   type DocumentDetail,
@@ -67,8 +67,9 @@ export function ReconciliationView({ id }: { id: number }) {
   const openKey = chosen === undefined ? (groups.todo[0] ? keyOf(groups.todo[0]) : null) : chosen;
   const selected = shown.find((line) => keyOf(line) === openKey) ?? null;
 
-  // 처리한 뒤 키보드 초점을 다음 항목으로 옮긴다. 남은 것이 없으면 완료 버튼으로 간다
-  useEffect(() => {
+  // 처리한 뒤 키보드 초점을 다음 항목으로 옮긴다. 남은 것이 없으면 완료 버튼으로 간다.
+  // useEffect는 늦게 실행되어, 새 항목이 그려지기 전에 지난 화면의 항목으로 초점을 옮길 수 있다
+  useLayoutEffect(() => {
     if (!refocus.current || busy) return;
     refocus.current = false;
     const row = panel.current?.querySelector<HTMLElement>('[data-row][aria-expanded="true"]');
