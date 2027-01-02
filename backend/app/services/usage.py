@@ -109,7 +109,7 @@ class UsageLimiter:
         with self.sessions.begin() as session:
             self._lock(session)
             if self._count(session, UsageKind.MEANING, today()) >= self.limits.meanings:
-                raise FatalLlmError("오늘 품목명의 뜻을 견줄 수 있는 횟수를 모두 썼습니다")
+                raise FatalLlmError("오늘 품목명의 뜻을 비교할 수 있는 횟수를 모두 썼습니다")
             session.add(UsageEvent(kind=UsageKind.MEANING))
 
     @staticmethod

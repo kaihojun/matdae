@@ -24,7 +24,7 @@ export function draftMail(found: ReconciliationDetail): { subject: string; body:
       `안녕하세요${supplier ? `, ${supplier} 담당자님` : ""}.`,
       buyer && `${buyer}입니다.`,
       "",
-      "보내 주신 거래명세서를 발주서와 견줘 보니 아래 내용이 달라 확인을 부탁드립니다.",
+      "보내 주신 거래명세서를 발주서와 비교해 보니 아래 내용이 달라 확인을 부탁드립니다.",
       "",
       ...papers,
       ...(papers.length ? [""] : []),

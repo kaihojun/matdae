@@ -15,7 +15,7 @@ from app.core.specs import parse_item
 from app.llm.base import LlmError
 from app.llm.embeddings import Vector, cosine
 
-PRACTICE = "연습 모드라 품목명의 뜻은 견주지 않고 규칙으로만 연결했습니다"
+PRACTICE = "연습 모드라 품목명의 뜻은 비교하지 않고 규칙으로만 연결했습니다"
 NO_KEY = "GEMINI_API_KEY가 없어 규칙으로만 연결했습니다"
 
 

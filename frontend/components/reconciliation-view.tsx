@@ -344,7 +344,7 @@ export function ReconciliationView({ id }: { id: number }) {
           )}
           {ready && (
             <>
-              {list("확인할 항목", "원본과 견줘 보고 하나씩 정해 주세요", groups.todo, TODO)}
+              {list("확인할 항목", "원본과 비교해서 하나씩 정해 주세요", groups.todo, TODO)}
               {list("처리한 항목", "", groups.handled, HANDLED)}
               {list("일치", "확인하지 않아도 됩니다", groups.same, SAME)}
               <Sums order={order.data} statement={statement.data} />
